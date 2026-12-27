@@ -25,10 +25,12 @@ def build_github_pages(force_refresh: bool = False) -> Path:
     data_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # 1. Copy upgraded plain-English UI
+    # 1. Copy upgraded plain-English UI + logo
     shutil.copy2(ui_dir / "index.html", docs_dir / "index.html")
     shutil.copy2(ui_dir / "styles.css", assets_dir / "styles.css")
     shutil.copy2(ui_dir / "app.js", assets_dir / "app.js")
+    if (ui_dir / "logo.jpg").exists():
+        shutil.copy2(ui_dir / "logo.jpg", assets_dir / "logo.jpg")
 
     # 2. Export profiles catalog
     profiles = list_profiles()
