@@ -1869,7 +1869,7 @@ async function loadBrief() {
     res = await fetch(`api/latest?profile=${encodeURIComponent(state.profile)}`);
   }
   if (!res || !res.ok) {
-    res = await fetch(`data/latest_${encodeURIComponent(state.profile)}.json`);
+    res = await fetch(`data/latest_${encodeURIComponent(state.profile)}.json`, { cache: "no-store" });
   }
   if (!res || !res.ok) {
     state.brief = null;
@@ -1881,7 +1881,7 @@ async function loadBrief() {
 
   if (state.isStaticCloud) {
     try {
-      const cRes = await fetch(`data/charts_${encodeURIComponent(state.profile)}.json`);
+      const cRes = await fetch(`data/charts_${encodeURIComponent(state.profile)}.json`, { cache: "no-store" });
       if (cRes.ok) state.bundledCharts = await cRes.json();
     } catch { /* fallback */ }
   }
@@ -1910,16 +1910,16 @@ async function init() {
   } catch { /* static fallback */ }
 
   if (!data) {
-    const rStatic = await fetch("data/profiles.json");
+    const rStatic = await fetch("data/profiles.json", { cache: "no-store" });
     data = await rStatic.json();
     state.isStaticCloud = true;
   }
 
   // Load cross-country search index, 13,000+ worldwide public directory, and verified insider feed in parallel
   await Promise.all([
-    fetch("data/global_index.json").then((r) => (r.ok ? r.json() : [])).then((d) => { state.globalIndex = d; }).catch(() => {}),
-    fetch("data/world_directory.json").then((r) => (r.ok ? r.json() : [])).then((d) => { state.worldDirectory = d; }).catch(() => {}),
-    fetch("data/insider_feed.json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) state.insiderFeed = d; }).catch(() => {}),
+    fetch("data/global_index.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).then((d) => { state.globalIndex = d; }).catch(() => {}),
+    fetch("data/world_directory.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).then((d) => { state.worldDirectory = d; }).catch(() => {}),
+    fetch("data/insider_feed.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) state.insiderFeed = d; }).catch(() => {}),
   ]);
 
   state.profiles = data.profiles || [];
