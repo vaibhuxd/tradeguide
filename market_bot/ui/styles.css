@@ -342,6 +342,10 @@ body {
   .desk-split {
     grid-template-columns: 1fr;
   }
+  .queue-pane {
+    position: static;
+    max-height: 360px;
+  }
 }
 
 .queue-pane {
