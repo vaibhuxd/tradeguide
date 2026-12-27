@@ -189,6 +189,15 @@ const state = {
   search: "",
   isStaticCloud: false,
   closingExecId: null,
+  chartRange: "6M",
+  showPositionBox: true,
+  showTrendLine: true,
+  showVolume: true,
+  activeChartData: null,
+  activeChartTicket: null,
+  activeChartEntry: null,
+  hoverIdx: null,
+  hoverY: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -570,6 +579,45 @@ function industryLabel(status) {
   return { text: "Weak — Avoid", cls: "b-short" };
 }
 
+function renderTickerTape() {
+  const wrap = $("tickerTapeItems");
+  if (!wrap || !state.brief) return;
+  const localTix = getAllTickets().filter((t) => state.horizonMode === "all" || t.horizon === state.horizonMode);
+  const picks = [...localTix]
+    .sort((a, b) => (b.action.startsWith("READY_") ? 1 : 0) - (a.action.startsWith("READY_") ? 1 : 0) || b.expected_r_net - a.expected_r_net)
+    .slice(0, 12);
+
+  if (!picks.length) {
+    wrap.innerHTML = `<span class="muted">No active tickers in this filter</span>`;
+    return;
+  }
+
+  wrap.innerHTML = picks.map((t) => {
+    const isSel = ticketKey(t) === state.selectedKey;
+    const tagCls = t.action === "READY_LONG" ? "buy" : t.action === "READY_SHORT" ? "sell" : "wait";
+    const tagTxt = t.action === "READY_LONG" ? "BUY" : t.action === "READY_SHORT" ? "DROP" : "WAIT";
+    return `
+      <button class="tape-chip ${isSel ? "active" : ""}" data-key="${ticketKey(t)}" title="${companyName(t.symbol)}">
+        <span class="tape-sym">${cleanTicker(t.symbol)}</span>
+        <span class="tape-px">${fmtMoney(t.current_price, 2, t.symbol)}</span>
+        <span class="tape-tag ${tagCls}">${tagTxt}</span>
+      </button>`;
+  }).join("");
+
+  wrap.querySelectorAll(".tape-chip").forEach((btn) => {
+    btn.onclick = () => {
+      state.onDemandTicket = null;
+      state.directoryInspect = null;
+      state.selectedKey = btn.dataset.key;
+      switchTab("desk");
+      renderTickerTape();
+      renderQueue();
+      renderWorkbench();
+      $("tvChartCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+}
+
 function renderTopAndKpis() {
   const b = state.brief;
   if (!b) return;
@@ -587,7 +635,7 @@ function renderTopAndKpis() {
 
   $("regimeStrip").innerHTML = `
     <span class="badge ${mood.cls}">${mood.text}</span>
-    <span>${companyName(r.benchmark_symbol)}: <strong>${fmtMoney(r.benchmark_price, 2, r.benchmark_symbol)}</strong></span>`;
+    <span>${companyName(r.benchmark_symbol)}: <strong class="gold">${fmtMoney(r.benchmark_price, 2, r.benchmark_symbol)}</strong></span>`;
 
   if (l.drift_warning) {
     $("alertBanner").innerHTML = `<span><strong>Auto Safety Notice:</strong> Market behavior shifted recently, so the bot automatically reduced suggested trade sizes to protect your money.</span><span class="badge b-watch">Extra Safe Sizing On</span>`;
@@ -601,26 +649,125 @@ function renderTopAndKpis() {
   const topPickText = topPick ? `${companyName(topPick.symbol)}` : "Wait for stronger setup";
 
   $("deskKpis").innerHTML = `
-    <div class="kpi-card">
-      <div class="kpi-label">Ready Picks in This Market</div>
-      <div class="kpi-value" style="color:var(--green)">${ready.length} Ready</div>
+    <div class="kpi-card k-green">
+      <div class="kpi-label">Ready Picks Here</div>
+      <div class="kpi-value pos">${ready.length} Ready</div>
       <div class="kpi-sub">Top Pick: <strong>${topPickText}</strong></div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Worldwide Companies Directory</div>
-      <div class="kpi-value" style="font-size:15px;margin-top:6px">${state.worldDirectory.length ? state.worldDirectory.length.toLocaleString() + "+ Companies" : state.profiles.length + " Global Regions"}</div>
-      <div class="kpi-sub">${state.isStaticCloud ? "Official SEC + NSE Global Directory + 8 Live Regions" : "All 50,000+ global stocks & live SEC Form 4 filings"}</div>
+    <div class="kpi-card k-purple">
+      <div class="kpi-label">Worldwide Companies</div>
+      <div class="kpi-value purp" style="font-size:16px;margin-top:4px">${state.worldDirectory.length ? state.worldDirectory.length.toLocaleString() + "+ Companies" : state.profiles.length + " Regions"}</div>
+      <div class="kpi-sub">${state.isStaticCloud ? "Official SEC + NSE Directory + 8 Global Regions" : "50,000+ Live Exchanges & Official SEC Form 4"}</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Best Industries Here</div>
-      <div class="kpi-value" style="font-size:14px;margin-top:6px">${bestIndustries}</div>
-      <div class="kpi-sub">${r.breadth_above_50dma}% of tracked companies moving up</div>
+    <div class="kpi-card k-yellow">
+      <div class="kpi-label">Leading Sectors</div>
+      <div class="kpi-value gold" style="font-size:13.5px;margin-top:5px">${bestIndustries}</div>
+      <div class="kpi-sub">${r.breadth_above_50dma}% of tracked companies trending up</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">How Profit Is Protected</div>
-      <div class="kpi-value" style="font-size:15px;margin-top:6px">Lock Profit Early</div>
-      <div class="kpi-sub">Max ${$("riskPctInput").value}% loss limit • Break-even shift at Goal 1</div>
+    <div class="kpi-card k-red">
+      <div class="kpi-label">Risk Guardrails</div>
+      <div class="kpi-value" style="font-size:15px;margin-top:4px;color:var(--red-hi)">Max ${$("riskPctInput").value}% Loss</div>
+      <div class="kpi-sub">Auto safety stop • Break-even shift at Goal 1</div>
     </div>`;
+
+  renderTickerTape();
+}
+
+function renderRightOrderDock() {
+  const dock = $("rightOrderDock");
+  if (!dock) return;
+  const t = getSelectedTicket();
+  if (!t || state.directoryInspect) {
+    dock.innerHTML = `
+      <div class="od-header">
+        <div class="od-side active-buy">Buy / Long</div>
+        <div class="od-side">Drop / Short</div>
+      </div>
+      <div class="od-body">
+        <div class="muted">Select any company from the Watchlist below to calculate exact shares, profit goal, and safety stop.</div>
+      </div>`;
+    return;
+  }
+
+  const sym = t.symbol;
+  const sz = computeSimpleSizing(t);
+  const plan = buildPlainEnglishPlan(t, sz);
+  const isShort = plan.isShort;
+
+  dock.innerHTML = `
+    <div class="od-header">
+      <div class="od-side ${!isShort && plan.isReady ? "active-buy" : ""}">Buy / Long</div>
+      <div class="od-side ${isShort && plan.isReady ? "active-sell" : ""}">Drop / Short</div>
+    </div>
+    <div class="od-body">
+      <div class="od-title-row">
+        <div>
+          <div class="od-sym">${plan.ticker}</div>
+          <div class="wl-meta">${plan.name}</div>
+        </div>
+        <div class="od-price">${fmtMoney(t.current_price, 2, sym)}</div>
+      </div>
+
+      <div class="od-kv-grid">
+        <div class="od-kv">
+          <span>Order Size</span>
+          <strong>${sz.unaffordable ? "Budget Low" : plan.unitWord}</strong>
+        </div>
+        <div class="od-kv">
+          <span>Entry Cost</span>
+          <strong>${sz.unaffordable ? fmtMoney(sz.entry, 0, sym) + "/sh" : fmtMoney(sz.capReq, 0, sym)}</strong>
+        </div>
+        <div class="od-kv">
+          <span>Target Profit</span>
+          <strong class="pos">${sz.unaffordable ? `+${sz.t2Pct.toFixed(1)}%` : `+${fmtMoney(sz.totalProfit, 0, sym)}`}</strong>
+        </div>
+        <div class="od-kv">
+          <span>Max Safety Loss</span>
+          <strong class="neg">${sz.unaffordable ? `-${sz.riskPricePct.toFixed(1)}%` : `-${fmtMoney(sz.maxLoss, 0, sym)}`}</strong>
+        </div>
+      </div>
+
+      <div class="od-kv">
+        <span>Hold Until / Latest Exit</span>
+        <strong class="gold" style="font-size:11.5px;font-family:inherit">${plan.closeByCompact}</strong>
+      </div>
+
+      <div class="od-actions">
+        <button id="dockLogBtn" class="btn ${isShort ? "btn-crimson" : "btn-success"}" ${sz.unaffordable || sz.qty <= 0 ? "disabled" : ""}>
+          ${isShort ? "Log Same-Day Drop Trade" : "I Took This Trade (Track)"}
+        </button>
+        <button id="dockCopyBtn" class="btn btn-gold">Copy Full Plain-English Plan</button>
+      </div>
+    </div>`;
+
+  $("dockCopyBtn").onclick = () => copyText(plan.copySummary, "Copied full plain-English trade plan!");
+  const logBtn = $("dockLogBtn");
+  if (logBtn && !logBtn.disabled) {
+    logBtn.onclick = async () => {
+      logBtn.disabled = true;
+      try {
+        await saveExecution({
+          profile: state.profile,
+          symbol: t.symbol,
+          horizon: t.horizon,
+          direction: t.direction,
+          setup_archetype: t.setup_archetype,
+          order_type: "LIMIT",
+          entry_price: sz.entry,
+          stop_loss: t.stop_loss,
+          target_1: t.target_1,
+          target_2: t.target_2,
+          quantity: Math.max(1, Math.round(sz.qty)),
+          notes: `${plan.name} | Latest exit: ${plan.closeByShort}`,
+        });
+        showToast(`Tracking your ${plan.name} trade in "My Trades"!`);
+        renderTopAndKpis();
+        renderJournal();
+      } finally {
+        logBtn.disabled = false;
+      }
+    };
+  }
 }
 
 function renderQueue() {
@@ -642,9 +789,15 @@ function renderQueue() {
     return b.expected_r_net - a.expected_r_net;
   });
 
+  const subEl = $("wlMarketSub");
+  if (subEl) {
+    subEl.textContent = `${PROFILE_DEFAULTS[state.profile]?.label || state.profile} • ${filtered.length} shown`;
+  }
+
   const container = $("ticketQueue");
   if (!filtered.length) {
-    container.innerHTML = `<div class="empty-state" style="padding:20px">No matches in this region's active filter — check the <strong>Worldwide Search Dropdown</strong> above, or click <strong>"All in This Market"</strong>.</div>`;
+    container.innerHTML = `<div class="empty-state" style="padding:18px;margin:8px">No matches here — use the top <strong>Global Search</strong> or click <strong>All</strong>.</div>`;
+    renderRightOrderDock();
     return;
   }
 
@@ -659,44 +812,47 @@ function renderQueue() {
       const isSel = ticketKey(t) === state.selectedKey;
       const sym = t.symbol;
       const shortBadge = t.action === "READY_LONG"
-        ? (sz.unaffordable ? `<span class="badge b-watch">NEEDS ${fmtMoney(Math.ceil(sz.entry), 0, sym)}+</span>` : `<span class="badge b-long">BUY NOW</span>`)
+        ? (sz.unaffordable ? `<span class="badge b-watch">${fmtMoney(Math.ceil(sz.entry), 0, sym)}+</span>` : `<span class="badge b-long">BUY</span>`)
         : t.action === "READY_SHORT"
-          ? `<span class="badge b-short">DROP TRADE</span>`
+          ? `<span class="badge b-short">DROP</span>`
           : t.action === "WATCHLIST"
             ? `<span class="badge b-watch">WAIT</span>`
             : `<span class="badge b-muted">SKIP</span>`;
 
       const rightStat = !plan.isReady
-        ? `<strong class="muted">Wait</strong>`
+        ? `<span class="wl-profit muted">Wait</span>`
         : sz.unaffordable
-          ? `<strong class="muted">+${sz.t2Pct.toFixed(1)}% goal</strong>`
-          : `<strong class="pos">Profit +${fmtMoney(sz.totalProfit, 0, sym)}</strong>`;
+          ? `<span class="wl-profit gold">+${sz.t2Pct.toFixed(1)}%</span>`
+          : `<span class="wl-profit pos">+${fmtMoney(sz.totalProfit, 0, sym)}</span>`;
 
       return `
-        <div class="ticket-item ${isSel ? "selected" : ""}" data-key="${ticketKey(t)}">
-          <div class="ti-top">
-            <div class="ti-sym" title="${plan.name}">${plan.name}</div>
-            ${shortBadge}
+        <div class="wl-row ${isSel ? "selected" : ""}" data-key="${ticketKey(t)}">
+          <div style="min-width:0">
+            <div class="wl-name" title="${plan.name}">${plan.name}</div>
+            <div class="wl-meta">${plan.ticker} • ${t.horizon === "intraday" ? "Today" : "Long-Term"}</div>
           </div>
-          <div class="ti-meta">${plan.ticker} • ${plan.closeByCompact}</div>
-          <div class="ti-compact-stats">
-            <span>${fmtMoney(t.current_price, 2, sym)}</span>
+          <div class="wl-px">${fmtMoney(t.current_price, 2, sym)}</div>
+          <div class="wl-plan">
+            ${shortBadge}
             ${rightStat}
           </div>
         </div>`;
     })
     .join("");
 
-  container.querySelectorAll(".ticket-item").forEach((el) => {
+  container.querySelectorAll(".wl-row").forEach((el) => {
     el.onclick = () => {
       state.onDemandTicket = null;
       state.directoryInspect = null;
       state.selectedKey = el.dataset.key;
+      renderTickerTape();
       renderQueue();
       renderWorkbench();
-      $("workbenchPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("tvChartCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   });
+
+  renderRightOrderDock();
 }
 
 /** Render live SEC EDGAR filings + directory profile when inspecting any of the 13,000+ companies on static GitHub Pages */
@@ -777,17 +933,59 @@ async function renderWorkbench() {
       : `Half @ ${fmtMoney(t.target_1, 2, sym)} (+${fmtMoney(sz.profitT1Half, 0, sym)}) • Rest @ ${fmtMoney(t.target_2, 2, sym)} • Latest: ${plan.closeByShort}`;
 
   pane.innerHTML = `
+    <!-- TRADINGVIEW-CLASS INTERACTIVE PRO CHART (TOP CENTERPIECE) -->
+    <div class="tv-chart-card" id="tvChartCard">
+      <div class="tv-symbol-bar">
+        <div class="tv-sym-left">
+          <div class="hero-company">${plan.name}</div>
+          <span class="tv-sym-code">${plan.ticker}</span>
+          <div class="wb-price">${fmtMoney(t.current_price, 2, sym)}</div>
+          <span class="verdict-pill ${plan.verdictPillClass}">${plan.verdictLabel}</span>
+          <span class="badge b-purple">Confidence: ${confidenceLabel(t.feasibility_score)}</span>
+        </div>
+
+        <div class="tv-chart-controls">
+          <div class="tv-seg-group" id="chartRangeGroup" title="Chart Range">
+            ${["1M", "3M", "6M", "ALL"].map((rng) => `<button class="tv-seg ${state.chartRange === rng ? "active" : ""}" data-range="${rng}">${rng}</button>`).join("")}
+          </div>
+          <div class="tv-seg-group" id="chartLayerGroup" title="Chart Overlays">
+            <button class="tv-seg ${state.showPositionBox ? "layer-on" : ""}" data-layer="pos">Position</button>
+            <button class="tv-seg ${state.showTrendLine ? "layer-on" : ""}" data-layer="trend">Trend</button>
+            <button class="tv-seg ${state.showVolume ? "layer-on" : ""}" data-layer="vol">Vol</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-ohlc-bar">
+        <div class="ohlc-values" id="chartOhlcStrip">
+          <span>Hover chart for live candle OHLCV • ${plan.marketPlace} • ${t.sector}</span>
+        </div>
+        <span class="badge b-muted">${plan.isIntra ? "15-Min Intraday" : "Daily Candles"}</span>
+      </div>
+
+      <div class="chart-canvas-wrap">
+        <canvas id="priceChartCanvas" width="960" height="390" class="chart-canvas"></canvas>
+      </div>
+
+      <div class="tv-chart-legend-foot">
+        <div class="legend-dots">
+          <span class="lg-dot"><i class="lg-swatch" style="background:#00c875"></i> Profit Target Zone</span>
+          <span class="lg-dot"><i class="lg-swatch" style="background:#ef233c"></i> Safety Stop Zone</span>
+          <span class="lg-dot"><i class="lg-swatch" style="background:#c084fc"></i> Entry Level</span>
+          <span class="lg-dot"><i class="lg-swatch" style="background:#f5c542"></i> Trend Line &amp; Crosshair</span>
+        </div>
+        <span>${plan.isIntra ? "Same-Day Trade (Close Today)" : "Long-Term Trade (Weeks to Months)"}</span>
+      </div>
+    </div>
+
     <!-- HERO PLAIN-ENGLISH ACTION CARD -->
     <div class="hero-plan ${plan.heroClass}">
       <div class="hero-verdict-row">
         <div>
-          <div class="hero-company">${plan.name}</div>
-          <div class="hero-ticker-sub">Broker search code: <strong>${plan.ticker}</strong> • ${plan.marketPlace} • ${t.sector} • ${plan.isIntra ? "Same-Day Trade (Close Today)" : "Long-Term Trade (Weeks to Months)"}</div>
+          <h3 style="font-size:15px;font-weight:800">Plain-English Trade Plan — ${plan.name}</h3>
+          <div class="hero-ticker-sub">Broker code: <strong>${plan.ticker}</strong> • ${plan.marketPlace} • ${t.sector}</div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="wb-price">${fmtMoney(t.current_price, 2, sym)}</div>
-          <span class="verdict-pill ${plan.verdictPillClass}">${plan.verdictLabel}</span>
-        </div>
+        <span class="verdict-pill ${plan.verdictPillClass}">${plan.verdictLabel}</span>
       </div>
 
       <div class="plain-brief">
@@ -799,12 +997,12 @@ async function renderWorkbench() {
       <div class="simple-tiles">
         <div class="simple-tile t-when">
           <div class="st-label">1. When to Start</div>
-          <div class="st-val" style="color:var(--cyan)">${plan.isReady && !sz.unaffordable ? (plan.inZone ? "Right Now" : "At Buy Zone") : "Wait / Adjust"}</div>
+          <div class="st-val gold">${plan.isReady && !sz.unaffordable ? (plan.inZone ? "Right Now" : "At Buy Zone") : "Wait / Adjust"}</div>
           <div class="st-detail">${plan.enterTime}</div>
         </div>
         <div class="simple-tile t-size">
           <div class="st-label">2. How Much to Put In</div>
-          <div class="st-val">${sz.unaffordable ? "Budget Low" : plan.unitWord}</div>
+          <div class="st-val purp">${sz.unaffordable ? "Budget Low" : plan.unitWord}</div>
           <div class="st-detail">${sz.unaffordable ? `1 share costs ${fmtMoney(sz.entry, 2, sym)} (above your ${fmtMoney(sz.capital, 0, sym)} budget)` : `${fmtMoney(sz.capReq, 0, sym)} (${sz.posPct.toFixed(1)}% of your ${fmtMoney(sz.capital, 0, sym)})`}</div>
         </div>
         <div class="simple-tile t-profit">
@@ -825,20 +1023,8 @@ async function renderWorkbench() {
       </div>
     </div>
 
-    <!-- CLEAN PRICE CHART WITH PLAIN-ENGLISH LABELS -->
-    <div class="card">
-      <div class="card-head" style="margin-bottom:8px">
-        <div>
-          <h3>Visual Price Map for ${plan.name}</h3>
-          <p class="muted">Yellow Line = Average Trend • Blue = Enter Here • Green = Profit Goals • Red = Safety Exit</p>
-        </div>
-        <span class="badge b-info">${plan.isIntra ? "Recent 15-Min Price Moves" : "Last 6 Months Daily Price"}</span>
-      </div>
-      <canvas id="priceChartCanvas" width="960" height="300" class="chart-canvas"></canvas>
-    </div>
-
     <!-- STEP-BY-STEP BROKER GUIDE + PLAIN REASONS -->
-    <div class="order-workbench">
+    <div class="order-workbench" id="brokerStepsCard">
       <div class="card">
         <div class="card-head" style="margin-bottom:6px">
           <div>
@@ -847,7 +1033,7 @@ async function renderWorkbench() {
           </div>
         </div>
 
-        ${sz.unaffordable ? `<div class="empty-state" style="padding:22px">Raise <strong>My Total Budget</strong> above <strong>${fmtMoney(Math.ceil(sz.entry), 0, sym)}</strong> at the top to generate exact share steps for ${plan.name}, or pick a lower-priced company above.</div>` : `
+        ${sz.unaffordable ? `<div class="empty-state" style="padding:22px">Raise <strong>Budget</strong> above <strong>${fmtMoney(Math.ceil(sz.entry), 0, sym)}</strong> at the top to generate exact share steps for ${plan.name}, or pick a lower-priced company from the Watchlist.</div>` : `
         <div class="step-card-list">
           <div class="step-item">
             <div class="step-left">
@@ -862,7 +1048,7 @@ async function renderWorkbench() {
 
           <div class="step-item">
             <div class="step-left">
-              <div class="step-badge" style="background:var(--red-soft);color:var(--red)">2</div>
+              <div class="step-badge" style="background:var(--red-soft);color:var(--red-hi);border-color:rgba(239,35,60,0.4)">2</div>
               <div class="step-text">
                 <strong>Immediately set an automatic Safety Exit (${exitWord}) for ${plan.unitWord} at ${fmtMoney(t.stop_loss, 2, sym)}</strong>
                 <span>Protects your money automatically if the price moves against you (max loss ${fmtMoney(sz.maxLoss, 0, sym)}).</span>
@@ -873,7 +1059,7 @@ async function renderWorkbench() {
 
           <div class="step-item">
             <div class="step-left">
-              <div class="step-badge" style="background:var(--green-soft);color:var(--green)">3</div>
+              <div class="step-badge" style="background:var(--green-soft);color:var(--green-hi);border-color:rgba(0,200,117,0.4)">3</div>
               <div class="step-text">
                 <strong>${step3Title}</strong>
                 <span>${step3Sub}</span>
@@ -884,7 +1070,7 @@ async function renderWorkbench() {
 
           <div class="step-item">
             <div class="step-left">
-              <div class="step-badge" style="background:var(--green-soft);color:var(--green)">4</div>
+              <div class="step-badge" style="background:var(--green-soft);color:var(--green-hi);border-color:rgba(0,200,117,0.4)">4</div>
               <div class="step-text">
                 <strong>${step4Title}</strong>
                 <span>Total target profit: <strong>+${fmtMoney(sz.totalProfit, 0, sym)}</strong>. If neither profit goal nor safety exit hits, close everything <strong>${plan.closeByShort}</strong>.</span>
@@ -976,8 +1162,44 @@ async function renderWorkbench() {
     };
   }
 
+  // Wire TradingView Range & Overlay Toggle Controls on the Chart Bar
+  document.querySelectorAll("#chartRangeGroup .tv-seg").forEach((btn) => {
+    btn.onclick = () => {
+      state.chartRange = btn.dataset.range;
+      document.querySelectorAll("#chartRangeGroup .tv-seg").forEach((b) => b.classList.toggle("active", b.dataset.range === state.chartRange));
+      if (state.activeChartData && state.activeChartTicket) {
+        drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+      }
+    };
+  });
+  document.querySelectorAll("#chartLayerGroup .tv-seg").forEach((btn) => {
+    btn.onclick = () => {
+      const layer = btn.dataset.layer;
+      if (layer === "pos") state.showPositionBox = !state.showPositionBox;
+      if (layer === "trend") state.showTrendLine = !state.showTrendLine;
+      if (layer === "vol") state.showVolume = !state.showVolume;
+      syncChartLayerButtons();
+      if (state.activeChartData && state.activeChartTicket) {
+        drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+      }
+    };
+  });
+  syncChartLayerButtons();
+  renderRightOrderDock();
+
   await loadAndDrawPriceChart(t, sz.entry);
   await loadCompanyInsiderSection(t.symbol, plan.name);
+}
+
+function syncChartLayerButtons() {
+  document.querySelectorAll("#chartLayerGroup .tv-seg").forEach((btn) => {
+    const l = btn.dataset.layer;
+    const on = (l === "pos" && state.showPositionBox) || (l === "trend" && state.showTrendLine) || (l === "vol" && state.showVolume);
+    btn.classList.toggle("layer-on", on);
+  });
+  $("railPosBtn")?.classList.toggle("active", state.showPositionBox);
+  $("railTrendBtn")?.classList.toggle("active", state.showTrendLine);
+  $("railVolBtn")?.classList.toggle("active", state.showVolume);
 }
 
 /** Populate the per-company Verified Insider Filings & News card using real local API, pre-bundled SEC feed, or direct CORS SEC.gov API */
@@ -1152,7 +1374,7 @@ function renderInsiderTab() {
       <div class="news-card">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-            <strong style="font-size:12px;color:var(--cyan)">${companyName(n.symbol)} (${cleanTicker(n.symbol)})</strong>
+            <strong style="font-size:12px;color:var(--yellow)">${companyName(n.symbol)} (${cleanTicker(n.symbol)})</strong>
             <span class="badge ${n.impact === "Positive News" ? "b-long" : n.impact === "Risk / Caution" ? "b-short" : "b-muted"}">${n.impact}</span>
           </div>
           <div class="news-card-title">${n.title}</div>
@@ -1350,6 +1572,28 @@ async function updateGlobalSearchDropdown(rawQuery) {
   });
 }
 
+function formatVolShort(v) {
+  if (!v) return "--";
+  if (v >= 1e9) return `${(v / 1e9).toFixed(2)}B`;
+  if (v >= 1e6) return `${(v / 1e6).toFixed(2)}M`;
+  if (v >= 1e3) return `${(v / 1e3).toFixed(1)}K`;
+  return String(Math.round(v));
+}
+
+function updateOhlcReadout(candle, sym) {
+  const el = $("chartOhlcStrip");
+  if (!el || !candle) return;
+  const chg = candle.o ? ((candle.c - candle.o) / candle.o) * 100 : 0;
+  const cls = candle.c >= candle.o ? "pos" : "neg";
+  el.innerHTML = `
+    <span class="gold">${candle.t}</span>
+    <span><b>O</b>${fmtMoney(candle.o, 2, sym)}</span>
+    <span><b>H</b>${fmtMoney(candle.h, 2, sym)}</span>
+    <span><b>L</b>${fmtMoney(candle.l, 2, sym)}</span>
+    <span class="${cls}"><b>C</b>${fmtMoney(candle.c, 2, sym)} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)</span>
+    <span><b>Vol</b>${formatVolShort(candle.v)}</span>`;
+}
+
 async function loadAndDrawPriceChart(ticket, entryPrice) {
   const key = `${ticket.horizon}|${ticket.symbol}`;
   let data = state.chartCache[key] || state.bundledCharts[key];
@@ -1365,23 +1609,68 @@ async function loadAndDrawPriceChart(ticket, entryPrice) {
   }
   const canvas = $("priceChartCanvas");
   if (!canvas || !data || !data.candles || !data.candles.length) return;
+  state.activeChartData = data;
+  state.activeChartTicket = ticket;
+  state.activeChartEntry = entryPrice;
+  state.hoverIdx = null;
+  state.hoverY = null;
   drawCandlestickChart(canvas, data, ticket, entryPrice);
+
+  canvas.onmousemove = (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = ev.clientX - rect.left;
+    const my = ev.clientY - rect.top;
+    const padL = 14, padR = 112;
+    const plotW = Math.max(1, rect.width - padL - padR);
+    const sliced = getSlicedCandles(data);
+    if (!sliced.candles.length) return;
+    const relX = Math.max(0, Math.min(plotW - 1, mx - padL));
+    const idx = Math.max(0, Math.min(sliced.candles.length - 1, Math.floor((relX / plotW) * sliced.candles.length)));
+    state.hoverIdx = idx;
+    state.hoverY = my;
+    drawCandlestickChart(canvas, data, ticket, entryPrice);
+    updateOhlcReadout(sliced.candles[idx], ticket.symbol);
+  };
+  canvas.onmouseleave = () => {
+    state.hoverIdx = null;
+    state.hoverY = null;
+    drawCandlestickChart(canvas, data, ticket, entryPrice);
+  };
+}
+
+function getSlicedCandles(data) {
+  const allC = data.candles || [];
+  const ov = data.overlays || {};
+  const counts = { "1M": 24, "3M": 50, "6M": 70, "ALL": allC.length };
+  const n = Math.min(allC.length, counts[state.chartRange] || allC.length);
+  const start = Math.max(0, allC.length - n);
+  const slicedOv = {};
+  Object.keys(ov).forEach((k) => {
+    slicedOv[k] = (ov[k] || []).slice(start);
+  });
+  return { candles: allC.slice(start), overlays: slicedOv };
 }
 
 function drawCandlestickChart(canvas, data, ticket, entryPrice) {
+  if (!canvas) return;
   const dpr = window.devicePixelRatio || 1;
   const cssW = canvas.clientWidth || 920;
-  const cssH = 300;
+  const cssH = 390;
   canvas.width = cssW * dpr;
   canvas.height = cssH * dpr;
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
 
-  const candles = data.candles;
-  const overlays = data.overlays || {};
-  const pad = { l: 14, r: 108, t: 18, b: 26 };
+  const { candles, overlays } = getSlicedCandles(data);
+  if (!candles.length) return;
+  if (state.hoverIdx === null) {
+    updateOhlcReadout(candles[candles.length - 1], ticket.symbol);
+  }
+
+  const pad = { l: 14, r: 112, t: 16, b: 28 };
   const plotW = cssW - pad.l - pad.r;
-  const plotH = cssH - pad.t - pad.b;
+  const volBandH = state.showVolume ? 54 : 0;
+  const plotH = cssH - pad.t - pad.b - volBandH;
 
   let minP = Math.min(...candles.map((c) => c.l), ticket.stop_loss, entryPrice, ticket.target_1);
   let maxP = Math.max(...candles.map((c) => c.h), ticket.stop_loss, entryPrice, ticket.target_1);
@@ -1394,62 +1683,93 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
   maxP += span * 0.08;
 
   const yOf = (p) => pad.t + ((maxP - p) / (maxP - minP)) * plotH;
+  const pOfY = (y) => maxP - ((y - pad.t) / plotH) * (maxP - minP);
   const xStep = plotW / Math.max(1, candles.length);
   const xOf = (i) => pad.l + i * xStep + xStep * 0.5;
 
-  ctx.clearRect(0, 0, cssW, cssH);
+  // Warm Obsidian-Espresso Background
+  ctx.fillStyle = "#0d0908";
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  // Price & Time Axis Dividers
+  ctx.strokeStyle = "#362620";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cssW - pad.r, 0);
+  ctx.lineTo(cssW - pad.r, cssH - pad.b);
+  ctx.moveTo(0, cssH - pad.b);
+  ctx.lineTo(cssW, cssH - pad.b);
+  ctx.stroke();
 
   const rawLevels = [
-    { price: ticket.stop_loss, color: "#f43f5e", label: "Safety", dash: [] },
-    { price: entryPrice, color: "#38bdf8", label: "Enter", dash: [5, 3] },
-    { price: ticket.target_1, color: "#10b981", label: "Lock", dash: [4, 3] },
-    { price: ticket.target_2, color: "#34d399", label: "Profit", dash: [] },
+    { price: ticket.stop_loss, color: "#ef233c", textCol: "#fff", label: "Safety", dash: [] },
+    { price: entryPrice, color: "#c084fc", textCol: "#14091e", label: "Enter", dash: [5, 3] },
+    { price: ticket.target_1, color: "#00c875", textCol: "#06140c", label: "Lock", dash: [4, 3] },
+    { price: ticket.target_2, color: "#2ce899", textCol: "#06140c", label: "Profit", dash: [] },
   ].filter((lv) => {
     const y = yOf(lv.price);
     return y >= pad.t - 4 && y <= pad.t + plotH + 4;
   });
   const levelYs = rawLevels.map((lv) => yOf(lv.price));
 
-  ctx.strokeStyle = "rgba(148,163,184,0.09)";
+  // Subtle Warm-Brown Gridlines
+  ctx.strokeStyle = "rgba(166, 114, 76, 0.13)";
   ctx.lineWidth = 1;
   ctx.font = "10.5px ui-monospace, monospace";
-  ctx.fillStyle = "#8fa3c7";
-  for (let g = 0; g <= 4; g++) {
-    const p = minP + ((maxP - minP) * g) / 4;
+  ctx.fillStyle = "#b8a395";
+  for (let g = 0; g <= 5; g++) {
+    const p = minP + ((maxP - minP) * g) / 5;
     const y = yOf(p);
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(cssW - pad.r, y); ctx.stroke();
     if (!levelYs.some((ly) => Math.abs(ly - y) < 18)) {
-      ctx.fillText(p.toFixed(1), cssW - pad.r + 6, y + 3);
+      ctx.fillText(p.toFixed(1), cssW - pad.r + 7, y + 3);
     }
   }
 
-  const zoneX = pad.l + plotW * 0.62;
-  const zoneW = cssW - pad.r - zoneX;
-  const yEntry = yOf(entryPrice);
-  const yStop = yOf(ticket.stop_loss);
-  const yT2 = yOf(ticket.target_2);
-  ctx.fillStyle = "rgba(244,63,94,0.11)";
-  ctx.fillRect(zoneX, Math.min(yEntry, yStop), zoneW, Math.abs(yStop - yEntry));
-  ctx.fillStyle = "rgba(16,185,129,0.11)";
-  ctx.fillRect(zoneX, Math.min(yEntry, yT2), zoneW, Math.abs(yT2 - yEntry));
+  // TradingView Long/Short Position Tool Shaded Boxes
+  if (state.showPositionBox) {
+    const zoneX = pad.l + plotW * 0.62;
+    const zoneW = cssW - pad.r - zoneX;
+    const yEntry = yOf(entryPrice);
+    const yStop = yOf(ticket.stop_loss);
+    const yT2 = yOf(ticket.target_2);
+    ctx.fillStyle = "rgba(239, 35, 60, 0.14)";
+    ctx.fillRect(zoneX, Math.min(yEntry, yStop), zoneW, Math.abs(yStop - yEntry));
+    ctx.fillStyle = "rgba(0, 200, 117, 0.14)";
+    ctx.fillRect(zoneX, Math.min(yEntry, yT2), zoneW, Math.abs(yT2 - yEntry));
+  }
 
-  const bodyW = Math.max(2, Math.min(9, xStep * 0.65));
+  // Bottom Volume Histogram Bars (Emerald Green / Crimson Red)
+  const bodyW = Math.max(2.5, Math.min(10, xStep * 0.66));
+  if (state.showVolume) {
+    const maxV = Math.max(1, ...candles.map((c) => c.v || 0));
+    const volBase = cssH - pad.b - 2;
+    candles.forEach((c, i) => {
+      const h = ((c.v || 0) / maxV) * (volBandH - 8);
+      if (h <= 0.5) return;
+      ctx.fillStyle = c.c >= c.o ? "rgba(0, 200, 117, 0.3)" : "rgba(239, 35, 60, 0.3)";
+      ctx.fillRect(xOf(i) - bodyW / 2, volBase - h, bodyW, h);
+    });
+  }
+
+  // Sharp TradingView Emerald & Crimson Candlesticks
   candles.forEach((c, i) => {
     const x = xOf(i);
     const up = c.c >= c.o;
-    ctx.strokeStyle = up ? "#10b981" : "#f43f5e";
-    ctx.fillStyle = up ? "#10b981" : "#f43f5e";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = up ? "#00c875" : "#ef233c";
+    ctx.fillStyle = up ? "#00c875" : "#ef233c";
+    ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.moveTo(x, yOf(c.h)); ctx.lineTo(x, yOf(c.l)); ctx.stroke();
     const yO = yOf(c.o), yC = yOf(c.c);
     ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.5, Math.abs(yC - yO)));
   });
 
+  // Bullion Gold Moving Average / VWAP Trend Line
   const trendArr = overlays.vwap || overlays.sma50;
-  if (trendArr && trendArr.length) {
+  if (state.showTrendLine && trendArr && trendArr.length) {
     ctx.save();
-    ctx.strokeStyle = "#f59e0b";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#f5c542";
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     let started = false;
     trendArr.forEach((v, i) => {
@@ -1461,6 +1781,7 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
     ctx.restore();
   }
 
+  // Entry / Lock / Profit / Safety Horizontal Levels & Right-Axis Badges
   const placedYs = [];
   rawLevels
     .sort((a, b) => yOf(a.price) - yOf(b.price))
@@ -1468,7 +1789,7 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
       const y = yOf(lv.price);
       ctx.save();
       ctx.strokeStyle = lv.color;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.35;
       ctx.setLineDash(lv.dash);
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(cssW - pad.r, y); ctx.stroke();
       ctx.restore();
@@ -1477,21 +1798,59 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
       for (const prev of placedYs) {
         if (Math.abs(py - prev) < 18) py = prev + 18;
       }
-      py = Math.max(pad.t + 6, Math.min(pad.t + plotH - 6, py));
+      py = Math.max(pad.t + 8, Math.min(pad.t + plotH - 6, py));
       placedYs.push(py);
 
       ctx.fillStyle = lv.color;
       ctx.fillRect(cssW - pad.r + 3, py - 8, pad.r - 6, 16);
-      ctx.fillStyle = "#060b14";
+      ctx.fillStyle = lv.textCol;
       ctx.font = "bold 10px ui-monospace, monospace";
       ctx.fillText(`${lv.label} ${lv.price.toFixed(1)}`, cssW - pad.r + 6, py + 3);
     });
 
-  ctx.fillStyle = "#63769a";
+  // Bottom Date Axis Labels
+  ctx.fillStyle = "#806a5c";
   ctx.font = "10px ui-monospace, monospace";
-  [0, Math.floor(candles.length * 0.33), Math.floor(candles.length * 0.66), candles.length - 1].forEach((idx) => {
-    if (candles[idx]) ctx.fillText(candles[idx].t, Math.max(pad.l, xOf(idx) - 24), cssH - 8);
+  [0, Math.floor(candles.length * 0.25), Math.floor(candles.length * 0.5), Math.floor(candles.length * 0.75), candles.length - 1].forEach((idx) => {
+    if (candles[idx]) ctx.fillText(candles[idx].t, Math.max(pad.l, xOf(idx) - 24), cssH - 9);
   });
+
+  // Interactive Gold Crosshair on Hover (TradingView signature feature!)
+  if (state.hoverIdx !== null && candles[state.hoverIdx]) {
+    const hx = xOf(state.hoverIdx);
+    const hy = Math.max(pad.t, Math.min(pad.t + plotH, state.hoverY ?? yOf(candles[state.hoverIdx].c)));
+    ctx.save();
+    ctx.strokeStyle = "rgba(245, 197, 66, 0.65)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(hx, pad.t);
+    ctx.lineTo(hx, cssH - pad.b);
+    ctx.moveTo(pad.l, hy);
+    ctx.lineTo(cssW - pad.r, hy);
+    ctx.stroke();
+    ctx.restore();
+
+    // Right-axis live hover price pill in Gold
+    const hoverPrice = pOfY(hy);
+    ctx.fillStyle = "#f5c542";
+    ctx.fillRect(cssW - pad.r + 2, hy - 9, pad.r - 4, 18);
+    ctx.fillStyle = "#160e05";
+    ctx.font = "bold 10.5px ui-monospace, monospace";
+    ctx.fillText(hoverPrice.toFixed(2), cssW - pad.r + 8, hy + 4);
+
+    // Bottom-axis live hover date pill in Espresso + Gold (opaque mask over static ticks)
+    const dtTxt = candles[state.hoverIdx].t;
+    const tw = Math.max(76, dtTxt.length * 6.8 + 14);
+    const bx = Math.max(pad.l, Math.min(cssW - pad.r - tw, hx - tw / 2));
+    ctx.fillStyle = "#1a1310";
+    ctx.fillRect(bx, cssH - pad.b + 2, tw, 21);
+    ctx.strokeStyle = "#f5c542";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(bx, cssH - pad.b + 2, tw, 21);
+    ctx.fillStyle = "#f5c542";
+    ctx.fillText(dtTxt, bx + 7, cssH - 10);
+  }
 }
 
 function renderSectors() {
@@ -1549,19 +1908,20 @@ function drawIndustryFlowChart(canvas, sectors) {
   const cx = w / 2;
   const cy = h / 2;
 
-  ctx.fillStyle = "rgba(16,185,129,0.08)"; ctx.fillRect(cx, pad, w - pad - cx, cy - pad);
-  ctx.fillStyle = "rgba(56,189,248,0.07)"; ctx.fillRect(pad, pad, cx - pad, cy - pad);
-  ctx.fillStyle = "rgba(245,158,11,0.07)"; ctx.fillRect(cx, cy, w - pad - cx, h - pad - cy);
-  ctx.fillStyle = "rgba(244,63,94,0.08)";  ctx.fillRect(pad, cy, cx - pad, h - pad - cy);
+  ctx.fillStyle = "#0d0908"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(0,200,117,0.09)"; ctx.fillRect(cx, pad, w - pad - cx, cy - pad);
+  ctx.fillStyle = "rgba(168,85,247,0.09)"; ctx.fillRect(pad, pad, cx - pad, cy - pad);
+  ctx.fillStyle = "rgba(245,197,66,0.08)"; ctx.fillRect(cx, cy, w - pad - cx, h - pad - cy);
+  ctx.fillStyle = "rgba(239,35,60,0.09)";  ctx.fillRect(pad, cy, cx - pad, h - pad - cy);
 
-  ctx.strokeStyle = "rgba(148,163,184,0.35)";
+  ctx.strokeStyle = "rgba(166,114,76,0.45)";
   ctx.beginPath(); ctx.moveTo(pad, cy); ctx.lineTo(w - pad, cy); ctx.moveTo(cx, pad); ctx.lineTo(cx, h - pad); ctx.stroke();
 
   ctx.font = "bold 11px Inter, sans-serif";
-  ctx.fillStyle = "#10b981"; ctx.fillText("STRONG & LEADING", w - pad - 125, pad + 18);
-  ctx.fillStyle = "#38bdf8"; ctx.fillText("TURNING STRONG", pad + 10, pad + 18);
-  ctx.fillStyle = "#f59e0b"; ctx.fillText("SLOWING DOWN", w - pad - 108, h - pad - 10);
-  ctx.fillStyle = "#f43f5e"; ctx.fillText("WEAK — AVOID", pad + 10, h - pad - 10);
+  ctx.fillStyle = "#2ce899"; ctx.fillText("STRONG & LEADING", w - pad - 125, pad + 18);
+  ctx.fillStyle = "#c084fc"; ctx.fillText("TURNING STRONG", pad + 10, pad + 18);
+  ctx.fillStyle = "#f5c542"; ctx.fillText("SLOWING DOWN", w - pad - 108, h - pad - 10);
+  ctx.fillStyle = "#ff4d6d"; ctx.fillText("WEAK — AVOID", pad + 10, h - pad - 10);
 
   const bench20 = sectors.reduce((a, s) => a + s.avg_return_20d, 0) / Math.max(1, sectors.length);
   const bench60 = sectors.reduce((a, s) => a + s.avg_return_60d, 0) / Math.max(1, sectors.length);
@@ -1580,10 +1940,10 @@ function drawIndustryFlowChart(canvas, sectors) {
   pts.forEach(({ s, rx, ry }) => {
     const x = cx + (rx / maxX) * ((w - 2 * pad) * 0.41);
     const y = cy - (ry / maxY) * ((h - 2 * pad) * 0.41);
-    const col = s.trend_status === "LEADING" ? "#10b981" : s.trend_status === "IMPROVING" ? "#38bdf8" : s.trend_status === "WEAKENING" ? "#f59e0b" : "#f43f5e";
+    const col = s.trend_status === "LEADING" ? "#00c875" : s.trend_status === "IMPROVING" ? "#a855f7" : s.trend_status === "WEAKENING" ? "#f5c542" : "#ef233c";
     ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-    ctx.strokeStyle = "#070b14"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#edf2ff"; ctx.font = "600 11px Inter, sans-serif";
+    ctx.strokeStyle = "#0d0908"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#f7f1ea"; ctx.font = "600 11px Inter, sans-serif";
     ctx.fillText(s.sector.split("&")[0].trim(), x + 10, y + 4);
   });
 }
@@ -1751,7 +2111,7 @@ function renderJournal() {
   $("learningAuditWrap").innerHTML = `
     <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
       <div class="kpi-card"><div class="kpi-label">Past Calls Checked</div><div class="kpi-value">${l.cumulative_signals_evaluated}</div><div class="kpi-sub">Checked today: ${l.graded_signals_count}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Safety Exit Tuning</div><div class="kpi-value" style="font-size:15px;margin-top:6px;color:var(--cyan)">Auto-Tuned</div><div class="kpi-sub">Adapts to each stock's price swings</div></div>
+      <div class="kpi-card k-purple"><div class="kpi-label">Safety Exit Tuning</div><div class="kpi-value purp" style="font-size:15px;margin-top:6px">Auto-Tuned</div><div class="kpi-sub">Adapts to each stock's price swings</div></div>
       <div class="kpi-card"><div class="kpi-label">Market Safety Mode</div><div class="kpi-value ${l.drift_warning ? "neg" : "pos"}" style="font-size:15px;margin-top:6px">${l.drift_warning ? "Extra Careful" : "Normal"}</div><div class="kpi-sub">Automatically adjusts trade sizes</div></div>
     </div>
     <h4 style="font-size:13px;margin-top:8px">What the Bot Learned Recently</h4>
@@ -1777,18 +2137,19 @@ function drawEquityCurve(canvas, curve, initialCapital) {
   const xOf = (i) => pad.l + (i / Math.max(1, curve.length - 1)) * plotW;
   const yOf = (v) => pad.t + ((maxV - v) / Math.max(1, maxV - minV)) * plotH;
 
-  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#0d0908";
+  ctx.fillRect(0, 0, w, h);
   const yBase = yOf(initialCapital);
-  ctx.strokeStyle = "rgba(148,163,184,0.35)";
+  ctx.strokeStyle = "rgba(245,197,66,0.4)";
   ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(pad.l, yBase); ctx.lineTo(w - pad.r, yBase); ctx.stroke();
   ctx.setLineDash([]);
 
   const isPos = vals[vals.length - 1] >= initialCapital;
-  const col = isPos ? "#10b981" : "#f43f5e";
+  const col = isPos ? "#00c875" : "#ef233c";
   const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
-  grad.addColorStop(0, isPos ? "rgba(16,185,129,0.26)" : "rgba(244,63,94,0.26)");
-  grad.addColorStop(1, "rgba(16,185,129,0.0)");
+  grad.addColorStop(0, isPos ? "rgba(0,200,117,0.28)" : "rgba(239,35,60,0.28)");
+  grad.addColorStop(1, "rgba(0,200,117,0.0)");
 
   ctx.beginPath();
   curve.forEach((p, i) => {
@@ -1796,7 +2157,7 @@ function drawEquityCurve(canvas, curve, initialCapital) {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.strokeStyle = col;
-  ctx.lineWidth = 2.2;
+  ctx.lineWidth = 2.3;
   ctx.stroke();
   ctx.lineTo(xOf(curve.length - 1), h - pad.b);
   ctx.lineTo(xOf(0), h - pad.b);
@@ -1804,7 +2165,7 @@ function drawEquityCurve(canvas, curve, initialCapital) {
   ctx.fillStyle = grad;
   ctx.fill();
 
-  ctx.fillStyle = "#8fa3c7";
+  ctx.fillStyle = "#b8a395";
   ctx.font = "10.5px ui-monospace, monospace";
   ctx.fillText(fmtMoney(maxV, 0), w - pad.r + 6, pad.t + 8);
   ctx.fillText(fmtMoney(initialCapital, 0), w - pad.r + 6, yBase + 3);
@@ -1826,7 +2187,7 @@ async function runBacktest() {
       if (res.ok) bt = await res.json();
     }
     if (!bt) {
-      const res = await fetch(`data/backtest_${encodeURIComponent(state.profile)}_${horizon}.json`);
+      const res = await fetch(`data/backtest_${encodeURIComponent(state.profile)}_${horizon}.json`, { cache: "no-store" });
       if (res.ok) {
         const raw = await res.json();
         const scale = cap / Math.max(1, raw.initial_capital);
@@ -2061,6 +2422,36 @@ async function init() {
     renderTopAndKpis();
     renderJournal();
   };
+
+  // Wire Left TradingView Mini Tool Rail
+  $("railChartBtn")?.addEventListener("click", () => $("tvChartCard")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("railStepsBtn")?.addEventListener("click", () => $("brokerStepsCard")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("railInsiderBtn")?.addEventListener("click", () => $("companyInsiderCard")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("railCopyBtn")?.addEventListener("click", () => {
+    const t = getSelectedTicket();
+    if (!t) return;
+    copyText(buildPlainEnglishPlan(t, computeSimpleSizing(t)).copySummary, "Copied full plain-English trade plan!");
+  });
+  $("railPosBtn")?.addEventListener("click", () => {
+    state.showPositionBox = !state.showPositionBox;
+    syncChartLayerButtons();
+    if (state.activeChartData && state.activeChartTicket) drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+  });
+  $("railTrendBtn")?.addEventListener("click", () => {
+    state.showTrendLine = !state.showTrendLine;
+    syncChartLayerButtons();
+    if (state.activeChartData && state.activeChartTicket) drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+  });
+  $("railVolBtn")?.addEventListener("click", () => {
+    state.showVolume = !state.showVolume;
+    syncChartLayerButtons();
+    if (state.activeChartData && state.activeChartTicket) drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+  });
+  window.addEventListener("resize", () => {
+    if (state.activeChartData && state.activeChartTicket && $("priceChartCanvas")) {
+      drawCandlestickChart($("priceChartCanvas"), state.activeChartData, state.activeChartTicket, state.activeChartEntry);
+    }
+  });
 
   await loadExecutions();
   await loadBrief();
