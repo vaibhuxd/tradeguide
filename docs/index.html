@@ -65,27 +65,29 @@
     <!-- Caution Notice (only shown when market conditions shift sharply) -->
     <div id="alertBanner" class="alert-banner hidden"></div>
 
-    <!-- TAB 1: PICK A COMPANY (SIMPLE PLAIN-ENGLISH ACTION PLAN) -->
+    <!-- TAB 1: PICK A COMPANY (SINGLE UNIFIED PLAIN-ENGLISH PAGE) -->
     <section id="tab-desk" class="tab-panel active">
       <div class="kpi-row" id="deskKpis"></div>
 
-      <div class="desk-split">
-        <!-- Left: Simple Company Selector -->
-        <aside class="queue-pane">
-          <div class="pane-header">
-            <h2>Select Any Company</h2>
-            <input id="symbolSearch" class="search-input" type="search" placeholder="Type a company name (e.g., HDFC, TCS, Apple)..." />
+      <div class="single-page-flow">
+        <!-- Compact Single-Page Company Selector -->
+        <div class="company-picker-card">
+          <div class="picker-bar">
+            <div class="picker-title-group">
+              <h2>Select Any Company</h2>
+              <div class="filter-pills" id="queueFilters" style="margin-bottom:0">
+                <button class="pill active" data-filter="ready">Best Picks Now</button>
+                <button class="pill" data-filter="all">All Companies</button>
+              </div>
+            </div>
+            <input id="symbolSearch" class="search-input picker-search" type="search" placeholder="Search any company (e.g., HDFC, TCS, Apple)..." />
           </div>
-          <div class="filter-pills" id="queueFilters">
-            <button class="pill active" data-filter="ready">Best Picks Now</button>
-            <button class="pill" data-filter="all">All Companies</button>
-          </div>
-          <div id="ticketQueue" class="ticket-list"></div>
-        </aside>
+          <div id="ticketQueue" class="company-grid"></div>
+        </div>
 
-        <!-- Right: Pure Plain-English Trade Plan -->
+        <!-- Full-Width Plain-English Trade Plan Directly Below -->
         <main class="workbench-pane" id="workbenchPane">
-          <div class="empty-state">Click any company on the left to see exactly when to enter, when to sell for profit, and how much you could make.</div>
+          <div class="empty-state">Click any company above to see exactly when to enter, when to sell for profit, and how much you could make.</div>
         </main>
       </div>
     </section>

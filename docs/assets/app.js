@@ -415,18 +415,13 @@ function renderQueue() {
       return `
         <div class="ticket-item ${isSel ? "selected" : ""}" data-key="${ticketKey(t)}">
           <div class="ti-top">
-            <div class="ti-sym">${plan.name}</div>
+            <div class="ti-sym" title="${plan.name}">${plan.name}</div>
             ${shortBadge}
           </div>
-          <div class="ti-meta">${plan.ticker} • ${t.sector} • ${plan.isIntra ? "Same-Day" : "Long-Term"}</div>
-          <div class="ti-grid">
-            <div class="ti-cell"><span>Current Price</span><strong>${fmtMoney(t.current_price)}</strong></div>
-            <div class="ti-cell"><span>Target Profit</span><strong class="${plan.isReady ? "pos" : "muted"}">${plan.isReady ? "+" + fmtMoney(sz.totalProfit, 0) : "Wait"}</strong></div>
-            <div class="ti-cell"><span>Safety Stop</span><strong class="neg">${fmtMoney(t.stop_loss)}</strong></div>
-          </div>
-          <div class="ti-until">
-            <span>${plan.closeByCompact}</span>
-            <span>Quality: <strong>${t.feasibility_score}/100</strong></span>
+          <div class="ti-meta">${plan.ticker} • ${plan.closeByCompact}</div>
+          <div class="ti-compact-stats">
+            <span>${fmtMoney(t.current_price)}</span>
+            <strong class="${plan.isReady ? "pos" : "muted"}">${plan.isReady ? "Profit +" + fmtMoney(sz.totalProfit, 0) : "Wait"}</strong>
           </div>
         </div>`;
     })
@@ -437,6 +432,7 @@ function renderQueue() {
       state.selectedKey = el.dataset.key;
       renderQueue();
       renderWorkbench();
+      $("workbenchPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   });
 }
