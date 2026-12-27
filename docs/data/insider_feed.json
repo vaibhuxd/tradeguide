@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:48:25Z",
+  "generated_at": "2026-12-27T12:53:33Z",
   "verified_sources": [
     "U.S. Securities and Exchange Commission (SEC EDGAR Form 4 XML)",
     "Verified Financial & Corporate News Feeds (Direct Publisher Links)"
@@ -72,6 +72,22 @@
     {
       "symbol": "LLY",
       "company_name": "ELI LILLY & Co",
+      "insider_name": "Alvarez Ralph",
+      "role": "Board Director",
+      "transaction_kind": "AWARD_GRANT",
+      "plain_action": "Company Stock Award",
+      "shares": 9.45,
+      "price": 1314.47,
+      "total_value": 12416.62,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-21",
+      "filing_date": "2026-12-22",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/59478/000131021526000023/0001310215-26-000023-index.htm"
+    },
+    {
+      "symbol": "LLY",
+      "company_name": "ELI LILLY & Co",
       "insider_name": "Fyrwald J Erik",
       "role": "Board Director",
       "transaction_kind": "AWARD_GRANT",
@@ -116,6 +132,22 @@
       "filing_date": "2026-12-22",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000304/0000731766-26-000304-index.htm"
+    },
+    {
+      "symbol": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "insider_name": "Glazer David A.",
+      "role": "See Remarks",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 9000.0,
+      "price": 187.12,
+      "total_value": 1684080.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-17",
+      "filing_date": "2026-12-21",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182394026000016/0001823940-26-000016-index.htm"
     },
     {
       "symbol": "WMT",
@@ -196,6 +228,22 @@
       "filing_date": "2026-12-17",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000229/0000002488-26-000229-index.htm"
+    },
+    {
+      "symbol": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "insider_name": "Moore Alexander D.",
+      "role": "Board Director",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 16000.0,
+      "price": 176.29,
+      "total_value": 2866478.17,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-17",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000028/0001823952-26-000028-index.htm"
     },
     {
       "symbol": "COST",
@@ -310,6 +358,38 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000301/0000731766-26-000301-index.htm"
     },
     {
+      "symbol": "UNH",
+      "company_name": "UNITEDHEALTH GROUP INC",
+      "insider_name": "Zaetta Christopher R",
+      "role": "EVP & Chief Legal Officer",
+      "transaction_kind": "AWARD_GRANT",
+      "plain_action": "Company Stock Award",
+      "shares": 74.41,
+      "price": null,
+      "total_value": 0.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-17",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000300/0000731766-26-000300-index.htm"
+    },
+    {
+      "symbol": "UNH",
+      "company_name": "UNITEDHEALTH GROUP INC",
+      "insider_name": "DeVeydt Wayne S",
+      "role": "Chief Financial Officer",
+      "transaction_kind": "AWARD_GRANT",
+      "plain_action": "Company Stock Award",
+      "shares": 118.03,
+      "price": null,
+      "total_value": 0.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-15",
+      "filing_date": "2026-12-17",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000299/0000731766-26-000299-index.htm"
+    },
+    {
       "symbol": "XOM",
       "company_name": "ExxonMobil Holdings Corp",
       "insider_name": "Chapman Neil A",
@@ -342,6 +422,22 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926137966/0001104659-26-137966-index.htm"
     },
     {
+      "symbol": "COST",
+      "company_name": "COSTCO WHOLESALE CORP /NEW",
+      "insider_name": "Riel Pierre",
+      "role": "Executive Vice President",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 3833.0,
+      "price": 1036.95,
+      "total_value": 3974629.35,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-14",
+      "filing_date": "2026-12-16",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000189/0000909832-26-000189-index.htm"
+    },
+    {
       "symbol": "NVDA",
       "company_name": "NVIDIA CORP",
       "insider_name": "Teter Timothy S.",
@@ -356,6 +452,22 @@
       "filing_date": "2026-12-16",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/0001696841-26-000022-index.htm"
+    },
+    {
+      "symbol": "COST",
+      "company_name": "COSTCO WHOLESALE CORP /NEW",
+      "insider_name": "MILLERCHIP GARY",
+      "role": "Executive Vice President",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 1981.71,
+      "price": 1037.54,
+      "total_value": 2056092.45,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-14",
+      "filing_date": "2026-12-16",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000191/0000909832-26-000191-index.htm"
     },
     {
       "symbol": "COST",
@@ -406,6 +518,38 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500203/0001193125-26-500203-index.htm"
     },
     {
+      "symbol": "GOOGL",
+      "company_name": "Alphabet Inc.",
+      "insider_name": "Hennessy John L.",
+      "role": "Board Director",
+      "transaction_kind": "AWARD_GRANT",
+      "plain_action": "Company Stock Award",
+      "shares": 5.0,
+      "price": null,
+      "total_value": 0.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-14",
+      "filing_date": "2026-12-16",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500189/0001193125-26-500189-index.htm"
+    },
+    {
+      "symbol": "GOOGL",
+      "company_name": "Alphabet Inc.",
+      "insider_name": "DOERR L JOHN",
+      "role": "Board Director",
+      "transaction_kind": "AWARD_GRANT",
+      "plain_action": "Company Stock Award",
+      "shares": 3.4,
+      "price": null,
+      "total_value": 0.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-14",
+      "filing_date": "2026-12-16",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/0001193125-26-500186-index.htm"
+    },
+    {
       "symbol": "TSLA",
       "company_name": "Tesla, Inc.",
       "insider_name": "DENHOLM ROBYN M",
@@ -420,6 +564,22 @@
       "filing_date": "2026-12-15",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926137459/0001104659-26-137459-index.htm"
+    },
+    {
+      "symbol": "AMD",
+      "company_name": "ADVANCED MICRO DEVICES INC",
+      "insider_name": "GRASBY PAUL DARREN",
+      "role": "EVP & CSO",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 7500.0,
+      "price": 422.79,
+      "total_value": 3170925.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-11",
+      "filing_date": "2026-12-15",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/0000002488-26-000225-index.htm"
     },
     {
       "symbol": "MSFT",
@@ -486,6 +646,22 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000172/0001403161-26-000172-index.htm"
     },
     {
+      "symbol": "NVDA",
+      "company_name": "NVIDIA CORP",
+      "insider_name": "Shoquist Debora",
+      "role": "EVP, Operations",
+      "transaction_kind": "TAX_WITHHOLDING",
+      "plain_action": "Shares Used for Tax",
+      "shares": 35012.0,
+      "price": 129.86,
+      "total_value": 4546658.32,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-09",
+      "filing_date": "2026-12-11",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000128385426000014/0001283854-26-000014-index.htm"
+    },
+    {
       "symbol": "GE",
       "company_name": "GENERAL ELECTRIC CO",
       "insider_name": "CULP H LAWRENCE JR",
@@ -500,6 +676,22 @@
       "filing_date": "2026-12-11",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000120524726000012/0001205247-26-000012-index.htm"
+    },
+    {
+      "symbol": "NVDA",
+      "company_name": "NVIDIA CORP",
+      "insider_name": "Parker Nicholas P.",
+      "role": "Chief Commercial Officer",
+      "transaction_kind": "TAX_WITHHOLDING",
+      "plain_action": "Shares Used for Tax",
+      "shares": 7954.0,
+      "price": 129.86,
+      "total_value": 1032906.44,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-09",
+      "filing_date": "2026-12-11",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000215218826000012/0002152188-26-000012-index.htm"
     },
     {
       "symbol": "NVDA",
@@ -534,6 +726,22 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/0001243821-26-000011-index.htm"
     },
     {
+      "symbol": "AAPL",
+      "company_name": "Apple Inc.",
+      "insider_name": "Newstead Jennifer",
+      "role": "SVP, GC and Government Affairs",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 2398.0,
+      "price": 350.37,
+      "total_value": 840187.26,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-08",
+      "filing_date": "2026-12-10",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126047716/0001140361-26-047716-index.htm"
+    },
+    {
       "symbol": "META",
       "company_name": "Meta Platforms, Inc.",
       "insider_name": "Olivan Javier",
@@ -548,6 +756,22 @@
       "filing_date": "2026-12-09",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019066/0000950103-26-019066-index.htm"
+    },
+    {
+      "symbol": "TSLA",
+      "company_name": "Tesla, Inc.",
+      "insider_name": "Taneja Vaibhav",
+      "role": "Chief Financial Officer",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 2897.5,
+      "price": 364.72,
+      "total_value": 1056781.99,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-07",
+      "filing_date": "2026-12-08",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/0001104659-26-135696-index.htm"
     },
     {
       "symbol": "V",
@@ -568,6 +792,22 @@
     {
       "symbol": "V",
       "company_name": "VISA INC.",
+      "insider_name": "Taneja Rajat",
+      "role": "PRESIDENT, TECHNOLOGY",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 19239.0,
+      "price": 424.03,
+      "total_value": 8179182.4,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-03",
+      "filing_date": "2026-12-04",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000169/0001403161-26-000169-index.htm"
+    },
+    {
+      "symbol": "V",
+      "company_name": "VISA INC.",
       "insider_name": "Fabara Paul D",
       "role": "CHIEF RISK & CLIENT SVCS OFC",
       "transaction_kind": "OPEN_MARKET_SELL",
@@ -580,6 +820,38 @@
       "filing_date": "2026-12-04",
       "source": "Official SEC EDGAR Form 4",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000170/0001403161-26-000170-index.htm"
+    },
+    {
+      "symbol": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "insider_name": "Sankar Shyam",
+      "role": "See Remarks",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 115320.0,
+      "price": 175.02,
+      "total_value": 20182937.38,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-01",
+      "filing_date": "2026-12-03",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182415926000023/0001824159-26-000023-index.htm"
+    },
+    {
+      "symbol": "AAPL",
+      "company_name": "Apple Inc.",
+      "insider_name": "Newstead Jennifer",
+      "role": "SVP, GC and Government Affairs",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 2398.0,
+      "price": 350.93,
+      "total_value": 841530.14,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-01",
+      "filing_date": "2026-12-03",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126046868/0001140361-26-046868-index.htm"
     },
     {
       "symbol": "WMT",
@@ -614,6 +886,54 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000060/0001018724-26-000060-index.htm"
     },
     {
+      "symbol": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "insider_name": "Stat Lauren Elaina Friedman",
+      "role": "Board Director",
+      "transaction_kind": "OPEN_MARKET_SELL",
+      "plain_action": "Executive Sold Shares",
+      "shares": 1389.0,
+      "price": 180.0,
+      "total_value": 250020.0,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-01",
+      "filing_date": "2026-12-03",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000184024426000025/0001840244-26-000025-index.htm"
+    },
+    {
+      "symbol": "WMT",
+      "company_name": "Walmart Inc.",
+      "insider_name": "Milum Dwayne M",
+      "role": "SVP & Controller",
+      "transaction_kind": "TAX_WITHHOLDING",
+      "plain_action": "Shares Used for Tax",
+      "shares": 121.61,
+      "price": 130.03,
+      "total_value": 15812.82,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-01",
+      "filing_date": "2026-12-03",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000211064326000024/0002110643-26-000024-index.htm"
+    },
+    {
+      "symbol": "WMT",
+      "company_name": "Walmart Inc.",
+      "insider_name": "Guggina David W",
+      "role": "Executive Vice President",
+      "transaction_kind": "TAX_WITHHOLDING",
+      "plain_action": "Shares Used for Tax",
+      "shares": 117.72,
+      "price": 130.03,
+      "total_value": 15307.78,
+      "currency_symbol": "$",
+      "transaction_date": "2026-12-01",
+      "filing_date": "2026-12-03",
+      "source": "Official SEC EDGAR Form 4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000211030426000026/0002110304-26-000026-index.htm"
+    },
+    {
       "symbol": "GE",
       "company_name": "GENERAL ELECTRIC CO",
       "insider_name": "Phillips John R, III",
@@ -646,245 +966,62 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000201570726000005/0002015707-26-000005-index.htm"
     },
     {
-      "symbol": "GS",
-      "company_name": "GOLDMAN SACHS GROUP INC",
-      "insider_name": "LESLIE ERICKA T",
-      "role": "Chief Administrative Officer",
-      "transaction_kind": "OPEN_MARKET_SELL",
-      "plain_action": "Executive Sold Shares",
-      "shares": 300.0,
-      "price": 812.28,
-      "total_value": 243696.6,
+      "symbol": "PLTR",
+      "company_name": "Palantir Technologies Inc.",
+      "insider_name": "THIEL PETER",
+      "role": "Board Director",
+      "transaction_kind": "OPEN_MARKET_BUY",
+      "plain_action": "Executive Bought Shares",
+      "shares": 850100.0,
+      "price": 142.91,
+      "total_value": 122253519.33,
       "currency_symbol": "$",
-      "transaction_date": "2026-11-27",
-      "filing_date": "2026-12-01",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000191038826000018/0001910388-26-000018-index.htm"
-    },
-    {
-      "symbol": "XOM",
-      "company_name": "ExxonMobil Holdings Corp",
-      "insider_name": "Talley Darrin L",
-      "role": "VP - Corp Strategic Planning",
-      "transaction_kind": "TAX_WITHHOLDING",
-      "plain_action": "Shares Used for Tax",
-      "shares": 4880.0,
-      "price": 158.27,
-      "total_value": 772344.42,
-      "currency_symbol": "$",
-      "transaction_date": "2026-11-26",
-      "filing_date": "2026-11-30",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000052/0002115436-26-000052-index.htm"
-    },
-    {
-      "symbol": "XOM",
-      "company_name": "ExxonMobil Holdings Corp",
-      "insider_name": "Williams Jack P Jr",
-      "role": "Senior Vice President",
-      "transaction_kind": "GIFT",
-      "plain_action": "Gift Transfer",
-      "shares": 5000.0,
-      "price": null,
-      "total_value": 0.0,
-      "currency_symbol": "$",
-      "transaction_date": "2026-11-30",
-      "filing_date": "2026-11-30",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000054/0002115436-26-000054-index.htm"
-    },
-    {
-      "symbol": "AMZN",
-      "company_name": "AMAZON COM INC",
-      "insider_name": "Jassy Andrew R",
-      "role": "President and CEO",
-      "transaction_kind": "OPEN_MARKET_SELL",
-      "plain_action": "Executive Sold Shares",
-      "shares": 20000.0,
-      "price": 251.54,
-      "total_value": 5126830.77,
-      "currency_symbol": "$",
-      "transaction_date": "2026-11-23",
+      "transaction_date": "2026-11-20",
       "filing_date": "2026-11-24",
       "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000137454526000012/0001374545-26-000012-index.htm"
-    },
-    {
-      "symbol": "AMZN",
-      "company_name": "AMAZON COM INC",
-      "insider_name": "Garman Matthew S",
-      "role": "CEO Amazon Web Services",
-      "transaction_kind": "OPEN_MARKET_SELL",
-      "plain_action": "Executive Sold Shares",
-      "shares": 14541.0,
-      "price": 252.72,
-      "total_value": 3729331.87,
-      "currency_symbol": "$",
-      "transaction_date": "2026-11-23",
-      "filing_date": "2026-11-24",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000202481326000012/0002024813-26-000012-index.htm"
-    },
-    {
-      "symbol": "JPM",
-      "company_name": "JPMORGAN CHASE & CO",
-      "insider_name": "Petno Douglas B",
-      "role": "Co-President; CEO CIB",
-      "transaction_kind": "GIFT",
-      "plain_action": "Gift Transfer",
-      "shares": 18276.0,
-      "price": null,
-      "total_value": 0.0,
-      "currency_symbol": "$",
-      "transaction_date": "2026-11-12",
-      "filing_date": "2026-11-13",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000122520826008974/0001225208-26-008974-index.htm"
-    },
-    {
-      "symbol": "GS",
-      "company_name": "GOLDMAN SACHS GROUP INC",
-      "insider_name": "LESLIE ERICKA T",
-      "role": "Chief Administrative Officer",
-      "transaction_kind": "OPEN_MARKET_SELL",
-      "plain_action": "Executive Sold Shares",
-      "shares": 250.0,
-      "price": 909.63,
-      "total_value": 229305.46,
-      "currency_symbol": "$",
-      "transaction_date": "2026-10-27",
-      "filing_date": "2026-10-29",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000191038826000015/0001910388-26-000015-index.htm"
-    },
-    {
-      "symbol": "GS",
-      "company_name": "GOLDMAN SACHS GROUP INC",
-      "insider_name": "WALDRON JOHN E.",
-      "role": "President and COO",
-      "transaction_kind": "OPTION_EXERCISE",
-      "plain_action": "Stock Option Exercise",
-      "shares": 73265.0,
-      "price": null,
-      "total_value": 0.0,
-      "currency_symbol": "$",
-      "transaction_date": "2026-10-23",
-      "filing_date": "2026-10-27",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000175439926000005/0001754399-26-000005-index.htm"
-    },
-    {
-      "symbol": "JPM",
-      "company_name": "JPMORGAN CHASE & CO",
-      "insider_name": "BURKE STEPHEN B",
-      "role": "Board Director",
-      "transaction_kind": "GIFT",
-      "plain_action": "Gift Transfer",
-      "shares": 30000.0,
-      "price": null,
-      "total_value": 0.0,
-      "currency_symbol": "$",
-      "transaction_date": "2026-10-14",
-      "filing_date": "2026-10-15",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000122520826008428/0001225208-26-008428-index.htm"
-    },
-    {
-      "symbol": "JPM",
-      "company_name": "JPMORGAN CHASE & CO",
-      "insider_name": "Rometty Virginia M",
-      "role": "Board Director",
-      "transaction_kind": "AWARD_GRANT",
-      "plain_action": "Company Stock Award",
-      "shares": 120.91,
-      "price": 330.83,
-      "total_value": 39999.99,
-      "currency_symbol": "$",
-      "transaction_date": "2026-09-30",
-      "filing_date": "2026-10-01",
-      "source": "Official SEC EDGAR Form 4",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000122520826008053/0001225208-26-008053-index.htm"
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000121106026000012/0001211060-26-000012-index.htm"
     }
   ],
   "news": [
     {
-      "symbol": "INFY.NS",
-      "company_name": "Infosys",
-      "title": "Q3 Results Preview: TCS, Infosys, HCLTech, TechM: What does Motilal Oswal expects in Q3 amid rupee appreciation? - Livemint",
-      "publisher": "Livemint",
-      "published": "Thu, 24 Dec 2026 07:25:49 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQaThsRC1DV2pNSkhUZFpjMFFybTR5TjYyaHhJVEZTWjZSRVdXb096M19jMmFQV2ZSb2pHWkp2bTdYZHMwNEkzcUE4NVRNV19SQ3ZnRGp6YXVIV3FUdEI3OWFXOVM2TXN6UFY4VXB3bDBaTFB6bmxiT203UzVhQmlrOEYyOFVoSUNqR3o0cDc2TXpXS0YxSTNMc19qTU1fcm5nSHpXbDB0SE1QU2pNN0g2NmFqU3NxNjg2SEJFQzk3TThSeFdJZ2ZpNGFxS19zT3FPdWItMzRydXZyQ2otaWxuanpIdmVMSnVTQjVaTi1FNElTX1U4SHNoRGFySmRmX1MzX3NHcnNtWdIBjAJBVV95cUxPRGtZTmFrYVpCTkZGNGVXRGtmaDk3ZWx3R0wwTElVUFY5aTRaYmdVLTROMS1FTm9WR3NFNWFwQ3U4b1VHU3Y4eUJsLTZEcUJDY3J5RnBBZjNXVGc1azVBSXRxekY3aWtoYXEtWDljZmpnZ2tXa3RFbzJoQlpoWjdDS3hyQzlqUEtsWlktZGp2dmMySml3TVlPNllfaHZoTEZBRkN2Y0IwY2xqMGcya0F3TEh4LU5Lcm9URkFuOVdQNERsa2lZMG9GX25oaDdMUkh3S1hsX0loVlNtMkhmeXVxbWhCMkJZV1RxZ2hMZDVGUlB4RDFqUmpLbGRGMWpBQWtGZkNEQlo5eXlYRVJP?oc=5"
-    },
-    {
-      "symbol": "INFY.NS",
-      "company_name": "Infosys",
-      "title": "Infosys Q3 Results: Date, Time, Dividend News, Earnings Call Schedule And More - NDTV Profit",
-      "publisher": "NDTV Profit",
-      "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "symbol": "TRENT.NS",
+      "company_name": "Trent Ltd",
+      "title": "Trent Q4: Profit Up 30%, 1:2 Bonus Issue, \u20b96 Dividend Declared - Kotak Neo",
+      "publisher": "Kotak Neo",
+      "published": "Fri, 21 Aug 2026 07:00:00 GMT",
       "impact": "Positive News",
       "sentiment_score": 0.35,
       "topics": [
         "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVzg4b2VVYTVhT19VS0JJNjRtV0x4WFF6RXJuNTUtVjlRSS1xcVp5Y3hLN0thVV94NmFGanpjQ0w1X014cHo1d29OTkZWSTFuZ0xiR0t6Q0ZTcWo2ZklXTnc3N3htLWh0dE9jaUVzYnVqTVdJMkloNWRCcjc5V3lEVXppZjZEX3BNUnJiZmptaWFKS1JXUE0zbXMzQTlBd1JyZ1d6cXdwQmZaT0FfU1hKU0xtemZ0a1dndkHSAcIBQVVfeXFMTnRhY0ktZmhYaVRLRVhyMmRmUmFJNEtIaUYyQXdobHBEelVhZk1JRDdWWEJNTEZKc0ZOM0lHTnhxX2NnSnFNc3pBd2hOZk9KWVpkai0tb211TUU1NzBDM25Dek9jb1drWUlPN1VKajdpVHFOMzhvT2xsSi1sYmJ5a0VZY2hMZVpmSHZxYk1UbzZjMVNrOXlTMVZ2M3RIcWpYb2FzNE42cm9MdlQ5cVlVVkVGb0tvc1lScmdaMWM2eC1CN0E?oc=5"
-    },
-    {
-      "symbol": "INFY.NS",
-      "company_name": "Infosys",
-      "title": "Infosys shares fall over 2%, down for second consecutive session. What are analysts saying ahead of Q3? - The Economic Times",
-      "publisher": "The Economic Times",
-      "published": "Thu, 24 Dec 2026 09:23:29 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOMWo1cGhDczBQRFF1amJRRkRYTFVGdDY4UEt5UjNmQXpqU1RyRjlEWjNwUDJaMEpxUkVhcUlXckdRSW9VY204TVEtTUVCVDg5YTVJNGE2UGt3eVhTb1gyMHp1NVAzOVZMS3h4TjVXbUxOckM0dk9yRDNSeXJFMkZmLTdrN3MwUXRZOGZwbndvWGgzdmNmSnJXazJ2VWUxX25ld1FyMnRQdzdoeG5uZ2s4TkJncU52QlpkTVRNaFlfTTlxNHJmQ2hhRG1MZmgxYkZEb0ZlMWJHZFdpeTM1OHlvS1JERnRILXZEeVJkMlJPelVQbVJMb2F4VWdCVVZhQUxYc19Z0gGIAkFVX3lxTE9OY2xDTzBhTFh4anFueC1MQV9nTDV1RzlWYWhtUkx1Q21scEJocEpSenpKLXBDcmo0SmR3MGYzbUF1QnE5QURlX2p6SUx5MUtPM3lteTFYTDZrLUNaM2xuU3NrajdqSzdEOTJtSEVpb01LSmtMRFplR1o0NnJUMzdWRFhuT1FEUWJOWE9vcXc5bXNfbGZoT3ZFUUY1c3hBWnRxZDJuOVZlTnlqSk92Q3pnQmVpeHpLUS1WVnE0M2pzYVVFMVVsZ3FkWTBHWHR3b2RpME1Bbm1KTWxCbVp5NERuM3hmYlBMcVRGdHg1SWVHYkZSTGM4T1pjNHJMaEZPRXMtbGFwOTBFRg?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbU42WHZIbW9Ob1pjV2prMlljcXVSV2FmTTdLOV9oTGhMTHhxWV9zRGZDWXBuODIybXp2ZS1pWTZFOTJPYk1tY19CbDVuWW1yOUtSSlZ4Q1Z0cUl6Ykdwcl9TVGtQa2QyU2x2WllRYXY5enFDWjMxcTU4VHBBR0pxTDIxTTlNVlZwMUswZWJQOA?oc=5"
     },
     {
       "symbol": "TRENT.NS",
-      "company_name": "Trent",
-      "title": "Bucks Reacts Survey Results: Gary Trent Jr. Punishment Deemed Fair - Yahoo Sports",
-      "publisher": "Yahoo Sports",
-      "published": "Sat, 26 Dec 2026 17:14:06 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRERra3dXZnlFNUhNcGZqNGxVQjlHMVlueUhKNGl3VWtWMURzSXBLdHVtbWlyZFhjb2V2WnVWNThYdWdXcEVBd3ZWQVhrRFcwRVYyYnFHTEdNcTl0bkNXZWNUakZTd3FnOFBaQmwzQ3ZyUkJhcTYwVC03NUh4OW9CQURJXzYyb3BUdFRpMmZn?oc=5"
-    },
-    {
-      "symbol": "TRENT.NS",
-      "company_name": "Trent",
-      "title": "Trent Q2 results: Net profit rises 23% YoY to \u20b9464 crore; operating margin improves by 137 basis points - Upstox",
-      "publisher": "Upstox",
+      "company_name": "Trent Ltd",
+      "title": "Trent Q2 results: Net profit rises 9% to Rs 490 crore, beats estimate - Moneycontrol.com",
+      "publisher": "Moneycontrol.com",
       "published": "Thu, 29 Oct 2026 07:00:00 GMT",
       "impact": "Positive News",
-      "sentiment_score": 0.7,
+      "sentiment_score": 0.7843,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOajkzVnZFd1lQcEYxazdWM0FJTUhROFF3OUx1LTA2OFJUUjFSMDkxUXZlcnhxMTZUVTNOM1ZOVGdhYzBSNmIwcFFJZmpzd0hWQmRjdi1yaUx5T21DdHB2aGtUTm9XOVRhMFBlXzVNWkFKaE1oNVFkVC1hczNYR3Z2TWdsZjdTRXZNZk1nTUVaWjJubHhNRE5NemZ1Sy1wdkVOcFhJci16QmRRdXppRU1QYlVmVFc4ejZYeHpudHNvRncyZGIxcXdMbmIxV0hoaEt2SEJ0QW1Fc3V6V0M5dWNjU1dOWnFZNVF1T2ZLVlhmWmxVRGM?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNTVjTEdGeC1CZ1NCaGRtTG1NcDJoaWpmdWZMMGtPRHViU3VCdE5jOXNVbFQyUzRtMnpXNnlicUZmN2MxYWpUbzdFTkJkaFhnMkIzcklhLXNtYktSUmJDVlhGMGNwc1pOQzJZanJfSEZJYmlwZHlZQTdDM1lVWHV6NldUWWRSZjBTTldoM3h3ZXJVbjVGNnY5LW4tS3ZaeC1SNFBUTW9lNjJNRkNmZWtuTFJLdUJUTEREOFVhV2d1Z1ZFYnQ4bU1wTmRuUmHSAdIBQVVfeXFMTklMRHQteTV5TWxIUG82RkdsQVdvTnJ0UWh1U2R5RXZHbUpESW1feWNxc0psZUU5UFE5UjEtVTFXVXVqdUtEVXd6N0hpQTlCT0E3U1ZuNjlXcXFPWHpkZTFoNkpQUjVnMmZzYmEtT2k4OUpBVEZ6UWE3YVZwU1Axc1NsUWR0WnFhWkVyZzVyelJzZnlVS3hhNVBTY2ZCdmY5N0RNRE9jMXJXVEJ1UVdNUXJQUG82bnd6RWI5STctdHFkSzN4aW5OMWZHM1NsQmoyQmVR?oc=5"
     },
     {
       "symbol": "TRENT.NS",
-      "company_name": "Trent",
-      "title": "Bucks Reacts Survey Results: Gary Trent Jr. Punishment Deemed Fair - Brew Hoop",
-      "publisher": "Brew Hoop",
-      "published": "Sat, 26 Dec 2026 15:00:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
+      "company_name": "Trent Ltd",
+      "title": "Trent Plunges 34% After Bonus? Reality Behind the Sharp NSE Drop Revealed - NiftyTrader",
+      "publisher": "NiftyTrader",
+      "published": "Thu, 04 Jun 2026 07:00:00 GMT",
+      "impact": "Risk / Caution",
+      "sentiment_score": -0.9412,
       "topics": [
-        "EARNINGS"
+        "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcmd1M1NFbEhHbE9qbmlCczBaM2hFdGVrX1AtaHZYVnpQZDQtQzVua1Q0MkRVOEFxektlQkt4UkhUYjc5QXA1T0sxVHN2VGpoS2ttbTI4MHJnWHdhQ3k1OWxIZnVKWW5iLXRuSGZ4Z1dNMjVSOHI4RXBHZGNzQ0VYM2hXYVdqb012dGxIdTlEYlNaaDdxSzRsMGc4LUZJWmF3WjhTN2w5UXcxdVdwM1RUUA?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WMEhXWlkwa3piZjJIaHpqd3FDUUM0ZTZtdk5TZklSZ0Jxanp3NldjOUoya1NLbTdHZExtcE1ET2lKR0xnRktzSzJxZ3c4YWdkQlJVc1UzQ1psbGtxek92T2dsVThFcko3YzRFQTRqWDdJWUNZUXd2NWROX3o?oc=5"
     },
     {
       "symbol": "RELIANCE.NS",
@@ -913,13 +1050,13 @@
     {
       "symbol": "RELIANCE.NS",
       "company_name": "Reliance Industries",
-      "title": "Reliance Industries Promoters Buy 4.26 Lakh Shares as Stock Rebounds Nearly 14% in a Month - Kotak Neo",
-      "publisher": "Kotak Neo",
-      "published": "Fri, 20 Nov 2026 08:00:00 GMT",
+      "title": "Reliance Industries Takes Direct Ownership of Network18 Following Promoter Share Transfer - marketscreener.com",
+      "publisher": "marketscreener.com",
+      "published": "Thu, 24 Dec 2026 02:20:11 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQnhERFRHTmt4bVAwRDlDUTYtMWVIeFRkekNMWmpGbjRWWWE1Nng1RVhPM1p2czRoam04WnZNenJqc1F0UFJSdU9NdXFVdXV3Mk1JNG05aDFVbGNkR215OEZ1czlGV09xVmpZTkg1eUM4WmE0SWtfSEdqbDVyczRUYXl5WE9ydU04Wk9pOFpR?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZjFlbUpkZ0d6UmJVOFc1VFljNFdBa2ZjZFlhcC1sTDF6cVMtSjdFLXNBeFFTcElTMHlhU1VMczI2WlM0TVVNaXMzVlhwYzYxYk1WR3N0dmtqaFVmUUV4aVNVb2FuN0Fsc0pJMkFGbkI0VEQyZFpjQkVaQjBHRHZNZ2t3NjMzOVI3c1g5YVV2aWl1UlZhZFhMX3QxcUNieXYycVlLRkdlaEx3ZHZ5R3hMUDJoOHZuSkFXS0VRRVVKdm9vYnBxeUFxeXkzcGJzbGtHQzRVTjRBWlRPQQ?oc=5"
     },
     {
       "symbol": "HDFCBANK.NS",
@@ -938,47 +1075,83 @@
     {
       "symbol": "HDFCBANK.NS",
       "company_name": "HDFC Bank",
-      "title": "HDFC Bank Limited Schedules Board Meeting for Financial Results and Announces Trading Window Closure - Nasdaq",
-      "publisher": "Nasdaq",
-      "published": "Tue, 22 Dec 2026 11:39:00 GMT",
+      "title": "HDFC Bank Q3 FY27 earnings schedule out: Check date, share price trend and other details - Upstox",
+      "publisher": "Upstox",
+      "published": "Mon, 21 Dec 2026 12:16:45 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPX2JTak0tYk9wYXp0TVJpZ1RmYUx0cU5mSmhpb0sxYVVNNGNBWjZaQnNxS1p2Q1UwY0dhQ24xY0NMa0haSHhOaEh5ekFPbE1OVG5YaGR6ckZSTmVVbFRwdWx4NGRna21FMjQ1VXpTSEZUTExkMndKcDVmOFlBbnJ2bk1kVTYteU1mR1dxWWM4Slluc2hJSnk3ckdVQ0ItbU40bkdrdW1TbFAxMzFTbGphNkhvYlRJT09lbFMxLQ?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPR0RoVzdmME9QZzczcnBmWUUxQjNzbm5rdnRtRUdxWXgxdXhQNlM3aldzeTNKZHM2ODdpZ0NiV2tIekNyQmt5dVBEVjEtWGF2RTdFMFMxOXlBOUpGbldzQXd3VHBqMXBSQ2Y3Mkw1Q2R2N3VVRHhBdUpmODVONWcyb3BDbzNKeUJxai1XZXhBYkZVa0owMFNpM3M2NktFRmFURW5oZ2szYXpZWEhERFVOcFNtMnhpLVBTMXMwSXhpdXBXbHk1a1RqV2lXQlc1VnBDNzZrTjBEcFBnOE1UR3ZBdEhB?oc=5"
     },
     {
       "symbol": "HDFCBANK.NS",
       "company_name": "HDFC Bank",
-      "title": "HDFC Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit",
-      "publisher": "NDTV Profit",
-      "published": "Mon, 21 Dec 2026 11:46:44 GMT",
+      "title": "HDFC Bank to announce Q3 results on this date. Should you buy the stock after a 13% drop in 2026? - The Economic Times",
+      "publisher": "The Economic Times",
+      "published": "Tue, 22 Dec 2026 06:49:30 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPay1yWVc2WW9Mci1NeTdNbTVVaXNfVkp4LVRPc09FdlV3aWtwQTk5ZnRTTzhZNFBSaWd4ZGdsdlhrMVVjdkl1T0NTQV9HeHFqbWtKNmZqR0h1VjdLeXVrQnpuc1dBWEx0MFBpQk9GUmI1cEJRbElDZVNQUlVpLVJvS1N2ZFBVUC1xcm1WOGkxWGdIeENmZjZvenpqTEdfd3BBanpoR01md0dwb0FoNlZwOHBYd1RsVEFxdTFJX1JSVG9RV0p3TDd6WVRRVERSdFBsQzZELU1rT08tZE96WVBvSWx0b1EtLWs3MkFfbV95Tk5JVHFWY3JIZURRbFTSAYICQVVfeXFMUHZQVmNjNkp5Ukx3RmxORHZ2YVo2SFNlcDBvbkYxbk9xR2JMekJFNGZvU2FkakluZHdTNW1EV01oNm9SQkpmV3FEX0E3d1BRekVicGNOTDdpRmtFUXlEN19ZOVRad09ULWZuSGhqUFFHR0lNZXJqSWdwX2hlRUlJR0VqX1lUMUNEYS16VmVxRWlKcng0NUxOd2VQRDQ2Z0g5YXRqcjVNOVFrYWdJSXQ1QnVvcG0zREpXNmNvdl9GT3ZhdnJXWmNCeUFTR3Vtek41ZDZMWXdIcGVvRTdCQVRjcllTQ0FSdjFtYWJYSW1WQWlldlZ0YWp3MFlESFp4UUJRMTJn?oc=5"
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "company_name": "HCL Technologies",
+      "title": "HCL Technologies Dividend: Check Dividend History, Record, Ex-Dividend & Announcement Date - Kotak Neo",
+      "publisher": "Kotak Neo",
+      "published": "Tue, 22 Dec 2026 23:54:47 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.35,
+      "topics": [
+        "CAPITAL_ACTION"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9UbGZGNG5SVkpuR1BSaFlmUE9ia3FrdUZJckVfWUhoZ2J1RnFLTm8yX1YxRGM4ZGhzNFhZN3Z5LVk0cU9QTi1yLWo5MFh0T1NTczZ3amlPMHg5NTFqZ25raUJoTnhfV0puZTJnak1xQ2JDTE1LX2NtTzBzQQ?oc=5"
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "company_name": "HCL Technologies",
+      "title": "HCL Technologies Share Price Could See Higher Levels; Technical Analysis for HCL Tech and Fundamentals - topnews.in",
+      "publisher": "topnews.in",
+      "published": "Wed, 23 Dec 2026 03:53:45 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVFJueFFpLWswWnF6UnFKM1NUYjZCRjZsVVlzelM1YW04cGZvSnFqQS1ETy1sMDI3eXJyR1NXTUtDdEZpUWw5aTdkX1RodXpsdjN3anVLdjQxclB0Y0Q2UVZDLVpLSnZ2MUpIS3NJdmxXNWQ4NUk2X2FHbUR1dUVSQ0xNNno0UVNqdGE0cjNQTGNGWV85UHdjSEpjLXJaNE1QWDQ2YzcwMjltTFA4YjBGcjZVaG9ZRGs?oc=5"
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "company_name": "HCL Technologies",
+      "title": "HCL Technologies Q2: IT firm declares interim dividend of \u20b912 per share for FY27; check record date, other details - Upstox",
+      "publisher": "Upstox",
+      "published": "Mon, 12 Oct 2026 07:00:00 GMT",
       "impact": "Positive News",
       "sentiment_score": 0.35,
       "topics": [
         "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYXl2YWw0VGEyMUhUcDc2ZmZYbXpPb1pHLVQtcnc5UlBZU0o4bVE1aXVuajI0N2xIMXJMbWhrSzIyS1ZzdWxES0RJOFVDT00zX1pVQmVuQTBpY0J3MlpYcEhnaEJTTHhaX3BXaUVzSXJYVUE2SUhrcm44Q2NueXFuUXhnMUJoaWZBTkktMGdiYWl5c1dCd2tYVVlyNjM3eXowQnRxYUhGeEpBMlVCamxLUjVhMHdLNnVCSktONFRKTFg0VUs10gHMAUFVX3lxTFBtMTA5Ty1JZGpTMDRfdVNoS194Y25DUlR5YlRySjA2LVFrbHUxQTh5LWFJZmY1bExOXzMyWlNHYk81LUo3T1BGRzNmQlNpVDFyUk53S0xCbjRLZ1dBV0EzNUgtZFVEdXYwd2tNbUpaZG9BREZwYTN0eUN2MkQ4TXFzM2llSDFSMzFkcWRjdTBqMEVVeVRBVGFHTUUtNW82cHVFMDZSODduM3J5Rk4wOERjNDNZbDM2dzIweUVmT3lOLXI5dVlBald5WjFWRg?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQM3B3NU10TjVSU0ZFbmZjS0lZNEgxcVZZUU1HTUU1YmlvQ1pTZWw2bnJscVdETmRmZ3NnZmRRajdmMGhIZlhvLXk5cnNZQjJfZ200RUpOV1F6bnh6UmFscnhKNks4enRrZkpnRy1yN1ctNENMRXdXNGs0Q2ZXMlNSWGlfbTg1eGNzTUFEMkZkeXI3R28zeVZ3c2txRGJDdFN6ZVFWaHMzRUVRVk1IU3Z5cHZzcnlmWkwwTnhTcm1HQXFtSnN6QmVPUmlXLVVkV2tTMmF0M2U1eHlIMldfaDhnTnJoVnlRTUdRcUdvMENNUkFmeW9YeHJWamJxd0lFNUxEQmc?oc=5"
     },
     {
-      "symbol": "TCS.NS",
-      "company_name": "TCS",
-      "title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared in exchange filing - Details - Livemint",
-      "publisher": "Livemint",
-      "published": "Wed, 23 Dec 2026 13:17:52 GMT",
+      "symbol": "INFY.NS",
+      "company_name": "Infosys",
+      "title": "TCS, Infosys, ITC and SBI Among Top Dividend-Paying Stocks in 2026 as Total Payouts Cross \u20b95.5 Lakh Crore - Kotak Neo",
+      "publisher": "Kotak Neo",
+      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
       "impact": "Positive News",
       "sentiment_score": 0.35,
       "topics": [
-        "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPTVBObW1lUEJGQklCNjVNcHVHVWdQUW1aMXBTTmRDcEVfbzdpSUNFNC1NeGdwYVEtVUNVNkxlVEpLWGdsRllaWlJLdF80eF8yUTVmU2Ytbm0tZ24yNVdpb2xoUGdsMnNtbE1ZY25VRWNjRUpoQXVDSWlYd1BYOG43cTJsWXZ4TW1fZEEtTldoTlpoNFowUnFaQm5lWlRkMTViNzhUQXJFUXBZRjVOWTNvX3JoS1hRenNTdjVrUkZZM1UxeHJvVFhWYWcxTUVFMnVjWk5qQ0NTLUMyd3FLQ0V4UmhhU3F0d2Q5NlJLMmE3RmpaZGIyTGlWVWNYeUYxa3hmMjEzSm9oOTFVbVFsSXpZcEVn0gGXAkFVX3lxTE5iZmNOeVRFczJnUkhSMndhNGQ0NFo1Qk9CV09FbElXczNaMEc1NmRZbkdtMExCNFFBRG5TQzF0ajhGd3owZmtCcFFBNkdSd1RoejdkQlBZNFhicUdxYWxaLU5HT0cxSkhSam9nbVNMc01HWjR0R1A2S3VZaUMwS1NPSlRHSEhyeWFhb1dGMGszZmVsX1loNVBZdGd6VDRuM1Q2aDV6Q2xfZHNHZll6OWt5OXpKLUh0TlRBVzFTcnR5WG42ay1YQVJwMTRCUUVwYzhnY3pTT0RJa3hGbzFBbXBLemVtZ3E1WmZfX0MzbkR5TEtRZVVsTlRJMVBxU0pGZ0Z3NGluakhwbm9ER05EUllwWE1sMWF3bw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOX0p0S0lMUG01ZVp0MzlKbDh3S1FENzE5cE40a3lWSGVVR2trWGJPTWhNVGxuRWJOVG00aGIwSlloNTNrM0dGbnNvcjVwcjRkZVBZMFpJWkozYXZBLXprcl9zUVFRblVET0g4andQQnc5QWpyUms3ZzBPRVZ1T0MwT1plcEJJYktBWHBFNWhiQW5KbHVQVmtMZWZxalhpTnp2STBUSDVCLTFZVVlMR010OTg3NDRjeGNTLWpPTTZwYTBJY1JqTER3bHFKN2RmMUhXbkNJSnk3TQ?oc=5"
     },
     {
-      "symbol": "TCS.NS",
-      "company_name": "TCS",
+      "symbol": "INFY.NS",
+      "company_name": "Infosys",
       "title": "TCS announces record date for 3rd interim dividend; Q3 results scheduled for January 12 - The Economic Times",
       "publisher": "The Economic Times",
       "published": "Wed, 23 Dec 2026 11:55:48 GMT",
@@ -991,105 +1164,189 @@
       "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQX0N5b2pHOTdLdEVjbHhMaDRsbTJoaEZGM2k2eTgyVDljbnR0X09VV3V6anNXU3VidjN4NEVUb3F0N0l6VkNoSTFFNEo2ZUk3MVBvYUpDX1pUU0x0TzdNN0NDUThKNkI2YWZ1WllkSnJSalBNYVNiNzhZenNIbkRnbzRzSWNVZmJieUo3b0p5MFJxaWpuOFVveDd6N2xBQzhFR3dpRGhZb192c2xlMWswQ0FOdFI3clVLU3FTb2pIcXRLLThpUTIwUzk4X3FMcHVxR3Z1Z1V1MUs0OGN1SDFVSlhJM1JPTVJkU2M5RFQwRnI0Z9IB9wFBVV95cUxOMFR1eWZZYjNaMXpGbGI2d0Z3RldaM2NKbDBsODY5Tk1CQXFZMUpLVVI0RjY2cEhoVTU0NUJjamR1cTdvU1JjM24yMzk2VEQ0WU4xR0x5TWpiYjZtd1dtc1RSdmtWaWpPaXRzX2lvS2ZWUlpFN2xLWnpkWFNvRGtycmtTNXJLOUFUZjV1UXdJRktTZWctOVRMOTdqT3R2NVV4MkRLR1V4NWJjYXYzNFliNnE3RnFndnljVFVYREp4SXdZaGMtZ0xqVWFuVEdUeG5RM2ZvV09rcmZLZUk1NnpHRnRNTGc2NHBXQW9kS21mbDFZWE5GLWlZ?oc=5"
     },
     {
+      "symbol": "INFY.NS",
+      "company_name": "Infosys",
+      "title": "TCS, Infosys, Wipro Q3: Rupee gains may test margins, cyber attacks offer limited lift - The Financial Express",
+      "publisher": "The Financial Express",
+      "published": "Thu, 24 Dec 2026 11:14:35 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNeXpLdkc2cU96SEhreUNZUUJnWFpMblFSQW1zcGVtRGxFazFzUzVnLTRQbjl1SjlWcWtSdFhVR2VIWGNKZTRMTDdGUmFJTVhsbGNJRVR4ajdkczgzNzJlQ2VTZ2k3V1huZkRrdWpBdm1SRnpLRnhqVkVDZk8taFNxZW41amk0eVA5WEMtNV9rQlRkU2kxckNFbHFjN2l1ZV9vZ1NtQmNhUUQ4UFB4QW9fblN3V3ljZk9VM2N4ZHZTTHNGeFpfcnh4aFJtc3VpWGM1ZzNDRHAxd0p2d9IB4AFBVV95cUxQSTMyYm9wcUN1bV9GMS1BZWdfVkxvQkdabWFxVFNLRVVqMG55RjktNDZmOVhvaEJxOHJmdDEzWFhzNkxKejVNa2xzUW8yQjRFREVmR2pZMDA3b1pOV2J2dWtDZFMyaUZxTGQzSU5NOHY0OWRIOFM5YTNWeU9PQmdOX2MwTU56Nl9nRi0zcDd6NTgtbmFXdVpTMjhJcFBBX29BSFJDX1ppNkJpcFdWdWJiVE81cnE5OWY2Uy1tQ1hPalF2QUpyZjRfT1Rwa1h5OHZoN0hLb1JxNXFQUjJCNGRZdg?oc=5"
+    },
+    {
       "symbol": "TCS.NS",
       "company_name": "TCS",
-      "title": "TCS Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit",
-      "publisher": "NDTV Profit",
-      "published": "Wed, 23 Dec 2026 11:47:06 GMT",
+      "title": "TCS releases Q3 FY27 results schedule; third interim dividend issue in focus; check details - Upstox",
+      "publisher": "Upstox",
+      "published": "Wed, 23 Dec 2026 11:42:51 GMT",
       "impact": "Positive News",
       "sentiment_score": 0.35,
       "topics": [
         "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSFlzc0c2Y29OMTdCTWM5QXRVcXA4aFJPcDM1SjdiSW1SZ2M3cHZHalFkOFg5a1FLTnZSeFZCaGNHaGE5YzZnbUlQNk5aSVVUcEVFTjA2Q1BWN2JNVFFCZTlEbXlSN2hycVZ1eU5sX0ZlUFMwSVd1STJoUnZPN2htVlk5M3dvSV9uU2hqQUIyN3d6a3g5d3VYSExqSVVxVU1TYVVpeWxRRjBaNG5kRkFIcnY5SXFqMk9TeHZNZtIBxAFBVV95cUxQMklDWDJvT3pUWWx0enZMR1gyYmdrR3huMjZCZ2wydmkzaGxoNTJNaHM2WTFzSVFqajV2b3hJbnlHS3prSFpPMTZ5YXhXclFReHVNb3d5REY3NlV3cFR2S1NudEtHRVpBejVDd1JoOF9qTzBOd2tlMFVkRlIwS1JqVVh4aVdHeC1XYnBYTFN0OVJzWEhxNGM4MWdMNTBYdVV3cXdaX2JRb3ZGdjltOVhCM3A4VDZoMUJ2Y3N6Z19JTm9wbXVj?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQV0xTTEVJV1RtdXJzOHdPS09TaG9yVnlFRW9PRHhybVF0TUZzLWE5WDRJS19LUEpBd3JtMl9GYUc3elRsU0NyNXhVWHYwZXRqb1o1eUR6Mzl5RHp2U3N2M3Z3RTRmRTU5QVg5Y0J2ZHdELVF3WnlRLUUwTVhsTUJVY2FQUFNraDVIVnkwN2dMZFJuM1hLN29xSEduZ050LWFlSzdZTWF5T3RtUDduZTZBcG1kaVBSRWpQSXFLZjZxZmlNeWxWaVQ0cTFOS2lya1p3UW1ZdjZwTFBLZjZnc2s0ODljMA?oc=5"
     },
     {
-      "symbol": "HCLTECH.NS",
-      "company_name": "HCL Technologies",
-      "title": "HCL Technologies Ltd. Share Price Today - HCL Technologies Ltd. Stock Price Live NSE/BSE - CNBC TV18",
-      "publisher": "CNBC TV18",
-      "published": "Thu, 24 Dec 2026 10:29:00 GMT",
+      "symbol": "TCS.NS",
+      "company_name": "TCS",
+      "title": "TCS to consider third interim dividend with Q3 results; tentative record date set - Business Today",
+      "publisher": "Business Today",
+      "published": "Wed, 23 Dec 2026 12:00:31 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.35,
+      "topics": [
+        "EARNINGS",
+        "CAPITAL_ACTION"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSDJHc3dRWWNUZFpEOTRZN09fUXEyQmV4SDlzbnpHS3NJb0Z5OV9MRmYtV1hQMkIxZ0lKR1ZZU0NLSEtJNGstaWpueEh2d2tjUXBTTXF0bHlNdHVPQndERjV0WkF0bVBlY0g5QzRxZGpySHVEb0VjbWhiaTBkTWItNDJTMUZUMjh5TFBJYlMxVFozR3NrdEU4MHdoaTUxLUNCU1FFYnZYRDBCalhkZ2tWQmUyZjE3ckhaZ2I2ZXhTNGRSR1B0bTNhbjV6LTlIZmI5Q0dzSGcyQmZFV0JxTVJUNWNB0gHnAUFVX3lxTE9ZNExtYVcxM3ZTdExoeHhGc0VfWmw1d3VjSXlHUnF2R2NBcWtzQXRQOWFJdC1hNGlrTjEzeEpEWXBWdlgxX2ViZWFYdnRpUzF1cU8yOHotNGl3TVdCMUhESDU0V01ES0NiczRkVmdzX2J6U0VNTTZMZjhTX1JheFQ3SFhPME5DbEU5cVJISHZFREFGTDJzN0VvVHFUSjFRVW50ZFZmQWZ1a2NQOFpsWDJDMm16em9NQnJ0dnkySnNmdVJULU1uQlBqMmswQ0t4Vlkxck54d3RKLXQtTnYzT2hWeU9mWGdGZw?oc=5"
+    },
+    {
+      "symbol": "ETERNAL.NS",
+      "company_name": "Zomato Eternal",
+      "title": "Zomato Share Price today: price action and fundamentals - Univest",
+      "publisher": "Univest",
+      "published": "Wed, 23 Dec 2026 08:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNcHJweTZ1V3ozZy11X1FBX0xRVGNMSng4R3BNRVI3WXR1UFY5Z3lTTjZSRWg3eFpRYnNjNE5OZTNBREIwQU1XbktKYmRjY0MtMVRqeFhacXhOemtBU2RTUHVncGN3RTVGYmcwQnFQbFdSSV9WdTJZa3Atc3dEenpPa09xMHk?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAwZ00wT3pZVUdHNlNiVVdmR01saTZQSlJoanhsLXg3UzR3SGJsZHU3NEp5WnJoMWEwNy1CZTF3cTJ0MElDUlE4TGlZbzVwVmVMUWNQcVpUWjYwYU01S18zUDVoUEppQkxCNHAwT3hYeTdmMjdGb2c?oc=5"
     },
     {
-      "symbol": "HCLTECH.NS",
-      "company_name": "HCL Technologies",
-      "title": "HCL Tech Q3 results, dividend 2026 announcement news: Check earnings schedule, share price history, yield for IT major - Livemint",
-      "publisher": "Livemint",
-      "published": "Tue, 22 Dec 2026 08:42:20 GMT",
-      "impact": "Positive News",
-      "sentiment_score": 0.35,
-      "topics": [
-        "EARNINGS",
-        "CAPITAL_ACTION"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOMU5XUDN1VVNQeno0SndDMDJKY1pjX3NPbThsNjZPbjBpYmZhYXhWWmJ6NmhpeHN2NEVzSmFQUG02VlNMOXJzUVFHdktsQ2drbVNiU0dtaFZMZ1V4MElUVmM1NWVRQm4wbW1nczg2UHNmX01Zbm5McjJuYzF3N3pLZVNNbXpzYzEtRWJhanNFSmY5aDd4ak1VVzhGTDNaMmVpWWhwRXJSdUoxampRQXVTam9lQk5SZXRXdl9uZk9qckNaaTdITFN1WkVqbzctNmxBSFpnQzRzNW9hbTFUY2VXbmd0TGh3TmtibXdQVFBwY3hxbFZLdmE3ZTVB0gH_AUFVX3lxTE9fZ3RZTThacGcyNW9idnY4UE1LdVIyWGdWNHhRNU9DU3dGVmk2RTV5VVhZWWY4ejk2WGNwdlNQVWVhb2p4aWJEYXRXOWlHMDRPOHRCbUtQbVo4cUNDUVRjWXFWUklIbmUyVHZRNlROazlWMzI0RzlUQmNCVlV4UDlkbGhDM0JfcnlKdnRLM0JIdi0xa2RUQkk0U2lMZTNIbWtzS013Y3FpNGl3Wk83M2ZOR0VFRndMNTluOFlzM08ydU84Sjh1SEtZUTZqSHdLRXJXWVJjTi1hbnQyZXFSWjJyUnB5aGZUUFQ5ajBIanN1QnB6dmswMG1iT3Bmd3R3RQ?oc=5"
+      "symbol": "ETERNAL.NS",
+      "company_name": "Zomato Eternal",
+      "title": "Zomato\u2019s parent company, Eternal, has approved a fresh grant of employee stock options covering more than 7.4 million shares, according to the company's exchange filing. The company\u2019s Nomination and Remuneration Committee (NRC) approved the alloca - Instagram",
+      "publisher": "Instagram",
+      "published": "Thu, 02 Apr 2026 07:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15TnlicnAxN1RqSWhpMkRTZllWa25VX0VFMDRiNTNDclN4LUh4aUdvckMwRC1NV2R0NUdIQzJ3Z1V3UWZLXy1Zb01NcU9ZUzZFcmc?oc=5"
     },
     {
-      "symbol": "HCLTECH.NS",
-      "company_name": "HCL Technologies",
-      "title": "HCL Tech Q2 Results FY27: October 12 Date, Earnings Call At 7:30 PM, Dividend History And Share Price Trend - Kotak Neo",
+      "symbol": "ETERNAL.NS",
+      "company_name": "Zomato Eternal",
+      "title": "Zomato Share Price Today: 2.2% Drop, Valuation View - Univest",
+      "publisher": "Univest",
+      "published": "Mon, 21 Dec 2026 08:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HU3M5bnVWZm5mNk1WMW9xQXBwc2h3WVp4MTM3YmdCckVHRlJjaXRJelR0aXA3UDREaFNPZC0zUGJPT1RCTjJqeHFPeGNrMEQ5TGdSeU1pVHRpbFhXZFNmWkNQdUNQUF9TUFNRUlZGX2o?oc=5"
+    },
+    {
+      "symbol": "ICICIBANK.NS",
+      "company_name": "ICICI Bank",
+      "title": "ICICI Bank Dividend: Check Dividend History, Record, Ex-Dividend & Announcement Date - Kotak Neo",
       "publisher": "Kotak Neo",
-      "published": "Mon, 12 Oct 2026 07:00:00 GMT",
+      "published": "Fri, 25 Dec 2026 04:19:20 GMT",
       "impact": "Positive News",
       "sentiment_score": 0.35,
       "topics": [
-        "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5KSUVQRG5vZUY2bWlrR01qYUlmdE5aNWVtSkFuLXhScC1qS2c1bFdhTHJIckVEM3Bjd1RPUG1NM0hqRzdiR1kzUHlyVW9lQm1qNlh3QzVZMnA1OUdpNGNZUk5EVTdYTGpUNnFVQXpfdw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1rdGdYcGJpMlp5aXJQNU0ydG45eHJEcnMtTmgzczg4a2xocThZbE92UjZlMzVaa0JsMXRReHBFdHlCdEtlSVItZHhRZWV0VHVfVVNjR3loZ0dCNzYzMFBlbGtOZkhEdHJEaFR4ZnZiNWcwVVk?oc=5"
     },
     {
-      "symbol": "ETERNAL.NS",
-      "company_name": "Zomato Eternal",
-      "title": "Eternal Q4 preview: PAT may jump 263% YoY; Blinkit, FD growth in focus - Business Standard",
-      "publisher": "Business Standard",
-      "published": "Mon, 27 Apr 2026 07:00:00 GMT",
+      "symbol": "ICICIBANK.NS",
+      "company_name": "ICICI Bank",
+      "title": "ICICI Bank shares rise over 2% after June quarter earnings - bfsi.economictimes.indiatimes.com",
+      "publisher": "bfsi.economictimes.indiatimes.com",
+      "published": "Sat, 26 Dec 2026 08:00:05 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQUxjb2hURkRzVlVPTGJ0LW5zamlpNzh5OXlDS24xUllXNGpiT1BzYWpRLTYzS3E0QnJuUUVmSE1wZUFkRFM3OVZRLTBnN3hrbkNlNHdzeTAyb0VFMTRyMC0xLUh3bmtYeUtZdlo3eExqU0Z0MkJBSzZ6d3RRTF9QVHpUMnl4VEdaNDNsZUxOX202aG5IWkJVOUx3OFBJOWRLS1daZzFQZUxKSnIxSTByTm9aMDlzT3FwcnctMlI2b3hHUGF0S3FzcHJkVlFoTWNMY1FMM3I3M3VpM0haQXQ2clE1eVJUNFR2aDl4OFZGMHYyXzIwZTBfT0YwYVYxMzZveElrcTdPR1ozT1Rj0gGSAkFVX3lxTE9KVndMQzNSSTQ5YnRBazVhXzdlczdwWFhvTHQzUXRfLWlHMUpEa3BSSnI2VjhQaWxiaUl5SU9jZUlfbUFsZDJtek81RDNLcGVFb3VTR05SOGtrczktNS1hQ2JOUFdBbGNrSHpBX0FMVThqaHJuMlJPeFhvTk1kLVNuWXp2N2dCcGVjZGM2S2ZzUGVvOEZGZ1hWdm9KM2ppMFgxMEg4X2gtQUpzejhlWlF5MTRGVmJzd2JaellrOHRHZ0E4dGw3Tl8wTzBRRVo3SW4wRU5zRFdwbEFRNHNsYXlTTUhVQUtILXB5YVJ6TDZTcXhIS0ZKWGw5SUd2OTlDUXU2YkQ1R1pxTlF3am0zVm5MRWc?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYm9OR3N6cFlMRzNMZkVVWW5Od1lqSFJKZWp6OGhheEtxQ1lsWUpKWExESTdVLUVwUHhOWWZQSHVWSUg5Y0FuU21WQ1dCa0RoTHQzcGhneEpnSE1aMTF1VU1ZVDdHQ0hZSnBBLThDN2NZamM2QW1WUC1ITUM4anhHYnhhUUZIV0pUb2F5RTN1WC0ycy1sR0xNOTVEZUs5d2VibWoxWjIwQTNoem14bVpwLUlvd9IBuAFBVV95cUxQMVlNZnZ1aFpySG9kR1dtTy1VZ0tfU0lvU3gwNXAzRmVaa0xhOFFkTEsxNmVEVDd5VjNRcmVqbTlCU3BzbXF3dElfZkF4NW1KZEk1T1JIVmNuSmZMb3ZQZEpRUWxNTlRlZXo4b0FQU1hrR3c5UnNxeWxOTS1XUXVzQW9JYUp3UU56dDlUNVVGRFFHbE1sUlY2YXpDeU4yRmI0Q0MzT0pvVXNPT1JULXdIY3ZsWHhMVE5N?oc=5"
     },
     {
-      "symbol": "ETERNAL.NS",
-      "company_name": "Zomato Eternal",
-      "title": "Zomato vs Swiggy: Investec Initiates Coverage, But Picks A Clear Winner Over THIS Segment - NDTV Profit",
-      "publisher": "NDTV Profit",
-      "published": "Tue, 28 Apr 2026 07:00:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbjd4TzFXQ3FSSlZSQWxrMXFueXFaQ01qRElvSWRSMkJzQzFsVXowMzUzTE84Y3BNWk5PeTNiWmNUVktLR2lPNHNLWGlhc01wVUxUMUZuN2ozcV96VE5HcXc1NkNVSGJ1UHV5Qzg2cEVPOU1tRDlNRW5FdlozNnpmNHJ3b2ptMUhoX2JobTRqRlVfbkhhNzRkLTVyVDRIUGtObFBUTElRcEJmSFRKR3A3OU5NWXcxZFFlbDBzNnJhclpFNXAyeHNnVmo3QmRtMG1MR2lQNlhuQdIB3wFBVV95cUxQRVlMSVR4S0JJVl9BTThYc0JxZE9UZDdnWTh3TkdDWjhYNktDOFNHZjRxWWlHMTdHdzBibTRZWjhaRHpkeVFHN083djBGSmNtc2FOOURYS25DaTJadXEyUVgxN2lza1IxVHZOaTBEYktQQXNLeVBvaThkRnozdks2RGlqYlliLWdrbWNKYnpoQk00QThzT2h6LUZvZmxneDVJZXk4T25qVUpXZERGMkxfRTRMbnRNdHpwQU90RHVPMWdMMkJOb1I5TnVIMVM3NHFBUEVMTlBVSkZETDZDLTYw?oc=5"
-    },
-    {
-      "symbol": "ETERNAL.NS",
-      "company_name": "Zomato Eternal",
-      "title": "Blinkit expects to cross 3,500 stores by FY27; CEO Albinder bullish on growth in small cities - The Economic Times",
-      "publisher": "The Economic Times",
-      "published": "Wed, 21 Oct 2026 07:00:00 GMT",
+      "symbol": "ICICIBANK.NS",
+      "company_name": "ICICI Bank",
+      "title": "ICICI Bank Limited Sponsored ADR Stock | Price | Dividend | News (936793, US45104G1040) - extraETF",
+      "publisher": "extraETF",
+      "published": "Sat, 19 Dec 2026 04:54:58 GMT",
       "impact": "Positive News",
-      "sentiment_score": 0.6,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQa2J2RnFjNmtaZUJtMWhsZUZxb2dtNWRJXzd2cWJJRnRNVGZydTViT0xRazdTOExnbkhPUFVEQjNKNE1ScjRYckVSVnlPN0U2RGljVE1Nd2psTmRNaTZaanVFXzdnQnRQb3pqandpZkpqa19lNzhueEk3cjdkeEdRcVRTaGxRTS1HN1l1NjhEeWw4YzZvM2kwa0Zqdk02UVFkTnRocU5uenkzeDBBWHVjVEc2eHhvRzVyWjhWYnVscUxCTFJxMk1pNFFfRFprRlQyVFlzcE1PNk9xc0hFTVVaSGZBTURWQjd0dXc1eGx2RnhIY0Yxalo4RFozeDQyWVhKOVE3SHVCUWpxRWl3Smxj0gGUAkFVX3lxTE05QWtHaEJzd1d0TVk3c05ydDdJSjdjSE1rV05CcHF2c3ZZZlZZODNsZVppYkxpS3Vrd2NPQTdoaVFFVGd6bGR5ZXNnNEcyWXBNNVhSaDEyR2dIRW9MMWpsT1RqdDdXVXN4ZVBDNGZsWC1EZ0JoZmxCMTFuLXBQdGVsSy1HUW4tcDNrMnVLOVhMbEE3anB6MHBpcXk2azdUV1pmT2pFUzNac1h3MWlLcTItVTNsSVg2TEJvbHNiTTV6aFd6djdvdEV5NDNrQ29ENmp4dXFUcW5NQ2pNbjdXVkJqYjlKQm9JeG00STdsMVNGMHRnUFNQNFdMQjVlQWZob1p3YzFwemM2cWpLV0ZGd25oLU1ILQ?oc=5"
+      "sentiment_score": 0.35,
+      "topics": [
+        "CAPITAL_ACTION"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrM0U1dFF4TDBuYTdnanphZ2cwcDhPWkV1ZHRZaW93amw5QnpXMnBJcUdaUkJObWV6eElfdjVYaVRKWHhoLU9XZXA0WWlJZUJlYmM5Y2FMandNVFd3bUNz?oc=5"
     },
     {
-      "symbol": "BHARTIARTL.NS",
-      "company_name": "Bharti Airtel",
-      "title": "Bharti Airtel seeks EGM nod for \u20b9282.22 Bn share swap - scanx.trade",
+      "symbol": "SBIN.NS",
+      "company_name": "State Bank of India",
+      "title": "State Bank of India appoints 8 statutory auditors for FY26-27 - scanx.trade",
       "publisher": "scanx.trade",
-      "published": "Thu, 24 Dec 2026 21:33:19 GMT",
+      "published": "Thu, 24 Dec 2026 11:02:08 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObEI4VG1MZTVadmlMYzFMRlA5Zlc2dGtJaWhiaGNQUzVzWXhwVWFKaFFTUmtkM0gyeXVGRTV1N0Q5SHlQYUVwdWtYVDVkV0VseWxUYjZ2RV83cFpiYkdzbEdTMVp4LVpoZVRzN1JjTkdGQUZ2S0NLb1o2T0lYWGJETlJ0QXRoQVNfNzNab0pISXdNY2t1OUZCUTYtUThidzZ4NjJOMw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQUxXcDM3bzg4RjlZVnlfbWpIZmFUdm43UWZhRGstQ1ZoUUtHUjhJUkdyN2FGQ0kta2ZOckZhTkRPQkJoRmxSTksxZmJKRlNyVVc3NlZSQWZXM3JUbGttZEpSdzFfMDU5WTk1S2pjWWo1SFRxVGdjR1duQnBwMldPX2ZrbUFhNlQ1UGdWMUYwRVIxSXdDeVg4NFBaSHFGYXlUc3U3VXVWSXBtMVJIRFU0OQ?oc=5"
+    },
+    {
+      "symbol": "SBIN.NS",
+      "company_name": "State Bank of India",
+      "title": "Earnings call transcript: State Bank of India Q2 2027 profit rises, stock falls 5% - Investing.com India",
+      "publisher": "Investing.com India",
+      "published": "Tue, 03 Nov 2026 08:00:00 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.7,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPY2hkY3MxbkRqWG5uWlpXdXZicGk3VUlPdWtkOVIxOXhKQll3aW1ZTDJXRnZxcXVRSkZBQzJhbG5SWnNjNlhZbjJWazBZV2V0Ykg1RWdrZG1MbWtJdVFIUTFNcHVBSVJrWEFCN3cyVDV0OUdFZllaVmV4NTJvbHBva3luU1RQMFRtUy04akk4VjBNUVoxMUxhSXdxNWFuRGNkTGRDVXhYMlh3NTI1VFZRa1gteU1YUV9TVjFWTGVydmNDQ0ZZQmNlcTdPY2w2MG4xTnNwT0ZkSQ?oc=5"
+    },
+    {
+      "symbol": "SBIN.NS",
+      "company_name": "State Bank of India",
+      "title": "IIFL Capital Block Deal: 4.4 Crore Shares Change Hands for \u20b91,505 Crore as Promoters Likely Sell Stake - Kotak Neo",
+      "publisher": "Kotak Neo",
+      "published": "Thu, 19 Nov 2026 08:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "DEAL_ORDER"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOMEF2bGVBY2pDQ2VKN3FKVnljWkNmeFJCb3BXeVFra2hiMGd6d0hWQmhSUVhFd3Q1QWtySkxkU3ZOc2IxQWtsRzVwcExMdE1nNk1LTWZqc0tFUFc4SFVxTFFnMzZYS1o4VV9ndkdGZzBha1hsMUMwWWVOZ1JHTzA5Ykl6ZmY3WkhkUTlwaUlHeHlILTdkYTJDdklvVW5XdTRSUi1mMHNCMDlrSEM0TXdRUWJLV0U2SElVcEZ0dTRmMzdyRlNSdWpBNDdsYVhzQ2FuaWRJVDJ6bGJnTVhMdXFJ?oc=5"
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "company_name": "Cipla",
+      "title": "Cipla (NSEI:CIPLA) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "publisher": "Simply Wall St",
+      "published": "Wed, 23 Dec 2026 08:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlRaOVg3ZkZCRTJSRmI4UG9sZFJlbk1QOHNrWjJZQkd6SllPa2tJMEljV0lFR2ZONkZLNXNfSEdmNVdjNDg2SC1GdVNmTUxGd3VxOFVqMkw3c2NqUV84VnFTSy1FTHZNNk0wMDdYZ1JPNkZCNW9VekVnZVhLMjUzcDc1Q2t2OGlLTnhndkFR?oc=5"
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "company_name": "Cipla",
+      "title": "Cipla, Eternal, Tech Mahindra, Max Healthcare top gainers and losers on Nifty and Sensex on Wednesday - The Economic Times",
+      "publisher": "The Economic Times",
+      "published": "Wed, 23 Dec 2026 12:39:48 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTTRidFpwaVJzRUdFdEFLdHBDemxlamdFTDhVOVNXeGdOR1FlM0lLdXgybTJKVlVIWnFVaW5IR1E5VFJtZ3c3djRNa01vZlhhWldsRGIzNzFOS1NnYlhVcEV5NnJNWE9Cd3NtcWl0ZXJaMjhoQ1dfb0hvVlV6VjVXLXZwTzczcTdKS290OVNORFZKTnFxVDV3cnRINDJtV1pqZmJ2WHlWcHJ4WXphbDlrWW5od2c1VDltdE10OVhpY2Zfdm4tZ0ZMU3VRTzRSbUFONkxZdFQ1YWwyTUtjYVFhQVVNN04xNHZZSXpHSDNXSUt6ai1EU2haanlrbkswWF9fWlHSAYcCQVVfeXFMTkRBUXZOeTFZNW9uN1lMOUt6OXBYTnNSd082d20xTjhBeUk5M1F1VEQ5TFFMZTJveXVYd09vbTRZLUVVcmVzQkFvclBlWnVxZHVDc1JwTDVKa1dsWDBhdHlwUFl1ZW9ILVhhQnJNM0V0eUZ3NU9XcW93QUxwVmxCandPdG1rRW83NXFGaXdMaDZoZGNNcTZOZXV6dnpJaFI5Q2Nmczc4QU1wTlctZEMxNDJkYk1pQjJJZS0wa1RfTW5pbHpRdE0yMUNBT29BVE4zUXUzMlptdjZUa2F1Z3JrNHZOdHlzczc3ZjExdDBXRjFxdkpIaGkwUlB6YlY1bEhCaUotUk5sQXc?oc=5"
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "company_name": "Cipla",
+      "title": "Cipla Q2 FY27 Results: Net Profit Falls 35% to \u20b9878 Crore as North America Sales Weigh on Growth - Kotak Neo",
+      "publisher": "Kotak Neo",
+      "published": "Wed, 28 Oct 2026 07:00:00 GMT",
+      "impact": "Risk / Caution",
+      "sentiment_score": -0.75,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMW1hRzJ5T0JxcGI0Qmx2VTk0cURpRlpMZTZxZXZpeG8yUWtGbmhmelNXdEkwZEM4cE40RWNnSFBMaW9SRnlyLV9LM05lQnI5WXdIWk1WNEJISEhsV0dycmQ0Z2FzOGhrdmNVTlluY1NQWWEyWWNZMDlTa2tWVXlneFhxRWFBV21tcVdFbkNpQ2R5bTZVX2toLTJ0bjVwSkwwWl9UTlRzVmVnZU0?oc=5"
     },
     {
       "symbol": "BHARTIARTL.NS",
@@ -1107,15 +1364,28 @@
     {
       "symbol": "BHARTIARTL.NS",
       "company_name": "Bharti Airtel",
-      "title": "India's Bharti Airtel misses profit view on higher network costs - Reuters",
-      "publisher": "Reuters",
-      "published": "Thu, 05 Nov 2026 08:00:00 GMT",
-      "impact": "Risk / Caution",
-      "sentiment_score": -0.7647,
+      "title": "Bharti Airtel record date: Telecom firm declares eligibility date for \u20b924/share final dividend issue - Upstox",
+      "publisher": "Upstox",
+      "published": "Fri, 10 Jul 2026 07:00:00 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.35,
       "topics": [
-        "EARNINGS"
+        "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSldvOTRESlBNc1QtbDBRNzJBMkNWOHdFYWZxR0NPQTVzVHNINjZOQUdxODJzcDNVUzA2MUNzT3BHaUR3b083c2lxazh0dnRBN1ZlQWx2S0s4S3V3bVVrcFEzMUlmT3VzTjRaQXVJTFZUdF9iWmhfLXNXYXpaNEY0enk5SnBYazN3NFFMZnVTVTNmVEFLblk5Q2EzWXBQTEtDSWJ0aVpaVVNMTXhj?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZmdtTXFlbnZycmJSclBMbFFmeE1sZFJDVEpfdTAtRUY1aWhHb09pUUNwbDJiOFVLNXg2aENFcXgwdXRrR0FGUzhVMDN5RVdVMUhRbkd3YUVTV3NhY0FKeC01M05ObHRFdU1oUnFMSnktXzAzMkhYenhNRDAyY2xNX09pdjBDY2JsWXRqWXI5ZzE1T0h1VE1neDRnd3UtTzdDZkhNVVczVVNjYUx1eDBLZ3d4Sld2MzhSTWFGSkJQTTBPekM0RFIwcmJjX2NBQVQ5ZVc5amNwVUoteVN0aURGcEVVbHYzeTUwWWNDUzdB?oc=5"
+    },
+    {
+      "symbol": "BHARTIARTL.NS",
+      "company_name": "Bharti Airtel",
+      "title": "Bharti Airtel share buyback soon? How Sunil Bharti Mittal's telecom giant is rewarding investors - Business Today",
+      "publisher": "Business Today",
+      "published": "Fri, 13 Nov 2026 08:00:00 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.55,
+      "topics": [
+        "CAPITAL_ACTION"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWUNvLVJaOW4zUFVzMGlubW1tWl9hc3hpU3Vla0lKVlNSOXpCMUlQZ0RYTVgtaWNUZG0wN3B6cXNDZWcxUnEzRDNBb1NVdTV5aEhmRUF4N1lpdkQyN25xaFR4UHJjZGhrbWp0TDVxaFJneVhjQmJucWxhNjV3RHBqNmUydEZZUENrRlBoMFQ4OU83YjNFc05XTEdJNWF4cDFtNFNVOTRTaDVwMVd1R0htWXZad1d3UzVnTkVxTkVPS09TSHlkb193MmFjZmZwc1NtZFhuMGJLZFVGUmZGRG5XRjZGLVFCQzhOVGNOWnliNUxtdFc00gH6AUFVX3lxTE9PN0l4VEVBS25jeWVDU1ZtYkg2bGJLR0x4Mk1wSmptdVFVMV8zYUhnbDRTeEtNVnlZcko5MUoxOTQ1b1F2ZDMyODFvX2ZzcVU2REhDaG40My1pNjJmZFJ5Y3hWRXBMbmp3TmJnc3BxMUc5bE94bVFGVWFpNGtCNGY1SjMteEhWSzM5UGFTTy01MzlSa2NaTlNXbnVXQmQ0SHVmNmpweFptSl9OTzhUTlowS1dfQWU0TzZTbDk3VnA1STYxMVBkcEJ4RGpCN0txNXU0R2lyTUhjcXRWenNES1RteGpHZ1dXTnQ5RG45UzA4ZTlFZy05UHdtYWc?oc=5"
     },
     {
       "symbol": "ADANIENT.NS",
@@ -1133,6 +1403,17 @@
     {
       "symbol": "ADANIENT.NS",
       "company_name": "Adani Enterprises",
+      "title": "Compare CRAVATEX with Adani Enterprises - Equitymaster",
+      "publisher": "Equitymaster",
+      "published": "Sun, 27 Dec 2026 05:02:33 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUE11LXdaTEhjVFlVNVE5U3FWSHJ3OUVnWXB6MV9rVllQbVAwc2VXUUZZLXljNncxWmtBRGlvUHdHQUVpZ1p6T25DNGhTOEJqUEpsZUhHQzYzOXlNS2E4MjBoWXk3V251OTNWcGdxeW0xdGF4MlVLcUlsWXo4ZTk2UUF0Wl9ZV05PQlI1aUR6S2E5MWpHXzhQTHdxSko?oc=5"
+    },
+    {
+      "symbol": "ADANIENT.NS",
+      "company_name": "Adani Enterprises",
       "title": "Adani Enterprises shares plunge 9%: Is a large block deal the trigger? - Upstox",
       "publisher": "Upstox",
       "published": "Mon, 21 Dec 2026 04:03:57 GMT",
@@ -1144,129 +1425,124 @@
       "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeTBFOWlqSEdrTXVmWkVQYUdRektDaE5ocW02YUlZSWhBSUo0Ynlvekl0RUNjZzd1QkpBT0NOVzhfc1Z0VnFwNkNEN2RkVVZ4djhMb2otZVh3c0IyTmZqem94TVBvWjhwM0EzWWFUTDJqQmdPVE9leVlGTWg3YTgwYkFVZk5rZGZ1cEhDQzZPZVlHNjNQWDBCN1U3dU9lSWxHbTMyaVpUbVZ1ZmViMzdOUURvWFlmc3diU0kzc1pPbVl6N2M2?oc=5"
     },
     {
-      "symbol": "ADANIENT.NS",
-      "company_name": "Adani Enterprises",
-      "title": "Adani Enterprises slides after large block deal - BusinessLine",
-      "publisher": "BusinessLine",
-      "published": "Mon, 21 Dec 2026 08:49:21 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
+      "symbol": "NVDA",
+      "company_name": "NVIDIA",
+      "title": "Ranking Member Maxine Waters Demands SEC Probe into Trump\u2019s Role in NVIDIA CEO\u2019s Reinstatement, Board Governance Failures, and Potential Securities Law Violations, Including Insider Trading - House Financial Services Committee Democrats (.gov)",
+      "publisher": "House Financial Services Committee Democrats (.gov)",
+      "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+      "impact": "Risk / Caution",
+      "sentiment_score": -0.65,
       "topics": [
-        "DEAL_ORDER"
+        "REGULATORY"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUVBKMGp4aEd1RDVjekFDZUR4TmUyRHF3cHNKeEdnWkcyQnJYVTR6Q1gwRTQ5dXFJVnJqeHVhbHA0alZFNUNPRnM2aERfMEpZLWg5VEc0ZkZVbUNMMl9LU1pFMzBTVldBeTBvMFRYcEFZRnZLX192MlFibFM0ZDNwVk1XOHNvSFc2VHIwam15VTFZTHlicjlRTnY5WDMzSHdtejZYZDJVZzN3aVUtZTVBZmJxT29KTmw2TE02TXNRZ3VXT1lk0gHLAUFVX3lxTFBSdkxQWUNEVDlkWWlJbm5ZdzhVLVhTVlhiUnU2STVmcmg3Wld2OWs4NjVuaFB1cUg5VW5KYUtmTlI1LVZRZ2Z1Q214a0l4d25vaXNaMGNwdVF1WFdHR1BjMEctNUl2S0dRTmlRUnJ3am9kNWxpWWkzT3NDamswaXZVeTQwTGpPc0gwQmJOZGNtUXNHYlZMWUN0aVZSUDhpYno3dHVjZ0xTVTlsRVVGUnN2SGJhSWJwc0dPLUYxR0hBbGZTWk9Td0pqYVNj?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORnZGT1NWZ1ZTdE1PbHpNSXRsLWRnbjZvMURocXFQQ3V6N3Awc1BPVnBKVWlRd3pHNmNic05uX20xZmdUUXVQU1JTNmREOEJpakI2ZzZEdEthVjVSMFJoN1JndG5yNENBT3J5blVyYkVCZXRZYlYwb0pCdjVkRmdjcS1uV2hhdExrSlU3bU1zTjJVUQ?oc=5"
     },
     {
-      "symbol": "SBIN.NS",
-      "company_name": "State Bank of India",
-      "title": "Market math driving the banking reforms bill - The New Indian Express",
-      "publisher": "The New Indian Express",
-      "published": "Sun, 27 Dec 2026 02:56:50 GMT",
+      "symbol": "NVDA",
+      "company_name": "NVIDIA",
+      "title": "Nvidia CEO sends clear message to stock investors on comeback - TheStreet",
+      "publisher": "TheStreet",
+      "published": "Wed, 23 Dec 2026 16:17:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSmE3OFpITHFoVkhqT213X1dEbXlGaDNUcmNoLXB2eWhVVk1ucFlSaFFyRllqRmd1S0d5c3pHMHpWX3UxajdQRjVFRHN5TXZXQVI3M21PWEFhV2hmZlJtMjAtRWwzcGxvNGFfR3pBaVhmeGNvd1JuZUVsY0NJZkRBZlFZcjVIOTkxby0zV1VXNW1uOUVKeE5UdjItaDZUbUXSAawBQVVfeXFMUHBMWUFaVVp5Mkh3WHdHMGF5X2UtWmIybjhhLUtRVEZYa2FfODNiaWNyR0tmSC1sWFJmZVNweUlVNHY5S3NvdTZlWXlaOFZOOTdjVEg1SmY4UHo0UzFCUEc2blpGc2QzbVFTcW5Da3phRDQ2cTdyeF9FbHRpeG1iTmdqWkdVTHJYTk5SWFRUbjRhY09TNXJVOGtmUlFIUENvMEUzazJmTTNvNzJEUw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWVExaDNPc0JwbXlWSFliUVJ4RTVSSXNjQ0dXOU9UWWF6MTZvRWtXcGdDR19PVHBUU3NoVE1DNVlzQ0JMeTI4LVp1TTJBU0xXVUtPRjNJb3JJaTRfbkMyZFVpT1c5SnNvZ3loUEg5UHNiNG5RYnIwclBmaTFwWkJ0X3hQLWJYVm82OGJHU0trOERWQm5IV0hz?oc=5"
     },
     {
-      "symbol": "SBIN.NS",
-      "company_name": "State Bank of India",
-      "title": "State Bank of India Raises \u20b910,000 Crore in 10-Year Bonds - Multibagg AI",
-      "publisher": "Multibagg AI",
-      "published": "Thu, 24 Dec 2026 11:45:15 GMT",
+      "symbol": "NVDA",
+      "company_name": "NVIDIA",
+      "title": "Michael Burry is betting on this top chip stock as he sees Nvidia\u2019s reign fading - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Thu, 24 Dec 2026 16:23:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUzJrUmNuQ1RIeVZUZnpqaWx1SzdBT1RIbzFWb1BuYlUxS3JSeHhKYm5NRFUtVWZKQUVHSU5tWHY5eE9SVkFOQ0Q1cXppOFdDTUN4Zk1YLVNaMUlDQ1Jyblg3MlEydGhvZDF1cDVIbU5VT3BDYU5UV0F6cGNjdkFvMUk1X3k?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdzcyLU5hc05BTVVucGVkOW5tZlBhTTMtUkpXSjdldWtfNzhwS0JqVm94X2liaXBnVG5Vb0lKOEpBS3h0STU5YURDVXFvN3VaUlJwZW5TNWtiQTE5V0lndG9KN2tTQXVNYjNnV0JuUGRWVnBOenJ6UXppeHNCYXNubE9TQ0hYLTV2aTUwMU9hdldvUlU?oc=5"
     },
     {
-      "symbol": "SBIN.NS",
-      "company_name": "State Bank of India",
-      "title": "SBI Q2 FY27 Results: Net Profit Rises 14.28%, NIM Improves and Gross NPA Falls in September Quarter - Kotak Neo",
-      "publisher": "Kotak Neo",
-      "published": "Tue, 03 Nov 2026 08:00:00 GMT",
-      "impact": "Positive News",
-      "sentiment_score": 0.7,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQckFEQTBEbWVvTnhXVnp4S01UOFdwVE5LRGNyVVYzSkpuWWtCX0JYUUVEVm1qci11aUpiLVdXb0ZxbWszdEt4TnhuV0hraGZfM2plWFozVmJKWW5rT3EyRjRXOGFORURuSENDdHdiZzlNQ21Xb0dSbXRzQkZ1d1d2UkluUDI2VFNkOXJhdldZdWZEQ2pzNG1CeWFwMzl0dUk?oc=5"
+      "symbol": "AAPL",
+      "company_name": "Apple",
+      "title": "Apple Inc. (AAPL) Stock Price and Data - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Thu, 24 Dec 2026 21:00:01 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5INHR3cW1odm1qQ05LYWh2NUU4Wmd1Y1RLWktsVTlNTnFLR1BsVF9JY3hSekh4VWROa1o5M3pVdEFFRDhCSnp6NEl0bUpQdWlQaUVBYTdHODZYUUpGYzhJdGNxWmkzenRR?oc=5"
     },
     {
-      "symbol": "ICICIBANK.NS",
-      "company_name": "ICICI Bank",
-      "title": "ICICI Bank Q3 Results Date: When will the board meet? Check key details on dividend, earnings, share price history - Livemint",
-      "publisher": "Livemint",
-      "published": "Wed, 23 Dec 2026 10:06:11 GMT",
+      "symbol": "AAPL",
+      "company_name": "Apple",
+      "title": "Apple Announced Its Largest-Ever Stock Buyback Under Tim Cook's Leadership. Here's Why the Size of the Repurchase Program Matters for Shareholders. - The Motley Fool",
+      "publisher": "The Motley Fool",
+      "published": "Sat, 22 Aug 2026 07:00:00 GMT",
       "impact": "Positive News",
-      "sentiment_score": 0.35,
+      "sentiment_score": 0.55,
       "topics": [
-        "EARNINGS",
         "CAPITAL_ACTION"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNZE5BT0dGY2diNTIxMmM4eV9PNEFUZXZtc3lCUTVVMlc2bjNFZnNTZkd0ejlWaGgyTTRhZExuLVF0eFdGeXNkNHh1OUpzWDRUZzVtMzdCVlk4SFhMNGdabnpTSFZHc0lEbmwxUTVicUpTZHhQQTl5ODFqRVdKcFZma1lRMC01WXEwMmhRVUJQQ1hnc0ZDaVU0RFNwNWlPMEVwRkZhQ0h2aHFjQldqT0FVc01fSFF3YjlYZTlWTHBCLThGdGgwUHY2WWgxQmtBVXNscUNMekZsdHVVeVRGM21ZUkpzcW5LYXda0gHuAUFVX3lxTE1OTWdtdENUaGdwbW9ES2pKeUVIRTFmLUtoUnByei1kWU5ialJncTVhR3RKYUtpM1VEcDhFOFdTWExTM2p5a0l4WkNObzhBZXZIUDF2aUh0a2VMUmVKZVhPbEJzd1UyVFZqekxMS0lUZnREWUVZaEE5cS0zS296WFlmRGhGbFk1b2Y1WVZUV1FEajl2bEFCSW1iVXJmaDVMQmE2NHJxanFDSGZ1ZzVXeVFfb1RFTUdfVDg5MjBneGtfUkF3cW12bDB5OEZnVzBJR2trc1ZUNVVVR1h0VG10MnAwN3BjZm95dC1iSVpCMXc?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOFF3OFdaT0F1NTEtWDhtTlRfeDc4X2NpdzVHRkNnWTliVVRVdW9JUFo3YThULW5vbVNrUklPVGczeV9WbHNwd0g2cmVjZ2JPWG9VWHZMdDBraXNEMU14bGo5MVc1QTluWnFhd3dyMjZVQzlnN01NR25xMkNDejhCMVRENnBSOGo1cHREU2VYV2d3cndyeEFYbA?oc=5"
     },
     {
-      "symbol": "ICICIBANK.NS",
-      "company_name": "ICICI Bank",
-      "title": "ICICI Bank Limited Schedules Board Meeting for January 16, 2027 to Approve Financial Results - Nasdaq",
-      "publisher": "Nasdaq",
-      "published": "Wed, 23 Dec 2026 11:59:00 GMT",
+      "symbol": "AAPL",
+      "company_name": "Apple",
+      "title": "Apple\u2019s stock drops as new CEO John Ternus delivers his first earnings call - SiliconANGLE",
+      "publisher": "SiliconANGLE",
+      "published": "Mon, 02 Nov 2026 08:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZGkxVzNsR2R0bjZjS2xDbmZVVnpTc3JYTHhxT0tfOFhkdmx0MFdKeUJuWlpMdktHZHV0TXRUem8tRTBKaHJIVVM4eWNrWmI5LUprWTRIVlB4SHI2TWs2NUtRUVlyNHdBSXd0MncxX2hKM3pwNmJ0ZlFkQUozazNYU2VUbms5a255LVFKS0w3Y1ZjM1dnUk5qYlcxdDVHT3pvTEc2VGF0dGxFYTRObjFXMGlxSlYtWTg?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNnJCODFKOUI4b29GMDhlNGpEZmtSOVk2ay16RDdaQWVGNk5DYUxSZWN4emFfaGtqeUUzbDQ0UlFjdDNzcnRMX3RjRk1FdXkxbDZTTG04WG85RW43TnYybXViekhVODhSaS13cTcxanRydlZ3WXlNYUc2QUZsR050SzVEYmlmVEpXX2dCYzRsUWdXSU14TkthVmJ3eWpJQWEwTEV4YXlQRVNxT2ZPQjEtbQ?oc=5"
     },
     {
-      "symbol": "ICICIBANK.NS",
-      "company_name": "ICICI Bank",
-      "title": "ICICI Bank shares rise over 2% after June quarter earnings - bfsi.economictimes.indiatimes.com",
-      "publisher": "bfsi.economictimes.indiatimes.com",
-      "published": "Sat, 26 Dec 2026 08:00:05 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYm9OR3N6cFlMRzNMZkVVWW5Od1lqSFJKZWp6OGhheEtxQ1lsWUpKWExESTdVLUVwUHhOWWZQSHVWSUg5Y0FuU21WQ1dCa0RoTHQzcGhneEpnSE1aMTF1VU1ZVDdHQ0hZSnBBLThDN2NZamM2QW1WUC1ITUM4anhHYnhhUUZIV0pUb2F5RTN1WC0ycy1sR0xNOTVEZUs5d2VibWoxWjIwQTNoem14bVpwLUlvd9IBuAFBVV95cUxQMVlNZnZ1aFpySG9kR1dtTy1VZ0tfU0lvU3gwNXAzRmVaa0xhOFFkTEsxNmVEVDd5VjNRcmVqbTlCU3BzbXF3dElfZkF4NW1KZEk1T1JIVmNuSmZMb3ZQZEpRUWxNTlRlZXo4b0FQU1hrR3c5UnNxeWxOTS1XUXVzQW9JYUp3UU56dDlUNVVGRFFHbE1sUlY2YXpDeU4yRmI0Q0MzT0pvVXNPT1JULXdIY3ZsWHhMVE5N?oc=5"
-    },
-    {
-      "symbol": "CIPLA.NS",
-      "company_name": "Cipla",
-      "title": "Cipla Q2 FY27 Results: Net Profit Falls 35% to \u20b9878 Crore as North America Sales Weigh on Growth - Kotak Neo",
-      "publisher": "Kotak Neo",
-      "published": "Wed, 28 Oct 2026 07:00:00 GMT",
-      "impact": "Risk / Caution",
-      "sentiment_score": -0.75,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMW1hRzJ5T0JxcGI0Qmx2VTk0cURpRlpMZTZxZXZpeG8yUWtGbmhmelNXdEkwZEM4cE40RWNnSFBMaW9SRnlyLV9LM05lQnI5WXdIWk1WNEJISEhsV0dycmQ0Z2FzOGhrdmNVTlluY1NQWWEyWWNZMDlTa2tWVXlneFhxRWFBV21tcVdFbkNpQ2R5bTZVX2toLTJ0bjVwSkwwWl9UTlRzVmVnZU0?oc=5"
-    },
-    {
-      "symbol": "CIPLA.NS",
-      "company_name": "Cipla",
-      "title": "CIPLA Outlook for the Week (December 28, 2026 \u2013 January 01, 2027) - Equitypandit",
-      "publisher": "Equitypandit",
-      "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+      "symbol": "7203.T",
+      "company_name": "Toyota Motor",
+      "title": "Toyota Motor Corporation American Depositary Shares (Each representing ten Ordinary Shares) Stock, TM - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Thu, 24 Dec 2026 21:45:04 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9Ja2w3TE9OWlJWOWM4Ynl0dkVYVURlM19CMXFncFZaQ0d5MkFvTWNmSjlpZkswV1JLcXgtQ0VtSEJQb2M1UkRnNVJCWk1TcEdrNHRhMTVQV2Exdkg3dXlVa3RxcnI4ZlE?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94QnB6YXNYUXVUY3BrSFRjM25pMjdyRzE1X1AybGFIc0dHNnRzdlp6Qmp6aURnLTktaGlnY3o1LUZTR2lQaHp3MFZyOFQ3Q2xMLVp5V1l5UlpHUU5VWERxdzBRa2cyUQ?oc=5"
     },
     {
-      "symbol": "CIPLA.NS",
-      "company_name": "Cipla",
-      "title": "Cipla Q3 Results: Board meeting scheduled for January 22 - scanx.trade",
-      "publisher": "scanx.trade",
-      "published": "Mon, 21 Dec 2026 13:16:05 GMT",
+      "symbol": "7203.T",
+      "company_name": "Toyota Motor",
+      "title": "Toyota Motor Corporation Announces Results of Tender Offer for Own Shares - Nasdaq",
+      "publisher": "Nasdaq",
+      "published": "Tue, 08 Dec 2026 08:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQXUyWDRhNjQ3SjJ5bkpiSzFDNWhqTzBTMTRLUGx4VDRPWUxxT1REdFNOZFBDcXMxaml3ZEN0Z215OWxReTdHWTFqLVg3QWItVGVhLU00UWRzTjBrN2JOSUMwamx6enVncWRUa0ZfRGtqN2ptcU5HTkhSMHViZENWTGw4R2FNUk82Ui1nVnRJNG1zOG9rbjNKOTM5TzRpNWoydUZVamJVTkdqZ3Z3?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTWdsbEZuVHZoZDk0N2VEbkthSnNLMWxyVUNtOFQ4SkE1LXRPMGdid2NMWEEwYlc3SjNJdkVzWHRGUjRqYzhpSERsa3FhMFVRLU5VWnVWMkVyV3V5N0w0ZXIzZ3hPcTJpQmhOZGVSQkpNZTNJSHFLbVVoUVRmZl9kamx3ZWhiUGVWMUUwYlFOc1N3a1NlQWxLQWRleW1uTDg?oc=5"
+    },
+    {
+      "symbol": "7203.T",
+      "company_name": "Toyota Motor",
+      "title": "Mitsui Sumitomo Insurance to sell \u00a5165.2bn of Toyota stock in buyback - Tokyo Brief",
+      "publisher": "Tokyo Brief",
+      "published": "Tue, 22 Dec 2026 11:01:01 GMT",
+      "impact": "Positive News",
+      "sentiment_score": 0.55,
+      "topics": [
+        "CAPITAL_ACTION"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOEhhOEdXamZsV3dOdXg2OEhGaFAyRXp0MkYtcDMxM041R2lHbUh3Q2lrOGlFUjV6U0pnZ003MnRyWlFSZ0Y0ZWZpaGhsM0diOWdYYm00by1HWVVVR3RONEpsaGFOVUFlM0F2NVlsVDZRVFZLdVRueWtsbEtIYmFnejhEaw?oc=5"
+    },
+    {
+      "symbol": "MSFT",
+      "company_name": "Microsoft",
+      "title": "Microsoft Corp (MSFT) Stock Price and Data - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Thu, 24 Dec 2026 21:00:01 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE54MkttT3BmSDdpamVRcmRQSjJyWGdfYUZzaFBKdG0xRXJ5VGRDSXhKam9ySHJpam5lSEx3YXJaREM2cXJxVV8xQklNZDdrSVM4XzRwY09sMXd4QWh4Y0o3anE5bFFlTzJD?oc=5"
     },
     {
       "symbol": "MSFT",
@@ -1284,160 +1560,13 @@
     {
       "symbol": "MSFT",
       "company_name": "Microsoft",
-      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis \u2014then cashing in on it - TechCrunch",
-      "publisher": "TechCrunch",
-      "published": "Mon, 21 Dec 2026 21:55:48 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVlhDdzFFZkVlQ05jRGQxMUZVdU55WWh2VXhZYmFzRXpydEI0LXV4a29sRy1HRXQ4V3poQkZGVFk4NTIzdW5MaTdPVUY2aE5ZMnFHVE1oeHdwdWgwbEp5NFJEbTQ3MXJFd1F0ZUtXazFkdlhudFNCSWVNdGxCTVVUT3N0YUJjb2FYWFlrVkE2aXRocXZZemFtMTJ1VXFNXzJkbUIzaFVyTmkzdmxTSHJ2aHZWeXZwZkpnR19ZZXdn?oc=5"
-    },
-    {
-      "symbol": "MSFT",
-      "company_name": "Microsoft",
-      "title": "Closing out 2026 with gratitude to the Windows Insider community - Windows Blog",
-      "publisher": "Windows Blog",
-      "published": "Mon, 21 Dec 2026 21:45:57 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX3pzYlY0c3JlWU1SRTJyaWI3SDJjVU95SEVJTy1mb2Ztc2k1VHA2VGZHQXA0UVhBRXhZdHhXbTlLd1dpTUhYOWNXaUZyMzdfQndHQTl6cGxZR1VrRlhUeEV6djVkc01SZlp1SFJvYmJrN3BSLVh0dmVjUnZGR0VYVXFwd19yeENhTDh2cUprelc4UVptblNNMkluaDM3UFF3bHR2OWNucklDX0NNeFdaajlxa0VLemRfRGc?oc=5"
-    },
-    {
-      "symbol": "NVDA",
-      "company_name": "NVIDIA",
-      "title": "Nvidia forms interim team to keep firm running in a crisis, CEO Huang says - Reuters",
-      "publisher": "Reuters",
-      "published": "Tue, 22 Dec 2026 19:35:37 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPODJvWXBGU2lrdERMakdPdVBmUlpKZ1F6UnRjSmtUNnF2dm1xMS1rdnNwcm5QNVdyQ2Uta0VfN2JYUU5TdFVETGZ2c1lUOWs3dDlRRWxrSGtscGItcURaeFNaVGJTRVpLcms2R20ydFVReFFwOVBzRjlaSEQ2eUlnN3VCYTdSaFFLX1ZSUHp6RlJ6eDFwUjV1TXF2dmVQZVZIVG4yZFY0NDM2NVNxWUQ5VFkwdzZUbVdUYlkyNEZB?oc=5"
-    },
-    {
-      "symbol": "NVDA",
-      "company_name": "NVIDIA",
-      "title": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History - The Motley Fool",
+      "title": "Microsoft CEO Satya Nadella Just Issued a Bleak Warning on the State of Cybersecurity in the World of Artificial Intelligence. He's Now Calling on the Frontier Models to Do More. - The Motley Fool",
       "publisher": "The Motley Fool",
-      "published": "Fri, 25 Dec 2026 20:08:02 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "EARNINGS"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeC1kT0xUeUl4UVlVZEhXOHY2SE5ya0hXMWYxWmJ6VjQ0RlZmWjJLQ2JNUkMtVFZ4elBtM2kwUy1welFzb19LN01Gd2VrbnJ2WTlaN3laRzhFdkM5dlJBa2R6MHdraHJmVTd1N1FBOE1wdjVHS0hZWEVqb0J3TmtZeFBHM3F3anBhSzJ4REF5R0tVVWRyMU5HRTMtUjBoRHdZM0JEOTRiQWtVRGN6RDR4MjJEaXBEUWpaZXFoS055STBhSmI5eUxuN204ZGNsR3BwaFc0OQ?oc=5"
-    },
-    {
-      "symbol": "NVDA",
-      "company_name": "NVIDIA",
-      "title": "Nvidia Stock Has a History of Big January Price Swings. Here's What to Expect for 2027. - Nasdaq",
-      "publisher": "Nasdaq",
-      "published": "Sun, 27 Dec 2026 09:26:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
+      "published": "Thu, 24 Dec 2026 08:15:01 GMT",
+      "impact": "Risk / Caution",
+      "sentiment_score": -0.55,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMjNYOWNWUm13LTZ4cVFFeEdPdVYwaW8xajU5aXJROXhUWllHRHdHckoxalRUWF94MG4wU1REdWUwWFBZM2RpQk9CVEtaSFhJaE1rdzhhUGxwdG1ETkNvRTVHTWxUWWZFTzZhd1ZZazZfa0thSElTY1NKNW5JMnhtZU0xVHNrTEFNLXFxektIa1pFc1VVc2N4U2hMNm52em9sQkNvcHVsZw?oc=5"
-    },
-    {
-      "symbol": "7203.T",
-      "company_name": "Toyota Motor",
-      "title": "Toyota Motor Corporation American Depositary Shares (Each representing ten Ordinary Shares) Stock, TM - Business Insider",
-      "publisher": "Business Insider",
-      "published": "Thu, 24 Dec 2026 21:45:04 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94QnB6YXNYUXVUY3BrSFRjM25pMjdyRzE1X1AybGFIc0dHNnRzdlp6Qmp6aURnLTktaGlnY3o1LUZTR2lQaHp3MFZyOFQ3Q2xMLVp5V1l5UlpHUU5VWERxdzBRa2cyUQ?oc=5"
-    },
-    {
-      "symbol": "7203.T",
-      "company_name": "Toyota Motor",
-      "title": "Toyota Motor North America names CEO - WardsAuto",
-      "publisher": "WardsAuto",
-      "published": "Fri, 06 Nov 2026 08:00:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeDhLbGc1VkRvNF9YMUVUMnpGOWhXcXNQVXJlOHNGM1Z4SXpZYVFGSFhlRHBuYVNla21vMjhId2x6b3JsTkl0VXlqS21QWE43aFc3MnVKYlIwQVI4YmVEbHMybzJVVTFFVTh2bzVMZ0w4M2I3aHZJcE1PbE56ejJseg?oc=5"
-    },
-    {
-      "symbol": "7203.T",
-      "company_name": "Toyota Motor",
-      "title": "Toyota Motor Insider Sold Shares Worth $2,120,000, According to a Recent SEC Filing - Moomoo",
-      "publisher": "Moomoo",
-      "published": "Wed, 16 Dec 2026 20:59:56 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [
-        "REGULATORY"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdFhwWEswTWcxbjZmYndhS2ExVEZlc19qX29qS201QXR2MTVHQWxtTWJCR2FqY2cwWHBrYWUyYU9SeEdhNmpWZlVVMEMxRVlEWnZ4T2txX3IyMFl1RUd1MkthUEpUVkZqZXBtT3UtNkpiOTRqeTZBN0doZzdPdEJqeUVHNUZ6QzFSNnUtRkVLWTJDS0M0bGxIemxHZE1EelZuM1ZtLXJUamM?oc=5"
-    },
-    {
-      "symbol": "TSLA",
-      "company_name": "Tesla",
-      "title": "Robinhood Plots a Tesla-Style Payout\u2014How Many Billions the CEO Could Get - Barron's",
-      "publisher": "Barron's",
-      "published": "Thu, 24 Dec 2026 15:41:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUE1hbEc0UDlPQXZ3b3k2b1RYOTlZWnFNM1pwWG1ieldBRjRwZFgweHpjMWNaMEJ2QUtfRWV5X3JOcHlJdjZjU05MazR2anBSTDlaRTB4SEFnczVuVzBRNmhEeDRwbjhVUlNZbGJmYllmWEoxSWEzV3NfRzNGTEswZkctQQ?oc=5"
-    },
-    {
-      "symbol": "TSLA",
-      "company_name": "Tesla",
-      "title": "TJX vs Tesla Net Income: 1.9x Claim, $1.442B Confirmed - shattered.io",
-      "publisher": "shattered.io",
-      "published": "Sun, 27 Dec 2026 07:03:44 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcURwbS1HR2ZobklFUFFDcFRSVUdhb3luYTdXaFFYVFhnalJfV2Z1QlhoTlBUX3FFWjQ1bUpOQ1Y3YngxVzVFeG8xLTd5TXZaMWM1SVBERzROdVphNENVR2VjRzloNjduTnhoRFBpTW9GZ245NnBraUxvT1RGR2tUTUtLWkdKYkZlbVE?oc=5"
-    },
-    {
-      "symbol": "TSLA",
-      "company_name": "Tesla",
-      "title": "Tesla, Inc. Common Stock (TSLA) Stock Price and Data - Business Insider",
-      "publisher": "Business Insider",
-      "published": "Thu, 24 Dec 2026 21:00:01 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zSmlqZDUxTnozb05CWXAzbTE3WDZGQTJta0VEU05ZUXRzcUo1a0w3b0xpVkE4aExsamk2RDRHelVVNjBlYnZXN0dUSi1NS09WLWV2ekozOWMyZWhuT2tFMjk1WUtSOVR0?oc=5"
-    },
-    {
-      "symbol": "AAPL",
-      "company_name": "Apple",
-      "title": "Here's what you should do first with that new iPad you got for Christmas - AppleInsider",
-      "publisher": "AppleInsider",
-      "published": "Sun, 27 Dec 2026 12:07:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNLVVjTFRhRi1uWXA4bFYyYkpfd21lamJJQU5FM3UxLS0xRFJnWlZIMmZBX3ByZ0d6SnAyNlR0eEl6RE5WUDVfY2Y2a19LNUZZRFBuaG1Da1VuVXFPc0pheHhnckQ1SE5CdXBReFEwWFBiWjhhZ1dGbXNjbEJYSmw3TG02NDRyazRhTXVMQUhfbzN4TEk4bElnNHU1T2o2UXFiME5yV1hpeHFGdkdIeUJ3Y1FPTQ?oc=5"
-    },
-    {
-      "symbol": "AAPL",
-      "company_name": "Apple",
-      "title": "What's on your desk as 2026 ends, William Gallagher? - AppleInsider",
-      "publisher": "AppleInsider",
-      "published": "Sat, 26 Dec 2026 16:12:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRmFiN3JUMlRYMmRmSXNiQ3RWV2I0Z1RYb1YybmhMbUo0azQzbGlJa01MREctN3BuV2piaXNXeFhvRWx0c3owVWxrVEVhd0lUYzcwODFQT0VEMzN1VjNZc0FHTXlvMXV5SzdwTzlfc2tsQXBOcGtqS2VWVEQyeTY0MGhVc3NVMEl3WHFPQi1WNGhZbFA3dl9v?oc=5"
-    },
-    {
-      "symbol": "AAPL",
-      "company_name": "Apple",
-      "title": "Live Activities for App Store downloads could arrive in iOS 27.4 - AppleInsider",
-      "publisher": "AppleInsider",
-      "published": "Sat, 26 Dec 2026 19:35:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbmdiT2VDclVqSnNGbFE5V2FvenNJUnJvX1RaZE5fT0x2V3I5eFJLNHMzSVo4OUNPNXBQRUptTjJid3pCcUgxZ3Y5eW51RXR1UlhELW1ydURNRUJ5VWhVYTVpT0RVbVpvQllzZ0xZN0lya0tzV2Vua3dyUG1yQTIzUTd0TDdfeTFiRTVjV2FtcWJfZ054cm9na0NYVzJiM0hYb3IwNkFqUXgwdw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxQXzJSVUZrbTJDZmsxdVZxejZsdkhudG1qUVE4cGNjRTRPU0htaTNib0cwMWVoTDNIaWdOZHM2WnhnV2tGVWFRSkVmMllsd0pVNk92NkM4RGdqRldVeWttb0lvUEpUSWJJVTJzUUFVWEZZSmV5OFM5aU1NNk5nQ29WVjJZRnBxZTZlSXlDNGNEYWhrZWhLaTQ0Z2xDMFB5Qm9UNUI3NDFxS3p5NDNUM2k2UFFhdVNPeGgtTDhUbi1PVHVxMnF4SGNseG5FUlNLUjRsVjBDN3JBbDliRTlJWmhIWUhNVEFTa3daQU9PYmRySElfWUNpUHdpdG9uTFVmMG9ibEJCSEtVQmtmNWdtZVNqR09HRWNnZTJaNmRwSkxpNGExVGhUN3BhUEZqN0FnQnloeTFfamRxMGxjS3dnVnlZNg?oc=5"
     },
     {
       "symbol": "ASML.AS",
@@ -1453,94 +1582,142 @@
     {
       "symbol": "ASML.AS",
       "company_name": "ASML",
-      "title": "The Price at Which ASML Stock Looks Like a Buy to Me After Its Drop of About a Third - Nasdaq",
-      "publisher": "Nasdaq",
-      "published": "Thu, 24 Dec 2026 09:18:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOLThlWnl5aUVBcTlTX2dXTzVzUU5rUlNBVzBpYzNaOUZwU3laX1REOEd4Tmpnb3J1T09mVFFiWXlLdnc0ajd4TDlZUVJHZkx5NlpiNjNMRWlWMTBvV05KTkoxMW8yalJxQUlrQnpsLWM0ZEVWYlkxcEVQU01FNGZFU1dUWHFhQXd2eXd4eEJ6VFlsMzctOGw1TTFR?oc=5"
-    },
-    {
-      "symbol": "ASML.AS",
-      "company_name": "ASML",
-      "title": "ASML reports transactions and completion of its current share buyback program - Yahoo Finance",
-      "publisher": "Yahoo Finance",
-      "published": "Mon, 21 Dec 2026 13:00:00 GMT",
-      "impact": "Positive News",
-      "sentiment_score": 0.55,
-      "topics": [
-        "CAPITAL_ACTION"
-      ],
-      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNHFXTWVxQTNFQUVqSFhBMGhURDhPNVNtZzgwdmRZODA4UTZfa25qUXQ2NUNPWjZ5WF9SQ2VLWUlYY05nRWRnR1E4bVlFT1A1ZFpuNFBPNl9uSm9Fdk5YNHRBRzY2YkxXcEw5REFWWFEwVTUyRGZiakh2ZDFNRDhIZlg3d3pRQ0hLLU1TQ3BhMVBIOVhkNjItNEhKeVdsdExZcEJoZnNWeXR4alJod1E?oc=5"
-    },
-    {
-      "symbol": "005930.KS",
-      "company_name": "Samsung Electronics",
-      "title": "Samsung Electronics To Acquire Modexus Solutions, Expanding AI Data Center Cooling Solutions for Future Growth - samsung.com",
-      "publisher": "samsung.com",
-      "published": "Wed, 09 Dec 2026 08:00:00 GMT",
-      "impact": "Market Update",
-      "sentiment_score": 0.0,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQY1J1RGlqblN4c3dfQUJ2YjhVZ3JTZGlYWkEwclUzcC1KSFJ5R2lrUUFfbDh1bGdBTFRHSElzOU5Gc041TzNGM0dNV0x6N01LdV9BYk1DTnh4N0tva21VWWJoZEFMZHpyNTJXQzE5QXpsd1ZKTjRnZjluSlpFclp5eWRSTEpFVHpWQ0YzWnhYdEgwVEt1d2NkaHF4aTlEV2t2ZVRuQnRkQXlvUDJ1MUFCWEdvY21hMUdRS0xCV0dxUlBYQWgzTkc5RVBWQ1hQck9tM29RbGFJdlg?oc=5"
-    },
-    {
-      "symbol": "005930.KS",
-      "company_name": "Samsung Electronics",
-      "title": "\u201cI Got Burned After Trimming Samsung Electronics Because I Was So Taken With the iPhone ... When You\u2019re Trapped by Personal Taste and Experience, You Miss a Company\u2019s Value\u201d - \ub9e4\uc77c\uacbd\uc81c",
-      "publisher": "\ub9e4\uc77c\uacbd\uc81c",
-      "published": "Sun, 27 Dec 2026 07:41:49 GMT",
-      "impact": "Risk / Caution",
-      "sentiment_score": -0.65,
-      "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kbVNDYmNVVTd1dURhSm9jaDNSM1RUMlhHTklPczc2ckQ1S3k3Z202RGE4UlNSamxfNkdTaFFLNFhaTTlWSkFmaC1Ud3VjR28yUUE?oc=5"
-    },
-    {
-      "symbol": "005930.KS",
-      "company_name": "Samsung Electronics",
-      "title": "Q3 2026 Samsung Electronics Co Ltd Earnings Call Transcript - GuruFocus",
-      "publisher": "GuruFocus",
-      "published": "Fri, 25 Dec 2026 12:29:01 GMT",
+      "title": "Here\u2019s How Much ASML Stock Is Expected to Move After Earnings - Investopedia",
+      "publisher": "Investopedia",
+      "published": "Tue, 13 Oct 2026 07:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [
         "EARNINGS"
       ],
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ibWpmT0UtTEtSdzFUYkI4UklmMThmd29fZXRjTmZkaF9YV2dmN3dPWUthS0FWNnltU0tPX1YyelQzejIyQWN5VHhxVWVzazRCcFBkb2hObmd3ZEhpX1JMRmpXX0tTTkJtakh0NQ?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNd2gxR0pTdU9OTlNkd1UtclZwdUZfSVI0amV1a0N4SUtrWWVGUl9NRWFYeHYtSVRUWmlRTlE2RDRfMlRhZDlCNXBFeV8zbTg5NlV5NjN3b2dFbkRfOERNQkRrcU52R3pKX01XWVNLYWJoOWZQSjhQbVdwa21VeXUwMFBwVm5VMDJMbU54WUdTc3Qxc1dRb2JXMlhUOWo2V0FSV3c?oc=5"
+    },
+    {
+      "symbol": "ASML.AS",
+      "company_name": "ASML",
+      "title": "a2026_10x14xpresentation.htm - SEC.gov",
+      "publisher": "SEC.gov",
+      "published": "Sat, 17 Oct 2026 05:16:06 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "REGULATORY"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTFFBSVJnOVdPdFVjeHBubFI5X3NJdVdldTUwdmhqdUFiLU92a3dDV2FxM004LXJ5MTVzWGRmNnZCSFNLR3RFcmZiYTFMVjBsVU5odDNSRUNSNzk2elUyMnNTOUVyLTk3dDk1OHJDWXpTUVhTUmlxeG1WQTZCSEJMd2o5UjJMZms0MmtITXZJV050MWVBbEJfd09B?oc=5"
+    },
+    {
+      "symbol": "TSLA",
+      "company_name": "Tesla",
+      "title": "Tesla, Inc. Common Stock (TSLA) Stock Price and Data - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Thu, 24 Dec 2026 21:00:01 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zSmlqZDUxTnozb05CWXAzbTE3WDZGQTJta0VEU05ZUXRzcUo1a0w3b0xpVkE4aExsamk2RDRHelVVNjBlYnZXN0dUSi1NS09WLWV2ekozOWMyZWhuT2tFMjk1WUtSOVR0?oc=5"
+    },
+    {
+      "symbol": "TSLA",
+      "company_name": "Tesla",
+      "title": "Robinhood Plots a Tesla-Style Payout\u2014How Many Billions the CEO Could Get - Barron's",
+      "publisher": "Barron's",
+      "published": "Thu, 24 Dec 2026 15:41:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUE1hbEc0UDlPQXZ3b3k2b1RYOTlZWnFNM1pwWG1ieldBRjRwZFgweHpjMWNaMEJ2QUtfRWV5X3JOcHlJdjZjU05MazR2anBSTDlaRTB4SEFnczVuVzBRNmhEeDRwbjhVUlNZbGJmYllmWEoxSWEzV3NfRzNGTEswZkctQQ?oc=5"
+    },
+    {
+      "symbol": "TSLA",
+      "company_name": "Tesla",
+      "title": "1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX's $2.8 billion gift, Treasury says - Fortune",
+      "publisher": "Fortune",
+      "published": "Sat, 26 Dec 2026 14:28:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUW1LMEhEdUJuOVVmMGIxajBjS1N3QXBTZnY4VWRLeTVWdERVbVQxWVBGS29za1V5U2NUZGdPUVUtNHhuVk9OSWw1RkhRb1FCZUxMb3lLeDBuYjVRSWFtUHJJNld4ZE5GUFYzNmlGXzYyNFQ4Y2J3MWI4algwZ2dxSUw3ZHJ6eHMyY2lfR2xSSDdKX2dJQTN0VW00ZjdPT0M1WHlYSDEzSQ?oc=5"
     },
     {
       "symbol": "MC.PA",
       "company_name": "LVMH",
-      "title": "De Meo in Damage Control & The LVMH-Moncler Question - Puck",
-      "publisher": "Puck",
-      "published": "Mon, 21 Dec 2026 23:30:25 GMT",
+      "title": "LVMH-MOET HNSY L VUTN (LVMHF) Stock Price and Data - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Tue, 08 Dec 2026 04:57:37 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVUt3ZXR2ZlpSVU45Qk1oaF9sMzA1dEN5NHdkaWI1Skp5aDd2X3ZnTmNaUV9XY0p0SjVBQXhLNVB1emxkNDZxZzBVeER5VEtoNDBEdU1HNTFjRTRDRkhKLVA4VndHS1d5cFB2blFUbEdDbDlOaWFLRU5jaW1sanI1N0dzTWhEMUNBODY0d0p6WWctQQ?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oODMtRUVlTm1LVDZ2eUhTTGVkTlQ2czYyQTh0VzFMbndUNHo4aUlOUEJLQk9CWDc2RHdiU21UVmY0bm5RSXk1YktwamdDSDhxZE4zOUN1TEptTDl5ZDFNU3BGY05xTnozSFE?oc=5"
     },
     {
       "symbol": "MC.PA",
       "company_name": "LVMH",
-      "title": "LVMH replaces CEO at its biggest brand Louis Vuitton as sales slide - Reuters",
-      "publisher": "Reuters",
-      "published": "Mon, 30 Nov 2026 08:00:00 GMT",
+      "title": "LVMH Shares Are Down 50% Off Their Peak. Is a Rebound Coming? - Morningstar",
+      "publisher": "Morningstar",
+      "published": "Thu, 30 Jul 2026 07:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNHVhcVhHQmE4dnloT280OV9mWUtSaUhvU08tS3c1Z1E0TW9weGc3dUFVWW5DX3J6OEp5ZU1RTUxTRVhXb3ZmOU9PS193MXBjaW41bFViWHNKQnRHMlE5bzNCd0FsZlc0ZFgzRmt4bXBJMEg0QnpBVTNoYWxsZ1F1Q0dMLWNXZ1UzVlRMVlNWY0Y4amsyUGVSSzVVdnVydGxCZmVVQXZ0NzlsdWlBempveFZSUQ?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNEd1OUlBNTRsUmE2WThhallsVklzRUNaWDZKZkJwRy0yemFvZXVXX1FhNU1WRGx1Z2VJcmdhcF9vZjUta2lRZk93NmRnZWotY0tqN2hERnhLTVJjcmY4a2dKREVVM1pGQU53WGgyMC1mSW5xX25kOWk3MFY0WS1UQnJMODg2RTNlTUlPbndxelZNeGR5Uk03M29XRHZrMjhSaFE?oc=5"
     },
     {
       "symbol": "MC.PA",
       "company_name": "LVMH",
-      "title": "Louis Vuitton Names Damien Bertrand CEO - The Business of Fashion",
-      "publisher": "The Business of Fashion",
-      "published": "Mon, 30 Nov 2026 08:00:00 GMT",
+      "title": "Modest Organic Growth for LVMH over the Third Quarter 2026 - Monochrome Watches",
+      "publisher": "Monochrome Watches",
+      "published": "Thu, 10 Dec 2026 08:00:00 GMT",
       "impact": "Market Update",
       "sentiment_score": 0.0,
       "topics": [],
-      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbmpya20yMWI5aWtCZVlmQm9HM3ByUU9DeHdxMDU3QW8yOWdhUGdSaDZGOHJQVVJQRG5ZR2VHWGcwdFRCUjRzdjNMVHlYQlJFUFVJVE95QWdWRzNtMTdxNGVjdVBqTkprMTNYSzBES09WUTlWX05HYkQwV1UySHFJemtMa3ZUZjN2TGc3cVVzT2p1WXNI?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdktBQjhJVXNIZXlKeS04TGU0aVBYRmRQWWhCNWhWTkJvX0l2aUJHSE9PSnhlZHc4bVlIRjFtdTNlUXlGTEprYnVEZkttU0hxS00xTkFuUGd6VW9pS1BNbDhGWnZ2OGF5cl9xcVNzN3RYNThKZU9fSGgtRkFfeGZHbXlYUnNRS0M4UTVCSW9ZMUkxSzdv?oc=5"
+    },
+    {
+      "symbol": "005930.KS",
+      "company_name": "Samsung Electronics",
+      "title": "Micron's Stock Falls Despite Record Results, Echoing Samsung and SK Hynix - \uc870\uc120\uc77c\ubcf4",
+      "publisher": "\uc870\uc120\uc77c\ubcf4",
+      "published": "Mon, 21 Dec 2026 05:42:10 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTXB1XzQtMXNQbFVKQVNZOWs3c1RfT01RVkRpT2hSUElrVXBQZDNYWVJyZ256dXZ3VzMxRHpsRHRpYzVXZkpwLVhuNkNQeWhzOWRvV0lLQlZDdlJlNkV5N0V4OFVvNjFRbHNsSjlybl9Zek9nT2NtYVdac1NwWUVqU3hDOS0xTzhQckNOaE1B?oc=5"
+    },
+    {
+      "symbol": "005930.KS",
+      "company_name": "Samsung Electronics",
+      "title": "Samsung Electronics shares slid despite record profit in the third-quarter - CNBC",
+      "publisher": "CNBC",
+      "published": "Wed, 28 Oct 2026 07:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [
+        "EARNINGS"
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOanRhTXNhc0dhVWVuU1R2czVZME9uX1AwRUQ4TUhNWFNlUWllOWFpd3F0Y3NrNlVWTnNkOG1ManI5a2lEUU9rcERuOTZqNUtZampraXdIZkhyY01nWVRUSkgwVnc1WTZWbnp1RzlLbGw5T2Z1clFYNlFYT2d2THdmYjlNUFZTZ9IBiwFBVV95cUxPMlJfRno2MkJZOUJpRElyemhVOUpIZWpEbGJyaTBuSTZYODdTd1A3a0k3RDZZY1RMZ21sWG1UWDRUSXdNc2tMenZMR3pSWjRlS0pDa0tCMGlaeHNZbEtDcUFoWFVXUXAwZ2hpdVJOd0JhWkhqNDRPNGpvaFFYcXJHb0NBNjFxSFFQd1NB?oc=5"
+    },
+    {
+      "symbol": "005930.KS",
+      "company_name": "Samsung Electronics",
+      "title": "Samsung Electronics Air Pocket: 8M Holders, 5.89% Drop - shattered.io",
+      "publisher": "shattered.io",
+      "published": "Sun, 13 Dec 2026 08:00:00 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcVZiUGxaRERtbTdLSl9VZG5lUnFreTd0VEIwVjZ3NjNZVE5vd1dJNmF4cnZoRzh2Z09RN000UmFvQ0RMZW5DLW1mam5hc0hVdFA5TXJzRnhXd29YVzJHTTEzYW9lODZ3S29NM28xd0k5NE9CX2RpeG9WZ0M2SEtLVUU2OWVhUVo4bnZJ?oc=5"
+    },
+    {
+      "symbol": "BTC-USD",
+      "company_name": "Bitcoin",
+      "title": "Global X Blockchain & Bitcoin Strategy ETF (BITS) Stock Price and Data - Business Insider",
+      "publisher": "Business Insider",
+      "published": "Wed, 23 Dec 2026 09:33:28 GMT",
+      "impact": "Market Update",
+      "sentiment_score": 0.0,
+      "topics": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tWDZYVVdPQjgyWjVaOXcxVS1LN2dLV3BqT2RBYVFxNTQtZWtLRDRod2pTUjZsM0hTUF9jdk04akN3R2VKUnZieG1sVlVncjZtZ1RQZWVUd2hnX0ZYUW5SdGZ0bVdIZGxo?oc=5"
     }
   ]
 }

@@ -52,6 +52,7 @@ const COMPANY_NAMES = {
   "AMZN": "Amazon",
   "TSLA": "Tesla",
   "AMD": "AMD",
+  "PLTR": "Palantir Technologies",
   "NFLX": "Netflix",
   "JPM": "JPMorgan Chase",
   "GS": "Goldman Sachs",

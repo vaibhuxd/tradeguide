@@ -249,27 +249,30 @@ class VerifiedInsiderProvider:
             return cached
 
         is_india = symbol.endswith(".NS") or symbol.endswith(".BO")
-        clean_name = company_label or symbol.replace(".NS", "").replace(".BO", "")
+        clean_name = (company_label or symbol.replace(".NS", "").replace(".BO", "")).split("(")[0].strip()
         if is_india:
-            query = f'"{clean_name}" (promoter OR "bulk deal" OR "block deal" OR buyback OR results OR "order win" OR SEBI)'
+            query = f'"{clean_name}" (stock OR share OR NSE OR BSE OR results) (promoter OR "bulk deal" OR "block deal" OR buyback OR earnings OR dividend OR SEBI) -NBA -basketball -football -cricket'
             region = "hl=en-IN&gl=IN&ceid=IN:en"
         else:
-            query = f'"{clean_name}" (insider OR CEO OR earnings OR buyback OR acquisition OR filing OR guidance)'
+            query = f'"{clean_name}" (stock OR shares OR earnings OR SEC) (insider OR CEO OR buyback OR acquisition OR filing OR guidance OR results) -NBA -NFL -basketball -football'
             region = "hl=en-US&gl=US&ceid=US:en"
 
+        blocked_publishers = {"yahoo sports", "espn", "brew hoop", "bleacher report", "cbs sports", "nba.com", "goal.com"}
         url = f"https://news.google.com/rss/search?q={quote_plus(query)}&{region}"
         items: list[dict[str, Any]] = []
         try:
             resp = requests.get(url, headers=WEB_HEADERS, timeout=9)
             if resp.status_code == 200:
                 root = ET.fromstring(resp.text)
-                for entry in root.findall(".//item")[:max_items]:
+                for entry in root.findall(".//item"):
+                    if len(items) >= max_items:
+                        break
                     title = (entry.findtext("title") or "").strip()
                     link = (entry.findtext("link") or "").strip()
                     pub = (entry.findtext("pubDate") or "").strip()
                     src_el = entry.find("source")
                     publisher = src_el.text.strip() if (src_el is not None and src_el.text) else "Verified News"
-                    if not title or not link:
+                    if not title or not link or publisher.lower() in blocked_publishers:
                         continue
                     sent, cats = score_headline(title)
                     impact = (
@@ -362,7 +365,7 @@ class VerifiedInsiderProvider:
         # Respect SEC fair-access rate limit sequentially/politely for Form 4 filings
         for sym, label in sec_symbols:
             try:
-                rows = self.fetch_sec_form4_filings(sym, max_filings=3)
+                rows = self.fetch_sec_form4_filings(sym, max_filings=5)
                 all_filings.extend(rows)
             except Exception:
                 continue
@@ -379,6 +382,10 @@ class VerifiedInsiderProvider:
                     continue
 
         all_filings.sort(key=lambda x: (x.get("filing_date", ""), x.get("total_value", 0)), reverse=True)
+        # Ensure real open-market buys are always included at the top of the slice alongside recent sales
+        buys = [f for f in all_filings if f.get("transaction_kind") == "OPEN_MARKET_BUY"]
+        others = [f for f in all_filings if f.get("transaction_kind") != "OPEN_MARKET_BUY"]
+        combined_filings = sorted(buys[:20] + others[:60], key=lambda x: (x.get("filing_date", ""), x.get("total_value", 0)), reverse=True)
         # Deduplicate news by title
         seen_titles: set[str] = set()
         dedup_news: list[dict[str, Any]] = []
@@ -394,6 +401,6 @@ class VerifiedInsiderProvider:
                 "U.S. Securities and Exchange Commission (SEC EDGAR Form 4 XML)",
                 "Verified Financial & Corporate News Feeds (Direct Publisher Links)",
             ],
-            "filings": all_filings[:60],
+            "filings": combined_filings[:70],
             "news": dedup_news[:60],
         }

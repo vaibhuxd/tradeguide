@@ -37,6 +37,7 @@ TOP_SEC_INSIDER_SYMBOLS: list[tuple[str, str]] = [
     ("XOM", "Exxon Mobil"),
     ("COST", "Costco"),
     ("GE", "GE Aerospace"),
+    ("PLTR", "Palantir Technologies"),
 ]
 
 TOP_VERIFIED_NEWS_SYMBOLS: list[tuple[str, str]] = [
@@ -45,7 +46,7 @@ TOP_VERIFIED_NEWS_SYMBOLS: list[tuple[str, str]] = [
     ("TCS.NS", "TCS"),
     ("INFY.NS", "Infosys"),
     ("HCLTECH.NS", "HCL Technologies"),
-    ("TRENT.NS", "Trent"),
+    ("TRENT.NS", "Trent Ltd"),
     ("ETERNAL.NS", "Zomato Eternal"),
     ("ICICIBANK.NS", "ICICI Bank"),
     ("SBIN.NS", "State Bank of India"),

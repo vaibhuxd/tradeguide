@@ -150,7 +150,8 @@ body {
 }
 
 #riskPctInput {
-  width: 78px;
+  width: auto;
+  min-width: 132px;
 }
 
 /* Buttons */
