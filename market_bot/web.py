@@ -16,6 +16,7 @@ from market_bot.engine import MarketIntelligenceEngine
 from market_bot.indicators import session_vwap_bands, sma
 from market_bot.learner import default_adaptive_params
 from market_bot.providers import build_market_provider
+from market_bot.providers.insider import VerifiedInsiderProvider
 from market_bot.providers.yahoo import fetch_symbol_metadata, search_global_symbols
 from market_bot.regime import analyze_market_regime
 from market_bot.storage import MarketMemoryStore
@@ -98,6 +99,7 @@ def create_dashboard_server(
     dat_dir.mkdir(parents=True, exist_ok=True)
     profiles = list_profiles()
     store = MarketMemoryStore(dat_dir / "market_bot.db")
+    insider_provider = VerifiedInsiderProvider(cache_dir=dat_dir / "cache")
 
     class Handler(BaseHTTPRequestHandler):
         def _send_json(self, payload: Any, status: int = 200) -> None:
@@ -261,6 +263,18 @@ def create_dashboard_server(
                     return
                 try:
                     self._send_json({"results": search_global_symbols(q, max_results=12)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=500)
+                return
+
+            if path == "/api/insider":
+                sym = qs.get("symbol", [""])[0].strip()
+                name = qs.get("name", [""])[0].strip() or None
+                if not sym:
+                    self._send_json({"error": "Missing symbol"}, status=400)
+                    return
+                try:
+                    self._send_json(insider_provider.get_company_insider_intel(sym, company_label=name))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, status=500)
                 return

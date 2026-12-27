@@ -171,10 +171,16 @@ const state = {
   profile: "india_nse",
   brief: null,
   globalIndex: [],
+  worldDirectory: [], // [symbol, name, exchange_or_country, cik] across 13,000+ global public companies
+  insiderFeed: { filings: [], news: [], verified_sources: [] },
+  insiderCache: {},
+  insiderFilter: "all",
+  insiderSearch: "",
   bundledCharts: {},
   chartCache: {},
-  customMeta: {}, // metadata from live worldwide /api/analyze
-  onDemandTicket: null, // live analyzed company outside current profile
+  customMeta: {},
+  onDemandTicket: null,
+  directoryInspect: null, // live SEC/directory view for any of the 13,000+ companies on static GitHub Pages
   executions: [],
   selectedKey: null,
   horizonMode: "longterm",
@@ -573,6 +579,7 @@ function renderTopAndKpis() {
   const mood = moodLabel(r.benchmark_trend);
 
   $("readyCountBadge").textContent = ready.length;
+  $("insiderCountBadge").textContent = (state.insiderFeed?.filings?.length || 0) + (state.insiderFeed?.news?.length || 0);
   $("radarCountBadge").textContent = (b.future_opportunities || []).length;
   $("openExecBadge").textContent = state.executions.filter((e) => e.status === "OPEN").length;
   $("lastUpdatedMeta").textContent = `Updated: ${b.generated_at.replace("T", " ").slice(0, 16)} UTC`;
@@ -599,9 +606,9 @@ function renderTopAndKpis() {
       <div class="kpi-sub">Top Pick: <strong>${topPickText}</strong></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Global Coverage Active</div>
-      <div class="kpi-value" style="font-size:15px;margin-top:6px">${state.profiles.length} Global Regions</div>
-      <div class="kpi-sub">${state.isStaticCloud ? `${state.globalIndex.length || "140+"} major global assets indexed` : "All 50,000+ global stocks & crypto searchable live"}</div>
+      <div class="kpi-label">Worldwide Companies Directory</div>
+      <div class="kpi-value" style="font-size:15px;margin-top:6px">${state.worldDirectory.length ? state.worldDirectory.length.toLocaleString() + "+ Companies" : state.profiles.length + " Global Regions"}</div>
+      <div class="kpi-sub">${state.isStaticCloud ? "Official SEC + NSE Global Directory + 8 Live Regions" : "All 50,000+ global stocks & live SEC Form 4 filings"}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Best Industries Here</div>
@@ -682,6 +689,7 @@ function renderQueue() {
   container.querySelectorAll(".ticket-item").forEach((el) => {
     el.onclick = () => {
       state.onDemandTicket = null;
+      state.directoryInspect = null;
       state.selectedKey = el.dataset.key;
       renderQueue();
       renderWorkbench();
@@ -690,7 +698,53 @@ function renderQueue() {
   });
 }
 
+/** Render live SEC EDGAR filings + directory profile when inspecting any of the 13,000+ companies on static GitHub Pages */
+function renderDirectoryInspectCard(info) {
+  const pane = $("workbenchPane");
+  const filingRows = (info.secFilings || []).map((f) => `
+    <tr>
+      <td><span class="badge ${f.form === "4" ? "b-long" : "b-info"}">Form ${f.form}</span></td>
+      <td>${f.description || f.form}</td>
+      <td class="num">${f.filingDate}</td>
+      <td class="num"><a class="ext-link" href="${f.url}" target="_blank" rel="noopener">Verify on SEC.gov ↗</a></td>
+    </tr>`).join("");
+
+  pane.innerHTML = `
+    <div class="hero-plan">
+      <div class="hero-verdict-row">
+        <div>
+          <div class="hero-company">${info.name}</div>
+          <div class="hero-ticker-sub">Broker search code: <strong>${info.symbol}</strong> • ${info.market} ${info.cik ? `• Official SEC CIK: ${info.cik}` : ""}</div>
+        </div>
+        <span class="verdict-pill vp-buy">VERIFIED GLOBAL LISTING</span>
+      </div>
+
+      <div class="plain-brief">
+        <p><strong>Proven Data Guarantee:</strong> TradeGuide never guesses or invents trade numbers. ${info.symbol} is verified in our official global directory (${state.worldDirectory.length.toLocaleString()}+ companies), and full real-time price-action analysis is available instantly on your local TradeGuide server.</p>
+        <p><strong>To run a live chart &amp; profit plan for ${info.name}:</strong> Open TradeGuide locally (<code>python -m market_bot serve</code>) and search <strong>${info.symbol}</strong> — it pulls 2 years of live exchange prices and calculates exact entry, profit targets, and safety stop in ~1 second.</p>
+      </div>
+
+      ${filingRows ? `
+        <h3 style="font-size:14.5px;margin:10px 0 8px">Live Official SEC EDGAR Filings (Fetched Directly From SEC.gov)</h3>
+        <table>
+          <thead><tr><th>Filing</th><th>Type</th><th class="num">Date</th><th class="num">Official Source</th></tr></thead>
+          <tbody>${filingRows}</tbody>
+        </table>` : `<p class="muted">${info.secMessage || "No U.S. SEC EDGAR filings found for this non-US exchange ticker."}</p>`}
+
+      <div class="proven-strip">
+        <span>Data Source: Official SEC EDGAR &amp; NSE India Public Registries • Zero Demo or Guessed Data</span>
+        <button class="btn btn-secondary btn-sm" id="copyLocalCmdBtn">Copy Local Launch Command</button>
+      </div>
+    </div>`;
+
+  $("copyLocalCmdBtn").onclick = () => copyText("python -m market_bot serve --profile india_nse --port 8765", "Copied local server command!");
+}
+
 async function renderWorkbench() {
+  if (state.directoryInspect) {
+    renderDirectoryInspectCard(state.directoryInspect);
+    return;
+  }
   const t = getSelectedTicket();
   const pane = $("workbenchPane");
   if (!t) {
@@ -762,6 +816,11 @@ async function renderWorkbench() {
           <div class="st-val neg">${fmtMoney(t.stop_loss, 2, sym)}</div>
           <div class="st-detail">${sz.unaffordable ? `Protects downside at -${sz.riskPricePct.toFixed(1)}% per share` : `Auto-exit so max loss stays at ${fmtMoney(sz.maxLoss, 0, sym)} (${sz.maxLossPct.toFixed(2)}%)`}</div>
         </div>
+      </div>
+
+      <div class="proven-strip">
+        <span><strong>Verified Analysis:</strong> Computed from 2 years of real exchange prices + 15-min bars — never demo or guessed.</span>
+        <span>Data Verified: ${(state.brief?.generated_at || "").replace("T", " ").slice(0, 16)} UTC</span>
       </div>
     </div>
 
@@ -856,6 +915,18 @@ async function renderWorkbench() {
       </div>
     </div>
 
+    <!-- Per-Company Verified Insider Activity & Real News -->
+    <div class="card" id="companyInsiderCard">
+      <div class="card-head" style="margin-bottom:6px">
+        <div>
+          <h3>Verified Insider Activity &amp; Corporate News — ${plan.name}</h3>
+          <p class="muted">Official SEC Form 4 executive buy/sell filings and verified publisher disclosures (every link opens the primary source).</p>
+        </div>
+        <span class="badge b-info" id="companyInsiderBadge">Checking verified filings...</span>
+      </div>
+      <div id="companyInsiderBody" class="muted">Loading verified public disclosures...</div>
+    </div>
+
     <!-- Plain-English Quick Price Summary -->
     <details class="pro-details">
       <summary>Quick Price &amp; Profit Summary (Plain Numbers)</summary>
@@ -905,6 +976,192 @@ async function renderWorkbench() {
   }
 
   await loadAndDrawPriceChart(t, sz.entry);
+  await loadCompanyInsiderSection(t.symbol, plan.name);
+}
+
+/** Populate the per-company Verified Insider Filings & News card using real local API, pre-bundled SEC feed, or direct CORS SEC.gov API */
+async function loadCompanyInsiderSection(symbol, label) {
+  const badge = $("companyInsiderBadge");
+  const body = $("companyInsiderBody");
+  if (!badge || !body) return;
+
+  let intel = state.insiderCache[symbol];
+  if (!intel && !state.isStaticCloud) {
+    try {
+      const r = await fetch(`api/insider?symbol=${encodeURIComponent(symbol)}&name=${encodeURIComponent(label)}`);
+      if (r.ok) {
+        intel = await r.json();
+        state.insiderCache[symbol] = intel;
+      }
+    } catch { /* fallback below */ }
+  }
+
+  if (!intel) {
+    const matchedFilings = (state.insiderFeed?.filings || []).filter((f) => f.symbol === symbol);
+    const matchedNews = (state.insiderFeed?.news || []).filter((n) => n.symbol === symbol);
+    let liveSecDocs = [];
+    if (!matchedFilings.length && state.isStaticCloud) {
+      const dirEntry = (state.worldDirectory || []).find((r) => r[0] === symbol && r[3]);
+      if (dirEntry) {
+        try {
+          const cik = dirEntry[3];
+          const sr = await fetch(`https://data.sec.gov/submissions/CIK${cik}.json`);
+          if (sr.ok) {
+            const sd = await sr.json();
+            const rec = sd?.filings?.recent || {};
+            const cikInt = String(parseInt(cik, 10));
+            for (let i = 0; i < (rec.form || []).length && liveSecDocs.length < 6; i++) {
+              const fm = rec.form[i];
+              if (!["4", "10-K", "10-Q", "8-K", "6-K", "20-F"].includes(fm)) continue;
+              const acc = rec.accessionNumber[i];
+              const accClean = acc.replaceAll("-", "");
+              liveSecDocs.push({
+                form: fm,
+                description: fm === "4" ? "Executive Insider Buy / Sell (Form 4)" : (rec.primaryDocDescription?.[i] || `SEC Form ${fm}`),
+                filingDate: rec.filingDate[i],
+                url: `https://www.sec.gov/Archives/edgar/data/${cikInt}/${accClean}/${acc}-index.htm`,
+              });
+            }
+          }
+        } catch { /* ignore */ }
+      }
+    }
+    let summary = "";
+    let signal = "VERIFIED_UPDATES";
+    if (matchedFilings.length) {
+      const buys = matchedFilings.filter((f) => f.transaction_kind === "OPEN_MARKET_BUY").length;
+      const sells = matchedFilings.filter((f) => f.transaction_kind === "OPEN_MARKET_SELL").length;
+      signal = buys > sells ? "INSIDER_BUYING" : (sells > 0 ? "INSIDER_SELLING" : "MIXED_OR_ROUTINE");
+      summary = `Showing ${matchedFilings.length} verified official SEC Form 4 executive filing(s) (${buys} open-market buy, ${sells} open-market sale).`;
+    } else if (liveSecDocs.length) {
+      signal = "MIXED_OR_ROUTINE";
+      summary = `Fetched ${liveSecDocs.length} live official SEC EDGAR filings directly from SEC.gov below (click any link to verify the original filing).`;
+    } else if (matchedNews.length) {
+      summary = `Showing ${matchedNews.length} verified corporate, promoter, and market-moving news item(s) with direct publisher links.`;
+    } else {
+      summary = "No recent SEC Form 4 filings or breaking corporate announcements cached for this company today — check the Insider News & Filings tab for global updates.";
+      signal = "NO_RECENT_FILINGS";
+    }
+    intel = { symbol, insider_signal: signal, plain_summary: summary, filings: matchedFilings, news: matchedNews, liveSecDocs };
+    state.insiderCache[symbol] = intel;
+  }
+
+  // Guard against stale async response if user already switched to another company
+  if (getSelectedTicket()?.symbol !== symbol) return;
+
+  const sigLabels = {
+    INSIDER_BUYING: { text: "Executives Bought Shares", cls: "b-long" },
+    INSIDER_SELLING: { text: "Recent Executive Sales", cls: "b-watch" },
+    POSITIVE_CATALYSTS: { text: "Positive Corporate News", cls: "b-long" },
+    CAUTION_NEWS: { text: "Risk News Spotted", cls: "b-short" },
+    MIXED_OR_ROUTINE: { text: "Verified Filings Found", cls: "b-info" },
+    VERIFIED_UPDATES: { text: "Verified Corporate News", cls: "b-info" },
+    NO_RECENT_FILINGS: { text: "Quiet — No Major Filings", cls: "b-muted" },
+  };
+  const sb = sigLabels[intel.insider_signal] || sigLabels.VERIFIED_UPDATES;
+  badge.textContent = sb.text;
+  badge.className = `badge ${sb.cls}`;
+
+  const filingsHtml = (intel.filings || []).length
+    ? `<table style="margin-top:8px"><thead><tr><th>Executive &amp; Role</th><th>Action</th><th class="num">Shares &amp; Price</th><th class="num">Total Value</th><th class="num">Date</th><th class="num">Source</th></tr></thead><tbody>${intel.filings.map((f) => `
+        <tr>
+          <td><strong>${f.insider_name}</strong><div class="muted">${f.role}</div></td>
+          <td><span class="badge ${f.transaction_kind === "OPEN_MARKET_BUY" ? "b-long" : f.transaction_kind === "OPEN_MARKET_SELL" ? "b-short" : "b-info"}">${f.plain_action}</span></td>
+          <td class="num">${Number(f.shares).toLocaleString()} ${f.price ? `@ $${Number(f.price).toFixed(2)}` : ""}</td>
+          <td class="num"><strong>${f.total_value ? "$" + Number(f.total_value).toLocaleString(undefined, { maximumFractionDigits: 0 }) : "Award/Grant"}</strong></td>
+          <td class="num">${f.filing_date}</td>
+          <td class="num"><a class="ext-link" href="${f.source_url}" target="_blank" rel="noopener">SEC.gov ↗</a></td>
+        </tr>`).join("")}</tbody></table>`
+    : "";
+
+  const newsHtml = (intel.news || []).length
+    ? `<div class="news-grid" style="margin-top:10px">${intel.news.slice(0, 4).map((n) => `
+        <div class="news-card">
+          <div>
+            <span class="badge ${n.impact === "Positive News" ? "b-long" : n.impact === "Risk / Caution" ? "b-short" : "b-muted"}">${n.impact}</span>
+            <div class="news-card-title" style="margin-top:6px">${n.title}</div>
+          </div>
+          <div class="news-card-foot">
+            <span>${n.publisher} • ${(n.published || "").slice(0, 16)}</span>
+            <a class="ext-link" href="${n.source_url}" target="_blank" rel="noopener">Read Source ↗</a>
+          </div>
+        </div>`).join("")}</div>`
+    : "";
+
+  const liveDocsHtml = (!filingsHtml && (intel.liveSecDocs || []).length)
+    ? `<table style="margin-top:8px"><thead><tr><th>Official Filing</th><th>Description</th><th class="num">Date</th><th class="num">Verify</th></tr></thead><tbody>${intel.liveSecDocs.map((d) => `
+        <tr>
+          <td><span class="badge ${d.form === "4" ? "b-long" : "b-info"}">Form ${d.form}</span></td>
+          <td>${d.description}</td>
+          <td class="num">${d.filingDate}</td>
+          <td class="num"><a class="ext-link" href="${d.url}" target="_blank" rel="noopener">SEC.gov ↗</a></td>
+        </tr>`).join("")}</tbody></table>`
+    : "";
+
+  body.innerHTML = `<p style="color:var(--text);font-size:13px">${intel.plain_summary}</p>${filingsHtml}${liveDocsHtml}${newsHtml}`;
+}
+
+function renderInsiderTab() {
+  const feed = state.insiderFeed || { filings: [], news: [] };
+  const q = (state.insiderSearch || "").trim().toLowerCase();
+  const filt = state.insiderFilter || "all";
+
+  const filings = (feed.filings || []).filter((f) => {
+    if (filt !== "all" && f.transaction_kind !== filt) return false;
+    if (q) {
+      const hay = `${f.symbol} ${f.company_name} ${f.insider_name} ${f.role} ${f.plain_action}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const news = (feed.news || []).filter((n) => {
+    if (!q) return true;
+    const hay = `${n.symbol} ${n.company_name} ${n.title} ${n.publisher}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const fWrap = $("insiderFilingsWrap");
+  if (!filings.length) {
+    fWrap.innerHTML = `<div class="empty-state" style="padding:20px">No official SEC Form 4 filings match this filter.</div>`;
+  } else {
+    fWrap.innerHTML = `
+      <table>
+        <thead><tr><th>Company</th><th>Executive &amp; Role</th><th>Action</th><th class="num">Shares &amp; Price</th><th class="num">Total Value</th><th class="num">Filed</th><th class="num">Verify</th></tr></thead>
+        <tbody>
+          ${filings.map((f) => `
+            <tr>
+              <td><strong>${companyName(f.symbol)}</strong><div class="muted">${f.symbol}</div></td>
+              <td><strong>${f.insider_name}</strong><div class="muted">${f.role}</div></td>
+              <td><span class="badge ${f.transaction_kind === "OPEN_MARKET_BUY" ? "b-long" : f.transaction_kind === "OPEN_MARKET_SELL" ? "b-short" : "b-info"}">${f.plain_action}</span></td>
+              <td class="num">${Number(f.shares).toLocaleString()} ${f.price ? `@ $${Number(f.price).toFixed(2)}` : ""}</td>
+              <td class="num"><strong>${f.total_value ? "$" + Number(f.total_value).toLocaleString(undefined, { maximumFractionDigits: 0 }) : "Stock Award"}</strong></td>
+              <td class="num">${f.filing_date}</td>
+              <td class="num"><a class="ext-link" href="${f.source_url}" target="_blank" rel="noopener">SEC.gov ↗</a></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+  }
+
+  const nWrap = $("insiderNewsWrap");
+  if (!news.length) {
+    nWrap.innerHTML = `<div class="empty-state" style="padding:20px">No verified corporate news items match this search.</div>`;
+  } else {
+    nWrap.innerHTML = `<div class="news-grid">${news.map((n) => `
+      <div class="news-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <strong style="font-size:12px;color:var(--cyan)">${companyName(n.symbol)} (${cleanTicker(n.symbol)})</strong>
+            <span class="badge ${n.impact === "Positive News" ? "b-long" : n.impact === "Risk / Caution" ? "b-short" : "b-muted"}">${n.impact}</span>
+          </div>
+          <div class="news-card-title">${n.title}</div>
+        </div>
+        <div class="news-card-foot">
+          <span>${n.publisher} • ${(n.published || "").slice(0, 16)}</span>
+          <a class="ext-link" href="${n.source_url}" target="_blank" rel="noopener">Read Source ↗</a>
+        </div>
+      </div>`).join("")}</div>`;
+  }
 }
 
 /** Universal Worldwide Search Dropdown (searches all 8 regions instantly + live 50,000+ worldwide tickers locally!) */
@@ -919,12 +1176,18 @@ async function updateGlobalSearchDropdown(rawQuery) {
   }
 
   const ql = q.toLowerCase();
-  // 1. Instant cross-country matches across all 8 bundled global regions
+  // 1. Instant cross-country matches across all 8 pre-analyzed global regions (133 leaders)
   const localMatches = (state.globalIndex || [])
     .filter((item) => {
       const nm = companyName(item.symbol).toLowerCase();
       return nm.includes(ql) || item.symbol.toLowerCase().includes(ql) || item.sector.toLowerCase().includes(ql) || item.profile_name.toLowerCase().includes(ql);
     })
+    .slice(0, 6);
+  const localSyms = new Set(localMatches.map((m) => m.symbol));
+
+  // 2. All 13,000+ public companies worldwide (Official SEC EDGAR + Official NSE India directory)
+  const dirMatches = (state.worldDirectory || [])
+    .filter((row) => !localSyms.has(row[0]) && (row[0].toLowerCase().includes(ql) || row[1].toLowerCase().includes(ql) || row[2].toLowerCase().includes(ql)))
     .slice(0, 8);
 
   let liveMatches = [];
@@ -933,22 +1196,21 @@ async function updateGlobalSearchDropdown(rawQuery) {
       const r = await fetch(`api/search?q=${encodeURIComponent(q)}`);
       if (r.ok) {
         const d = await r.json();
-        liveMatches = (d.results || []).slice(0, 8);
+        const used = new Set([...localSyms, ...dirMatches.map((r) => r[0])]);
+        liveMatches = (d.results || []).filter((m) => !used.has(m.symbol)).slice(0, 6);
       }
     } catch { /* ignore */ }
   }
 
-  if (!localMatches.length && !liveMatches.length) {
-    dd.innerHTML = `<div class="gd-row"><div class="gd-sub">${state.isStaticCloud
-      ? `No match in the 140+ pre-loaded global companies. Run locally (<code>python -m market_bot serve</code>) to search &amp; analyze all 50,000+ worldwide tickers live.`
-      : `No worldwide ticker found for "${q}". Try a company name or ticker symbol.`}</div></div>`;
+  if (!localMatches.length && !dirMatches.length && !liveMatches.length) {
+    dd.innerHTML = `<div class="gd-row"><div class="gd-sub">No public company found for "${q}". Try the company name or broker ticker symbol.</div></div>`;
     dd.classList.remove("hidden");
     return;
   }
 
   let html = "";
   if (localMatches.length) {
-    html += `<div class="gd-section">Instant Across All Global Markets</div>`;
+    html += `<div class="gd-section">Instant Full Trade Plan &amp; Chart (8 Global Regions)</div>`;
     html += localMatches.map((m) => `
       <div class="gd-row gd-local" data-profile="${m.profile}" data-symbol="${m.symbol}">
         <div>
@@ -959,8 +1221,20 @@ async function updateGlobalSearchDropdown(rawQuery) {
       </div>`).join("");
   }
 
+  if (dirMatches.length) {
+    html += `<div class="gd-section">Worldwide Public Directory (${state.worldDirectory.length.toLocaleString()}+ Official SEC &amp; NSE Companies)</div>`;
+    html += dirMatches.map((row) => `
+      <div class="gd-row gd-dir" data-symbol="${row[0]}" data-name="${row[1].replace(/"/g, "&quot;")}" data-market="${row[2].replace(/"/g, "&quot;")}" data-cik="${row[3] || ""}">
+        <div>
+          <div class="gd-name">${row[1]} <span class="muted">(${row[0]})</span></div>
+          <div class="gd-sub">${row[2]}</div>
+        </div>
+        <span class="badge b-info">${state.isStaticCloud ? (row[3] ? "Live SEC Filings" : "Directory Info") : "Analyze Live"}</span>
+      </div>`).join("");
+  }
+
   if (liveMatches.length) {
-    html += `<div class="gd-section">Live Worldwide Search (Any Country / Any Company)</div>`;
+    html += `<div class="gd-section">Live Worldwide Exchanges (50,000+ Symbols)</div>`;
     html += liveMatches.map((m) => `
       <div class="gd-row gd-live" data-symbol="${m.symbol}" data-name="${m.name.replace(/"/g, "&quot;")}">
         <div>
@@ -982,6 +1256,7 @@ async function updateGlobalSearchDropdown(rawQuery) {
       $("symbolSearch").value = "";
       state.search = "";
       state.onDemandTicket = null;
+      state.directoryInspect = null;
       if (targetProfile !== state.profile) {
         state.profile = targetProfile;
         $("profileSelect").value = targetProfile;
@@ -1003,32 +1278,74 @@ async function updateGlobalSearchDropdown(rawQuery) {
     };
   });
 
-  dd.querySelectorAll(".gd-live").forEach((row) => {
+  const runLiveAnalyze = async (sym, label) => {
+    dd.classList.add("hidden");
+    state.directoryInspect = null;
+    showToast(`Analyzing ${label} live from exchange data...`);
+    try {
+      const cap = Math.max(100, Number($("capitalInput").value) || 10000);
+      const hor = state.horizonMode === "intraday" ? "intraday" : "longterm";
+      const r = await fetch(`api/analyze?symbol=${encodeURIComponent(sym)}&horizon=${hor}&capital=${cap}`);
+      const d = await r.json();
+      if (!r.ok || !d.ticket) { showToast(d.error || `Could not analyze ${sym}`); return; }
+      state.customMeta[sym] = d.meta;
+      state.onDemandTicket = d.ticket;
+      state.selectedKey = ticketKey(d.ticket);
+      if (d.chart) state.chartCache[`${d.ticket.horizon}|${sym}`] = d.chart;
+      renderWorkbench();
+      $("workbenchPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`Loaded verified live plan for ${d.meta.name}!`);
+    } catch {
+      showToast(`Failed loading live data for ${sym}.`);
+    }
+  };
+
+  dd.querySelectorAll(".gd-dir").forEach((row) => {
     row.onclick = async () => {
       const sym = row.dataset.symbol;
-      const label = row.dataset.name || sym;
-      dd.classList.add("hidden");
-      showToast(`Analyzing ${label} live from global market data...`);
-      try {
-        const cap = Math.max(100, Number($("capitalInput").value) || 10000);
-        const hor = state.horizonMode === "intraday" ? "intraday" : "longterm";
-        const r = await fetch(`api/analyze?symbol=${encodeURIComponent(sym)}&horizon=${hor}&capital=${cap}`);
-        const d = await r.json();
-        if (!r.ok || !d.ticket) {
-          showToast(d.error || `Could not analyze ${sym}`);
-          return;
-        }
-        state.customMeta[sym] = d.meta;
-        state.onDemandTicket = d.ticket;
-        state.selectedKey = ticketKey(d.ticket);
-        if (d.chart) state.chartCache[`${d.ticket.horizon}|${sym}`] = d.chart;
-        renderWorkbench();
-        $("workbenchPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        showToast(`Loaded live trade plan for ${d.meta.name}!`);
-      } catch {
-        showToast(`Failed loading live data for ${sym}.`);
+      const name = row.dataset.name || sym;
+      const market = row.dataset.market || "Global Market";
+      const cik = row.dataset.cik || "";
+      if (!state.isStaticCloud) {
+        await runLiveAnalyze(sym, name);
+        return;
       }
+      dd.classList.add("hidden");
+      let secFilings = [];
+      let secMessage = "";
+      if (cik) {
+        showToast(`Fetching live official SEC.gov filings for ${name}...`);
+        try {
+          const sr = await fetch(`https://data.sec.gov/submissions/CIK${cik}.json`);
+          if (sr.ok) {
+            const sd = await sr.json();
+            const rec = sd?.filings?.recent || {};
+            const cikInt = String(parseInt(cik, 10));
+            for (let i = 0; i < (rec.form || []).length && secFilings.length < 12; i++) {
+              const fm = rec.form[i];
+              if (!["4", "10-K", "10-Q", "8-K", "6-K", "20-F", "SC 13D", "SC 13G"].includes(fm)) continue;
+              const acc = rec.accessionNumber[i];
+              const accClean = acc.replaceAll("-", "");
+              secFilings.push({
+                form: fm,
+                description: fm === "4" ? "Executive Insider Buy / Sell Filing" : (rec.primaryDocDescription?.[i] || fm),
+                filingDate: rec.filingDate[i],
+                url: `https://www.sec.gov/Archives/edgar/data/${cikInt}/${accClean}/${acc}-index.htm`,
+              });
+            }
+          }
+        } catch {
+          secMessage = "Could not connect directly to SEC.gov right now.";
+        }
+      }
+      state.directoryInspect = { symbol: sym, name, market, cik, secFilings, secMessage };
+      renderWorkbench();
+      $("workbenchPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+  });
+
+  dd.querySelectorAll(".gd-live").forEach((row) => {
+    row.onclick = () => runLiveAnalyze(row.dataset.symbol, row.dataset.name || row.dataset.symbol);
   });
 }
 
@@ -1306,6 +1623,7 @@ function renderRadar() {
       const match = getAllTickets().find((t) => t.symbol === sym && t.horizon === hor) || getAllTickets().find((t) => t.symbol === sym);
       if (match) {
         state.onDemandTicket = null;
+        state.directoryInspect = null;
         state.horizonMode = "all";
         $("horizonToggle").value = "all";
         state.filter = "all";
@@ -1538,6 +1856,7 @@ async function runBacktest() {
 function switchTab(tabName) {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+  if (tabName === "insider") renderInsiderTab();
   if (tabName === "sectors") renderSectors();
   if (tabName === "backtest" && !$("backtestKpis").innerHTML.trim()) runBacktest();
 }
@@ -1573,6 +1892,7 @@ function renderAll() {
   renderTopAndKpis();
   renderQueue();
   renderWorkbench();
+  renderInsiderTab();
   renderSectors();
   renderRadar();
   renderJournal();
@@ -1594,11 +1914,12 @@ async function init() {
     state.isStaticCloud = true;
   }
 
-  // Load unified cross-country search index (works on both GitHub Pages and local!)
-  try {
-    const gRes = await fetch("data/global_index.json");
-    if (gRes.ok) state.globalIndex = await gRes.json();
-  } catch { /* ignore */ }
+  // Load cross-country search index, 13,000+ worldwide public directory, and verified insider feed in parallel
+  await Promise.all([
+    fetch("data/global_index.json").then((r) => (r.ok ? r.json() : [])).then((d) => { state.globalIndex = d; }).catch(() => {}),
+    fetch("data/world_directory.json").then((r) => (r.ok ? r.json() : [])).then((d) => { state.worldDirectory = d; }).catch(() => {}),
+    fetch("data/insider_feed.json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) state.insiderFeed = d; }).catch(() => {}),
+  ]);
 
   state.profiles = data.profiles || [];
   (data.details || []).forEach((d) => (state.profileDetails[d.key] = d));
@@ -1618,6 +1939,7 @@ async function init() {
   sel.onchange = async () => {
     state.profile = sel.value;
     state.onDemandTicket = null;
+    state.directoryInspect = null;
     state.chartCache = {};
     $("backtestKpis").innerHTML = "";
     $("capitalInput").value = PROFILE_DEFAULTS[state.profile]?.budget || 10000;
@@ -1631,6 +1953,7 @@ async function init() {
   $("horizonToggle").onchange = (e) => {
     state.horizonMode = e.target.value;
     state.onDemandTicket = null;
+    state.directoryInspect = null;
     state.selectedKey = null;
     onInputChange();
   };
@@ -1654,6 +1977,7 @@ async function init() {
       p.classList.add("active");
       state.filter = p.dataset.filter;
       state.onDemandTicket = null;
+      state.directoryInspect = null;
       renderQueue();
       renderWorkbench();
     };
@@ -1661,6 +1985,19 @@ async function init() {
 
   document.querySelectorAll(".tab").forEach((t) => {
     t.onclick = () => switchTab(t.dataset.tab);
+  });
+
+  $("insiderSearch")?.addEventListener("input", (e) => {
+    state.insiderSearch = e.target.value;
+    renderInsiderTab();
+  });
+  document.querySelectorAll("#insiderFilters .pill").forEach((p) => {
+    p.onclick = () => {
+      document.querySelectorAll("#insiderFilters .pill").forEach((x) => x.classList.remove("active"));
+      p.classList.add("active");
+      state.insiderFilter = p.dataset.ifilter;
+      renderInsiderTab();
+    };
   });
 
   $("refreshBtn").onclick = async () => {

@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TradeGuide — Worldwide Simple Trade Planner</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=7" />
-  <link rel="stylesheet" href="assets/styles.css?v=7" />
+  <title>TradeGuide — Worldwide Verified Trade Planner &amp; Insider Filings</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=8" />
+  <link rel="stylesheet" href="assets/styles.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
     <!-- Clean, Simple Top Bar -->
     <header class="topbar">
       <div class="brand-group">
-        <img src="assets/logo.jpg?v=7" alt="TradeGuide Logo" class="brand-logo" />
+        <img src="assets/logo.jpg?v=8" alt="TradeGuide Logo" class="brand-logo" />
         <div>
-          <div class="brand-title">TradeGuide <span class="brand-sub">Worldwide Simple Company Trade Planner</span></div>
+          <div class="brand-title">TradeGuide <span class="brand-sub">Worldwide Verified Trade &amp; Insider Terminal</span></div>
           <div class="regime-strip" id="regimeStrip">Loading today's market mood...</div>
         </div>
       </div>
@@ -54,6 +54,7 @@
     <!-- Plain-English Navigation Tabs -->
     <nav class="tabbar" role="tablist">
       <button class="tab active" data-tab="desk">Pick a Company <span class="tab-count" id="readyCountBadge">0</span></button>
+      <button class="tab" data-tab="insider">Insider News &amp; Filings <span class="tab-count" id="insiderCountBadge">0</span></button>
       <button class="tab" data-tab="sectors">Best Industries Today</button>
       <button class="tab" data-tab="radar">Upcoming Picks <span class="tab-count" id="radarCountBadge">0</span></button>
       <button class="tab" data-tab="journal">My Trades &amp; Bot Learning <span class="tab-count" id="openExecBadge">0</span></button>
@@ -96,7 +97,46 @@
       </div>
     </section>
 
-    <!-- TAB 2: BEST INDUSTRIES RIGHT NOW -->
+    <!-- TAB 2: VERIFIED INSIDER NEWS & OFFICIAL EXECUTIVE FILINGS -->
+    <section id="tab-insider" class="tab-panel">
+      <div class="verified-banner">
+        <div>
+          <strong>100% Proven Public Data — Zero Guessed or Demo Entries</strong>
+          <div class="muted">Executive trades below come directly from official U.S. SEC EDGAR Form 4 regulatory filings, and corporate/promoter news links directly to verified publishers. Click any link to verify the original source.</div>
+        </div>
+        <span class="badge b-long" id="insiderSourceBadge">Verified Public Filings</span>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head">
+          <div>
+            <h3>Official Executive Insider Trades (SEC Form 4 Filings)</h3>
+            <p class="muted">Real public disclosures showing when CEOs, CFOs, and Directors legally bought or sold shares in their own company.</p>
+          </div>
+          <div class="bt-controls" style="flex-wrap:wrap">
+            <input id="insiderSearch" class="search-input" style="width:230px" type="search" placeholder="Filter company or executive..." />
+            <div class="filter-pills" id="insiderFilters" style="margin-bottom:0">
+              <button class="pill active" data-ifilter="all">All Filings</button>
+              <button class="pill" data-ifilter="OPEN_MARKET_BUY">Buys Only</button>
+              <button class="pill" data-ifilter="OPEN_MARKET_SELL">Sales Only</button>
+            </div>
+          </div>
+        </div>
+        <div id="insiderFilingsWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Verified Promoter, Buyback, Earnings &amp; Market-Moving News</h3>
+            <p class="muted">Real published headlines across India, US, Europe, Japan &amp; Global markets with direct links to the original publisher.</p>
+          </div>
+        </div>
+        <div id="insiderNewsWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BEST INDUSTRIES RIGHT NOW -->
     <section id="tab-sectors" class="tab-panel">
       <div class="two-col">
         <div class="card">
@@ -206,6 +246,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

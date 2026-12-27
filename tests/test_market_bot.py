@@ -359,6 +359,85 @@ def test_web_ui_and_execution_journal_api(tmp_path: Path) -> None:
         r_list = requests.get(f"{base}/api/executions?profile=india_nse", timeout=5)
         assert r_list.status_code == 200
         assert len(r_list.json()["executions"]) == 1
+
+        # Verify /api/insider returns 400 when symbol missing
+        r_bad_ins = requests.get(f"{base}/api/insider", timeout=5)
+        assert r_bad_ins.status_code == 400
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_verified_insider_provider_classification_and_xml_parsing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify official SEC Form 4 XML parsing and signal summary without relying on live network."""
+    from market_bot.providers.insider import VerifiedInsiderProvider
+
+    sample_xml = """<?xml version="1.0"?>
+    <ownershipDocument>
+      <reportingOwner>
+        <reportingOwnerId><rptOwnerName>Jensen Huang</rptOwnerName></reportingOwnerId>
+        <reportingOwnerRelationship>
+          <isDirector>1</isDirector>
+          <isOfficer>1</isOfficer>
+          <officerTitle>President and CEO</officerTitle>
+        </reportingOwnerRelationship>
+      </reportingOwner>
+      <nonDerivativeTable>
+        <nonDerivativeTransaction>
+          <transactionDate><value>2026-12-18</value></transactionDate>
+          <transactionCoding><transactionCode>P</transactionCode></transactionCoding>
+          <transactionAmounts>
+            <transactionShares><value>10000</value></transactionShares>
+            <transactionPricePerShare><value>135.50</value></transactionPricePerShare>
+          </transactionAmounts>
+        </nonDerivativeTransaction>
+      </nonDerivativeTable>
+    </ownershipDocument>"""
+
+    class _FakeResp:
+        def __init__(self, status_code: int = 200, text: str = "", json_data=None) -> None:
+            self.status_code = status_code
+            self.text = text
+            self._json = json_data
+
+        def json(self):
+            return self._json
+
+        def raise_for_status(self):
+            return None
+
+    def _fake_get(url: str, headers=None, timeout=10):
+        if "company_tickers.json" in url:
+            return _FakeResp(json_data={"0": {"cik_str": 1045810, "ticker": "NVDA", "title": "NVIDIA CORP"}})
+        if "submissions/CIK0001045810.json" in url:
+            return _FakeResp(
+                json_data={
+                    "filings": {
+                        "recent": {
+                            "form": ["4"],
+                            "accessionNumber": ["0001045810-26-000123"],
+                            "filingDate": ["2026-12-19"],
+                            "primaryDocument": ["xslF345X05/form4.xml"],
+                        }
+                    }
+                }
+            )
+        if url.endswith("/form4.xml"):
+            return _FakeResp(text=sample_xml)
+        return _FakeResp(status_code=404)
+
+    monkeypatch.setattr("market_bot.providers.insider.requests.get", _fake_get)
+    monkeypatch.setattr("market_bot.providers.insider.time.sleep", lambda _: None)
+
+    prov = VerifiedInsiderProvider(cache_dir=tmp_path / "cache")
+    intel = prov.get_company_insider_intel("NVDA", company_label="NVIDIA")
+    assert intel["insider_signal"] == "INSIDER_BUYING"
+    assert intel["open_market_buys"] == 1
+    assert intel["buy_value_usd"] == 1_355_000.0
+    assert len(intel["filings"]) == 1
+    f0 = intel["filings"][0]
+    assert f0["insider_name"] == "Jensen Huang"
+    assert f0["role"] == "President and CEO"
+    assert f0["plain_action"] == "Executive Bought Shares"
+    assert f0["source_url"].startswith("https://www.sec.gov/Archives/edgar/data/1045810/")
+
