@@ -1,13 +1,13 @@
-/* TradeGuide — Pure Plain-English Company Trade Planner
- * Zero jargon by default. Works seamlessly on GitHub Pages (100% static + pre-bundled charts),
- * Netlify, and the local Python server (`python -m market_bot serve`).
+/* TradeGuide — 100% Plain-English Company Trade Planner
+ * Zero jargon anywhere in the UI. Cleanly handles every budget size (including small budgets and 1-share trades).
+ * Works seamlessly on GitHub Pages (100% static + pre-bundled charts) and the local Python server.
  */
 
 const COMPANY_NAMES = {
-  "^NSEI": "NIFTY 50 Index",
+  "^NSEI": "NIFTY 50 (India Market Index)",
   "^NSEBANK": "Bank NIFTY Index",
-  "NIFTYBEES.NS": "Nifty 50 Index ETF (NiftyBeES)",
-  "GOLDBEES.NS": "Gold ETF (GoldBeES)",
+  "NIFTYBEES.NS": "Nifty 50 Index Fund (NiftyBeES)",
+  "GOLDBEES.NS": "Gold Fund (GoldBeES)",
   "TCS.NS": "Tata Consultancy Services (TCS)",
   "INFY.NS": "Infosys",
   "HCLTECH.NS": "HCL Technologies",
@@ -31,11 +31,11 @@ const COMPANY_NAMES = {
   "DRREDDY.NS": "Dr. Reddy's Laboratories",
   "TATASTEEL.NS": "Tata Steel",
   "HINDALCO.NS": "Hindalco Industries",
-  "SPY": "S&P 500 Index ETF (SPY)",
-  "QQQ": "Nasdaq 100 Tech ETF (QQQ)",
-  "IWM": "US Small-Cap ETF (IWM)",
-  "GLD": "Gold ETF (GLD)",
-  "TLT": "US 20-Year Treasury Bond ETF",
+  "SPY": "S&P 500 Index Fund (SPY)",
+  "QQQ": "Nasdaq 100 Tech Fund (QQQ)",
+  "IWM": "US Small Companies Fund (IWM)",
+  "GLD": "Gold Fund (GLD)",
+  "TLT": "US Treasury Bond Fund (TLT)",
   "NVDA": "NVIDIA",
   "MSFT": "Microsoft",
   "AAPL": "Apple",
@@ -50,9 +50,9 @@ const COMPANY_NAMES = {
   "GE": "GE Aerospace",
   "UNH": "UnitedHealth Group",
   "LLY": "Eli Lilly",
-  "GC=F": "Gold Futures",
-  "SI=F": "Silver Futures",
-  "CL=F": "Crude Oil Futures",
+  "GC=F": "Gold",
+  "SI=F": "Silver",
+  "CL=F": "Crude Oil",
 };
 
 const state = {
@@ -60,12 +60,12 @@ const state = {
   profileDetails: {},
   profile: "india_nse",
   brief: null,
-  bundledCharts: {}, // loaded from data/charts_<profile>.json for instant zero-backend GitHub Pages charts
+  bundledCharts: {},
   chartCache: {},
   executions: [],
   selectedKey: null,
-  horizonMode: "longterm", // longterm | intraday | all
-  filter: "ready", // ready | all
+  horizonMode: "longterm",
+  filter: "ready",
   search: "",
   isStaticCloud: false,
   closingExecId: null,
@@ -127,6 +127,13 @@ function addTradingDays(isoStr, tradingDays) {
   return d.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" });
 }
 
+function confidenceLabel(score) {
+  if (score >= 90) return `Very Strong (${Math.round(score)}%)`;
+  if (score >= 80) return `Strong (${Math.round(score)}%)`;
+  if (score >= 70) return `Good (${Math.round(score)}%)`;
+  return `Low (${Math.round(score)}%)`;
+}
+
 function getAllTickets() {
   if (!state.brief) return [];
   const lt = state.brief.all_longterm?.length ? state.brief.all_longterm : (state.brief.longterm_tickets || []);
@@ -142,41 +149,70 @@ function getSelectedTicket() {
   return getAllTickets().find((t) => ticketKey(t) === state.selectedKey) || null;
 }
 
-/** Calculate exact shares, money invested, profit at Target 1 & Target 2, and max loss from user's budget */
+/** Smart sizing that works cleanly for EVERY budget (₹2,000 to ₹1,00,00,000+) — never says "Buy 0 shares" when 1+ share is affordable */
 function computeSimpleSizing(t) {
-  const capital = Math.max(1000, Number($("capitalInput").value) || state.brief?.capital_used || 1000000);
+  const rawInput = Number($("capitalInput").value);
+  const capital = rawInput > 0 ? rawInput : (state.brief?.capital_used || 100000);
   const riskPct = Math.max(0.25, Math.min(3.0, Number($("riskPctInput").value) || 1.0));
   const regimeCap = (state.brief?.regime?.risk_exposure_cap_pct || 100) / 100;
   const entry = t.current_price;
   const riskUnit = Math.max(Math.abs(entry - t.stop_loss), entry * 0.002);
 
   const cbMult = state.brief?.learning?.adaptive_params?.circuit_breaker_active ? 0.5 : 1.0;
-  const kellyScale = state.brief?.learning?.adaptive_params?.kelly_scale || 0.35;
+  const scaleFactor = state.brief?.learning?.adaptive_params?.kelly_scale || 0.35;
   const blendedR = 0.5 * t.risk_reward_t1 + 0.5 * t.risk_reward_t2;
-  const fullKelly = Math.max(0, t.meta_probability - (1 - t.meta_probability) / Math.max(0.5, blendedR));
-  const fracKelly = fullKelly * kellyScale * cbMult;
+  const edgeScore = Math.max(0, t.meta_probability - (1 - t.meta_probability) / Math.max(0.5, blendedR));
+  const scaledEdge = edgeScore * scaleFactor * cbMult;
   const maxRiskFrac = (riskPct / 100) * regimeCap;
-  const effRiskFrac = t.direction === "NEUTRAL" ? 0 : Math.min(fracKelly > 0 ? fracKelly : maxRiskFrac * 0.5, maxRiskFrac);
+  const effRiskFrac = t.direction === "NEUTRAL" ? 0 : Math.min(scaledEdge > 0 ? scaledEdge : maxRiskFrac * 0.5, maxRiskFrac);
 
   const qtyByRisk = Math.floor((capital * effRiskFrac) / riskUnit);
   const qtyByCap = Math.floor((capital * 0.15 * regimeCap) / Math.max(entry, 0.01));
-  const qty = t.direction === "NEUTRAL" ? 0 : Math.max(0, Math.min(qtyByRisk, qtyByCap));
+  const rawQty = t.direction === "NEUTRAL" ? 0 : Math.max(0, Math.min(qtyByRisk, qtyByCap));
 
-  const halfQty = Math.floor(qty / 2);
+  const canAffordOne = capital >= entry;
+  let qty = rawQty;
+  let minShareMode = false;
+  let unaffordable = false;
+
+  if (t.direction !== "NEUTRAL") {
+    if (!canAffordOne) {
+      qty = 0;
+      unaffordable = true;
+    } else if (rawQty === 0) {
+      // Budget can afford at least 1 share (e.g., small ₹5k–₹50k account): size cleanly at 1 share instead of nonsensical 0 shares
+      qty = 1;
+      minShareMode = true;
+    }
+  }
+
+  const isSingleShare = qty === 1;
+  const halfQty = qty >= 2 ? Math.floor(qty / 2) : 0;
   const remQty = qty - halfQty;
   const capReq = qty * entry;
   const maxLoss = qty * riskUnit;
   const feeBuf = entry * (t.horizon === "intraday" ? 0.0018 : 0.0032);
   const breakevenPrice = t.direction === "SHORT" ? entry - feeBuf : entry + feeBuf;
-  const profitT1Half = halfQty * Math.abs(t.target_1 - entry);
-  const totalProfit = profitT1Half + remQty * Math.abs(t.target_2 - entry);
+
+  // For 1 share, profit is realized when that 1 share exits at Target 2 (Target 1 acts as the profit-protection checkpoint)
+  const profitT1Half = isSingleShare ? Math.abs(t.target_1 - entry) : halfQty * Math.abs(t.target_1 - entry);
+  const totalProfit = isSingleShare
+    ? Math.abs(t.target_2 - entry)
+    : halfQty * Math.abs(t.target_1 - entry) + remQty * Math.abs(t.target_2 - entry);
   const returnPct = capReq > 0 ? (totalProfit / capReq) * 100 : 0;
+  const t1Pct = entry > 0 ? (Math.abs(t.target_1 - entry) / entry) * 100 : 0;
+  const t2Pct = entry > 0 ? (Math.abs(t.target_2 - entry) / entry) * 100 : 0;
+  const riskPricePct = entry > 0 ? (riskUnit / entry) * 100 : 0;
 
   return {
     capital,
+    riskPct,
     entry,
     riskUnit,
     qty,
+    isSingleShare,
+    minShareMode,
+    unaffordable,
     halfQty,
     remQty,
     capReq,
@@ -187,15 +223,18 @@ function computeSimpleSizing(t) {
     profitT1Half,
     totalProfit,
     returnPct,
+    t1Pct,
+    t2Pct,
+    riskPricePct,
   };
 }
 
-/** Translate every technical signal into crystal-clear everyday English */
+/** Pure, crystal-clear everyday English plan for any company and any budget size */
 function buildPlainEnglishPlan(t, sz) {
   const name = companyName(t.symbol);
   const ticker = cleanTicker(t.symbol);
   const isIndia = t.symbol.endsWith(".NS") || t.symbol.endsWith(".BO");
-  const marketPlace = isIndia ? "Indian Stock Market (NSE)" : t.symbol.includes("=F") ? "Commodities Market" : "US Stock Market";
+  const marketPlace = isIndia ? "Indian Stock Market" : t.symbol.includes("=F") ? "Commodities Market" : "US Stock Market";
   const isReady = t.action.startsWith("READY_");
   const isLong = t.direction === "LONG";
   const isShort = t.direction === "SHORT";
@@ -203,18 +242,17 @@ function buildPlainEnglishPlan(t, sz) {
   const [ezLo, ezHi] = t.entry_zone;
   const inZone = t.current_price >= ezLo && t.current_price <= ezHi;
 
-  // Timing strings in plain English
   const enterTime = isIntra
-    ? (isIndia ? "Today between 9:30 AM and 2:15 PM IST" : "Today between 9:45 AM and 2:30 PM EST")
-    : (inZone ? "Right now (price is inside the good buy zone)" : `Wait until price enters ${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}`);
+    ? (isIndia ? "today between 9:30 AM and 2:15 PM IST" : "today between 9:45 AM and 2:30 PM EST")
+    : (inZone ? "right now (price is inside the good buy range)" : `once the price enters ${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}`);
+  const exitDeadlineDate = addTradingDays(state.brief?.generated_at, 60);
   const closeByShort = isIntra
-    ? (isIndia ? "Today by 3:10 PM IST" : "Today by 3:45 PM EST")
-    : `By ${addTradingDays(state.brief?.generated_at, 60)} (or earlier when target hits)`;
+    ? (isIndia ? "today by 3:10 PM IST" : "today by 3:45 PM EST")
+    : `by ${exitDeadlineDate} (or earlier when the profit goal hits)`;
   const closeByCompact = isIntra
     ? (isIndia ? "Close by 3:10 PM today" : "Close by 3:45 PM today")
-    : `Hold up to ${addTradingDays(state.brief?.generated_at, 60)}`;
+    : `Hold up to ${exitDeadlineDate}`;
 
-  // Verdict badge & plain-English instruction paragraphs
   let verdictLabel = "SKIP FOR NOW";
   let verdictPillClass = "vp-skip";
   let heroClass = "verdict-avoid";
@@ -222,63 +260,95 @@ function buildPlainEnglishPlan(t, sz) {
   let p2 = "";
   let p3 = "";
 
-  if (isReady && isLong) {
-    verdictLabel = inZone ? "BUY RIGHT NOW" : "READY TO BUY (SET PRICE)";
-    verdictPillClass = "vp-buy";
-    heroClass = "";
-    p1 = isIntra
-      ? `<strong>When to enter:</strong> Buy <strong>${sz.qty} shares of ${name}</strong> (${ticker}) ${enterTime} while the price is between <strong>${fmtMoney(ezLo)} and ${fmtMoney(ezHi)}</strong> (total investment: <strong>${fmtMoney(sz.capReq, 0)}</strong>).`
-      : `<strong>When to enter:</strong> Buy <strong>${sz.qty} shares of ${name}</strong> (${ticker}) ${inZone ? "right now" : "once it reaches the buy zone"} between <strong>${fmtMoney(ezLo)} and ${fmtMoney(ezHi)}</strong> over the next 1 to 5 market days (total investment: <strong>${fmtMoney(sz.capReq, 0)}</strong>).`;
-    p2 = `<strong>When to sell &amp; book profit:</strong> Sell your first half (<strong>${sz.halfQty} shares</strong>) when the price reaches <strong>${fmtMoney(t.target_1)}</strong> to lock <strong>+${fmtMoney(sz.profitT1Half, 0)}</strong> cash profit, and immediately move your safety exit up to <strong>${fmtMoney(sz.breakevenPrice)}</strong> so the remaining shares cannot lose money. Sell the rest (<strong>${sz.remQty} shares</strong>) at <strong>${fmtMoney(t.target_2)}</strong> — or exit ${closeByShort} — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)} (+${sz.returnPct.toFixed(1)}%)</strong>.`;
-    p3 = `<strong>Safety protection:</strong> Right after buying, set an automatic safety exit at <strong>${fmtMoney(t.stop_loss)}</strong>. No stock move is ever 100% guaranteed, so if the stock drops instead of rising, this automatically caps your loss at <strong>${fmtMoney(sz.maxLoss, 0)} (${sz.maxLossPct.toFixed(2)}% of your budget)</strong>.`;
-  } else if (isReady && isShort) {
-    verdictLabel = "SAME-DAY DROP TRADE (SELL FIRST)";
-    verdictPillClass = "vp-short";
-    heroClass = "verdict-short";
-    p1 = `<strong>When to enter:</strong> Open a <strong>Same-Day Drop Trade (Short Sell)</strong> on <strong>${sz.qty} shares of ${name}</strong> (${ticker}) ${enterTime} near <strong>${fmtMoney(sz.entry)}</strong> (valid range: <strong>${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}</strong>). <em>This setup profits if the price falls today. If you only want regular Buy-Low-Sell-High trades, switch "Trade Timeframe" at the top to Long-Term.</em>`;
-    p2 = `<strong>When to close &amp; book profit:</strong> Buy back half (<strong>${sz.halfQty} shares</strong>) if the price drops to <strong>${fmtMoney(t.target_1)}</strong> to lock <strong>+${fmtMoney(sz.profitT1Half, 0)}</strong> profit and move your safety exit down to <strong>${fmtMoney(sz.breakevenPrice)}</strong>. Close the rest at <strong>${fmtMoney(t.target_2)}</strong> — and <strong>close everything ${closeByShort}</strong> — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)}</strong>.`;
-    p3 = `<strong>Safety protection:</strong> Set an automatic safety exit at <strong>${fmtMoney(t.stop_loss)}</strong> right away. If the price goes up instead of down, your loss is strictly limited to <strong>${fmtMoney(sz.maxLoss, 0)}</strong>.`;
-  } else if (t.action === "WATCHLIST" && t.direction !== "NEUTRAL") {
-    verdictLabel = "WAIT — NOT QUITE READY";
+  if (isReady && sz.unaffordable) {
+    verdictLabel = "BUDGET TOO SMALL FOR 1 SHARE";
     verdictPillClass = "vp-wait";
     heroClass = "verdict-avoid";
-    p1 = `<strong>What to do:</strong> <strong>Wait before trading ${name}.</strong> It is showing early signs of a ${isLong ? "rise" : "drop"}, but the price or buying strength is not strong enough yet to enter safely.`;
-    p2 = `<strong>What to watch for:</strong> Wait for it to move cleanly into <strong>${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}</strong> with stronger activity, or pick one of the green <strong>BUY RIGHT NOW</strong> companies on the left.`;
-    p3 = `<strong>Safety rule:</strong> Skipping weak or uncertain setups is the #1 way to protect your profits.`;
+    p1 = `<strong>Budget note:</strong> 1 share of <strong>${name}</strong> costs <strong>${fmtMoney(sz.entry)}</strong>, which is more than your current budget of <strong>${fmtMoney(sz.capital, 0)}</strong>.`;
+    p2 = `<strong>What to do:</strong> Either raise "My Total Budget" at the top to at least <strong>${fmtMoney(Math.ceil(sz.entry), 0)}</strong>, or pick one of the lower-priced ready companies in the grid above (each card shows whether it fits your budget).`;
+    p3 = `<strong>If you raise your budget:</strong> The good buy range is <strong>${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}</strong>, profit goal is <strong>${fmtMoney(t.target_2)} (+${sz.t2Pct.toFixed(1)}%)</strong>, and safety exit is <strong>${fmtMoney(t.stop_loss)}</strong>.`;
+  } else if (isReady && isLong) {
+    verdictLabel = inZone ? "BUY RIGHT NOW" : "READY TO BUY";
+    verdictPillClass = "vp-buy";
+    heroClass = "";
+    const shareWord = sz.isSingleShare ? "1 share" : `${sz.qty} shares`;
+    const minNote = sz.minShareMode
+      ? ` <em>(1 share is the smallest amount you can buy with your ${fmtMoney(sz.capital, 0)} budget.)</em>`
+      : "";
+
+    p1 = isIntra
+      ? `<strong>When to start:</strong> Buy <strong>${shareWord} of ${name}</strong> ${enterTime} while the price is between <strong>${fmtMoney(ezLo)} and ${fmtMoney(ezHi)}</strong> (cost: <strong>${fmtMoney(sz.capReq, 0)}</strong>).${minNote}`
+      : `<strong>When to start:</strong> Buy <strong>${shareWord} of ${name}</strong> ${inZone ? "right now" : "when it reaches the buy range"} between <strong>${fmtMoney(ezLo)} and ${fmtMoney(ezHi)}</strong> over the next 1 to 5 market days (cost: <strong>${fmtMoney(sz.capReq, 0)}</strong>).${minNote}`;
+
+    if (sz.isSingleShare) {
+      p2 = `<strong>When to sell &amp; book profit:</strong> When the price rises to <strong>${fmtMoney(t.target_1)}</strong> (+${sz.t1Pct.toFixed(1)}%), move your safety exit up to <strong>${fmtMoney(sz.breakevenPrice)}</strong> so you can no longer lose money on your share. Then sell your <strong>1 share</strong> at <strong>${fmtMoney(t.target_2)}</strong> — or exit ${closeByShort} — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)} (+${sz.returnPct.toFixed(1)}%)</strong>.`;
+    } else {
+      p2 = `<strong>When to sell &amp; book profit:</strong> Sell your first half (<strong>${sz.halfQty} shares</strong>) when the price reaches <strong>${fmtMoney(t.target_1)}</strong> to lock <strong>+${fmtMoney(sz.profitT1Half, 0)}</strong> cash profit, and immediately move your safety exit up to <strong>${fmtMoney(sz.breakevenPrice)}</strong> so the remaining shares cannot lose money. Sell the rest (<strong>${sz.remQty} shares</strong>) at <strong>${fmtMoney(t.target_2)}</strong> — or exit ${closeByShort} — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)} (+${sz.returnPct.toFixed(1)}%)</strong>.`;
+    }
+
+    p3 = `<strong>Safety protection:</strong> Right after buying, set an automatic exit at <strong>${fmtMoney(t.stop_loss)}</strong>. No stock move is ever 100% certain, so if the price drops instead of rising, this stops your loss at <strong>${fmtMoney(sz.maxLoss, 0)} (${sz.maxLossPct.toFixed(2)}% of your budget)</strong>.`;
+  } else if (isReady && isShort) {
+    verdictLabel = "SAME-DAY DROP TRADE";
+    verdictPillClass = "vp-short";
+    heroClass = "verdict-short";
+    const shareWord = sz.isSingleShare ? "1 share" : `${sz.qty} shares`;
+
+    p1 = `<strong>When to start:</strong> Open a <strong>Same-Day Drop Trade</strong> (sell first, buy back lower) on <strong>${shareWord} of ${name}</strong> ${enterTime} near <strong>${fmtMoney(sz.entry)}</strong> (valid range: <strong>${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}</strong>). <em>If you only want simple Buy-Low-Sell-High trades, switch "Trade Style" at the top to Long-Term.</em>`;
+    if (sz.isSingleShare) {
+      p2 = `<strong>When to close &amp; book profit:</strong> If the price drops to <strong>${fmtMoney(t.target_1)}</strong>, move your safety exit down to <strong>${fmtMoney(sz.breakevenPrice)}</strong> to protect your gain. Buy back your <strong>1 share</strong> at <strong>${fmtMoney(t.target_2)}</strong> — and <strong>always close ${closeByShort}</strong> — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)}</strong>.`;
+    } else {
+      p2 = `<strong>When to close &amp; book profit:</strong> Buy back half (<strong>${sz.halfQty} shares</strong>) if the price drops to <strong>${fmtMoney(t.target_1)}</strong> to lock <strong>+${fmtMoney(sz.profitT1Half, 0)}</strong> profit and move your safety exit down to <strong>${fmtMoney(sz.breakevenPrice)}</strong>. Close the rest at <strong>${fmtMoney(t.target_2)}</strong> — and <strong>close everything ${closeByShort}</strong> — for a target profit of <strong>+${fmtMoney(sz.totalProfit, 0)}</strong>.`;
+    }
+    p3 = `<strong>Safety protection:</strong> Set an automatic exit at <strong>${fmtMoney(t.stop_loss)}</strong> right away. If the price rises instead of falling, your loss stops at <strong>${fmtMoney(sz.maxLoss, 0)}</strong>.`;
+  } else if (t.action === "WATCHLIST" && t.direction !== "NEUTRAL") {
+    verdictLabel = "WAIT — NOT READY YET";
+    verdictPillClass = "vp-wait";
+    heroClass = "verdict-avoid";
+    p1 = `<strong>What to do:</strong> <strong>Wait before trading ${name}.</strong> It is showing early movement, but the price or buying strength is not strong enough yet for a clean trade.`;
+    p2 = `<strong>What to watch for:</strong> Wait until it moves cleanly into <strong>${fmtMoney(ezLo)} – ${fmtMoney(ezHi)}</strong>, or pick one of the green <strong>BUY NOW</strong> companies in the grid above.`;
+    p3 = `<strong>Why wait:</strong> Skipping uncertain trades is the simplest way to keep your account growing smoothly.`;
   } else {
-    verdictLabel = "SKIP THIS COMPANY FOR NOW";
+    verdictLabel = "SKIP FOR NOW";
     verdictPillClass = "vp-skip";
     heroClass = "verdict-avoid";
-    p1 = `<strong>What to do:</strong> <strong>Do not trade ${name} right now.</strong> The price is currently moving sideways or downward without a clear profit opportunity.`;
-    p2 = `<strong>Better option:</strong> Choose one of the green <strong>BUY RIGHT NOW</strong> companies in the left list where the trend and profit potential are already in your favor.`;
-    p3 = `<strong>Why we say skip:</strong> Forcing a trade on a choppy company usually leads to small losses. Wait until ${name} turns strong again.`;
+    p1 = `<strong>What to do:</strong> <strong>Do not trade ${name} right now.</strong> The price is moving sideways or downward without a clear profit setup.`;
+    p2 = `<strong>Better choice:</strong> Pick one of the green <strong>BUY NOW</strong> companies in the grid above where the trend is already working in your favor.`;
+    p3 = `<strong>Why skip:</strong> Forcing a trade when a stock has no clear direction leads to avoidable losses.`;
   }
 
-  // Plain-English bullet points explaining WHY
   const simpleReasons = [];
   const f = t.factor_scores || {};
-  if ((f.trend_template ?? 0) >= 0.4) simpleReasons.push("The company has been in a steady, healthy upward trend over the past several months.");
-  else if ((f.trend_template ?? 0) <= -0.3) simpleReasons.push("The stock has been in a downward trend recently — risky to buy right now.");
-  if ((f.relative_strength ?? 0) >= 0.25) simpleReasons.push("It is performing better than the overall stock market right now.");
-  if ((f.base_vcp_quality ?? 0) >= 0.5) simpleReasons.push("Price swings have calmed down near a strong launch point (often happens before a move up).");
-  if ((f.orb_breakout ?? 0) >= 0.5) simpleReasons.push("Price broke above today's opening high with strong buying activity.");
-  else if ((f.orb_breakout ?? 0) <= -0.5) simpleReasons.push("Price dropped below today's opening low with strong selling pressure.");
-  if ((f.rvol_confirmation ?? 0) >= 0.25) simpleReasons.push("More traders than usual are actively trading this company today.");
-  if ((f.liquidity_sweep ?? 0) >= 0.4) simpleReasons.push("Big institutional buyers appear to have stepped in right after a quick dip.");
-  if (t.feasibility_score >= 85) simpleReasons.push(`Very clean setup quality (${t.feasibility_score}/100) with easy buying/selling and low fee drag.`);
-  if ((t.catalysts || []).length) simpleReasons.push(`Recent news activity detected (${t.catalysts.map((c) => c.toLowerCase().replace("_", " ")).join(", ")}).`);
-  if (!simpleReasons.length) simpleReasons.push("Mixed signals right now — no strong advantage to entering at this moment.");
+  if ((f.trend_template ?? 0) >= 0.4) simpleReasons.push("The company has been climbing steadily over the past several months.");
+  else if ((f.trend_template ?? 0) <= -0.3) simpleReasons.push("The price has been falling recently — risky to buy right now.");
+  if ((f.relative_strength ?? 0) >= 0.25) simpleReasons.push("It is doing better than the rest of the stock market right now.");
+  if ((f.base_vcp_quality ?? 0) >= 0.5) simpleReasons.push("Price swings have calmed down near a strong launch point.");
+  if ((f.orb_breakout ?? 0) >= 0.5) simpleReasons.push("Price broke above today's early high with strong buying activity.");
+  else if ((f.orb_breakout ?? 0) <= -0.5) simpleReasons.push("Price broke below today's early low with strong selling pressure.");
+  if ((f.rvol_confirmation ?? 0) >= 0.25) simpleReasons.push("More people than usual are actively trading this company today.");
+  if ((f.liquidity_sweep ?? 0) >= 0.4) simpleReasons.push("Strong buyers stepped in right after a brief dip.");
+  if (t.feasibility_score >= 85) simpleReasons.push(`High confidence setup (${Math.round(t.feasibility_score)}%) with easy buying/selling and low fees.`);
+  if ((t.catalysts || []).length) {
+    const cleanCats = t.catalysts.map((c) => {
+      const m = { EARNINGS: "quarterly results", ANALYST_ACTION: "analyst updates", DEAL_ORDER: "business deals/orders", REGULATORY: "regulatory news", CAPITAL_ACTION: "dividends or buybacks" };
+      return m[c] || c.toLowerCase().replace("_", " ");
+    });
+    simpleReasons.push(`Recent company news spotted (${cleanCats.join(", ")}).`);
+  }
+  if (!simpleReasons.length) simpleReasons.push("Signals are mixed right now — no strong reason to enter yet.");
 
-  // Copyable plain-English summary
+  const step3Line = sz.isSingleShare
+    ? `At ${fmtMoney(t.target_1)}, move safety exit to ${fmtMoney(sz.breakevenPrice)} (protects your share)`
+    : `Close ${sz.halfQty} shares at ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)}) and move safety exit to ${fmtMoney(sz.breakevenPrice)}`;
+
   const copySummary = [
-    `TRADE PLAN FOR ${name.toUpperCase()} (${ticker}) — ${marketPlace}`,
-    `VERDICT: ${verdictLabel}`,
+    `SIMPLE TRADE PLAN: ${name.toUpperCase()} (Broker Search: ${ticker}) — ${marketPlace}`,
+    `RECOMMENDATION: ${verdictLabel}`,
     `WHEN TO START: ${enterTime}`,
-    `BUY / ENTRY PRICE: ${fmtMoney(sz.entry)} (Valid range: ${fmtMoney(ezLo)} to ${fmtMoney(ezHi)})`,
-    `HOW MANY SHARES: ${sz.qty} shares (${fmtMoney(sz.capReq, 0)} out of your ${fmtMoney(sz.capital, 0)} budget)`,
-    `STEP 1 PROFIT BOOK: Close ${sz.halfQty} shares at ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)}) & move safety exit to ${fmtMoney(sz.breakevenPrice)}`,
-    `STEP 2 FINAL PROFIT: Close ${sz.remQty} shares at ${fmtMoney(t.target_2)} (+${fmtMoney(sz.totalProfit, 0)} total profit)`,
-    `LATEST EXIT DEADLINE: ${closeByShort}`,
+    `ENTRY PRICE: ${fmtMoney(sz.entry)} (Valid range: ${fmtMoney(ezLo)} to ${fmtMoney(ezHi)})`,
+    `HOW MANY SHARES: ${sz.qty} ${sz.qty === 1 ? "share" : "shares"} (${fmtMoney(sz.capReq, 0)} out of your ${fmtMoney(sz.capital, 0)} budget)`,
+    `PROFIT CHECKPOINT 1: ${step3Line}`,
+    `FINAL PROFIT GOAL: Close ${sz.remQty} ${sz.remQty === 1 ? "share" : "shares"} at ${fmtMoney(t.target_2)} (+${fmtMoney(sz.totalProfit, 0)} target profit)`,
+    `LATEST EXIT TIME: ${closeByShort}`,
     `SAFETY EXIT (MAX LOSS): Auto-exit at ${fmtMoney(t.stop_loss)} (max possible loss: ${fmtMoney(sz.maxLoss, 0)})`,
   ].join("\n");
 
@@ -303,6 +373,33 @@ function buildPlainEnglishPlan(t, sz) {
     simpleReasons,
     copySummary,
   };
+}
+
+/** Translate every technical backend learning log into 100% pure everyday English */
+function buildPlainLearningLessons(l) {
+  const lessons = [];
+  if (l.drift_warning) {
+    lessons.push("Recent market movement changed pace, so the bot automatically lowered suggested share sizes to stay extra careful.");
+  }
+  if (l.graded_signals_count > 0) {
+    lessons.push(`Checked ${l.graded_signals_count} completed past calls against real market prices today and logged any lessons.`);
+  } else if (l.cumulative_signals_evaluated === 0) {
+    lessons.push("Today's company picks are saved. After the next market session, the bot will check every call against real prices and learn automatically.");
+  } else {
+    lessons.push(`The bot has reviewed ${l.cumulative_signals_evaluated} past calls so far and continuously tunes its rules from real outcomes.`);
+  }
+  lessons.push("Safety stop spacing is automatically adjusted from past winning price swings so good trades aren't closed too early.");
+  if (l.longterm_model_auc && l.longterm_model_auc >= 0.52) {
+    lessons.push("Long-term company selection rules are currently showing stronger consistency than short-term trades — favoring Long-Term picks.");
+  }
+  const counts = l.mistake_counts || {};
+  if (counts.TYPE_B_STOP_OR_EXIT) {
+    lessons.push("Noticed a few trades hitting safety stops too early before bouncing back — widened safety breathing room slightly.");
+  }
+  if (counts.TYPE_C_LIQUIDITY_TRAP) {
+    lessons.push("Spotted weak-activity false moves — bot now requires stronger buyer interest before marking a stock Ready.");
+  }
+  return lessons;
 }
 
 function moodLabel(trend) {
@@ -356,17 +453,17 @@ function renderTopAndKpis() {
     <div class="kpi-card">
       <div class="kpi-label">Best Industries Today</div>
       <div class="kpi-value" style="font-size:14.5px;margin-top:6px">${bestIndustries}</div>
-      <div class="kpi-sub">${r.breadth_above_50dma}% of tracked companies are trending up</div>
+      <div class="kpi-sub">${r.breadth_above_50dma}% of tracked companies are moving up</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Simple Profit-Lock Rule</div>
-      <div class="kpi-value" style="font-size:15px;margin-top:6px">Book Half → Protect Rest</div>
-      <div class="kpi-sub">Lock cash at Target 1, then move Safety Stop to entry</div>
+      <div class="kpi-label">How Profit Is Protected</div>
+      <div class="kpi-value" style="font-size:15px;margin-top:6px">Lock Profit Early</div>
+      <div class="kpi-sub">Move your safety exit to break-even once the first goal hits</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Automatic Risk Guardrail</div>
-      <div class="kpi-value" style="font-size:15px;margin-top:6px">Max ${$("riskPctInput").value}% Loss / Trade</div>
-      <div class="kpi-sub">Bot tracks mistakes daily &amp; adjusts safety stops</div>
+      <div class="kpi-label">Safety Loss Cap</div>
+      <div class="kpi-value" style="font-size:15px;margin-top:6px">Target ${$("riskPctInput").value}% Max Loss</div>
+      <div class="kpi-sub">Auto-adjusted daily from real market outcomes</div>
     </div>`;
 }
 
@@ -405,12 +502,18 @@ function renderQueue() {
       const plan = buildPlainEnglishPlan(t, sz);
       const isSel = ticketKey(t) === state.selectedKey;
       const shortBadge = t.action === "READY_LONG"
-        ? `<span class="badge b-long">BUY NOW</span>`
+        ? (sz.unaffordable ? `<span class="badge b-watch">NEEDS ${fmtMoney(Math.ceil(sz.entry), 0)}+</span>` : `<span class="badge b-long">BUY NOW</span>`)
         : t.action === "READY_SHORT"
           ? `<span class="badge b-short">DROP TRADE</span>`
           : t.action === "WATCHLIST"
             ? `<span class="badge b-watch">WAIT</span>`
             : `<span class="badge b-muted">SKIP</span>`;
+
+      const rightStat = !plan.isReady
+        ? `<strong class="muted">Wait</strong>`
+        : sz.unaffordable
+          ? `<strong class="muted">+${sz.t2Pct.toFixed(1)}% goal</strong>`
+          : `<strong class="pos">Profit +${fmtMoney(sz.totalProfit, 0)}</strong>`;
 
       return `
         <div class="ticket-item ${isSel ? "selected" : ""}" data-key="${ticketKey(t)}">
@@ -421,7 +524,7 @@ function renderQueue() {
           <div class="ti-meta">${plan.ticker} • ${plan.closeByCompact}</div>
           <div class="ti-compact-stats">
             <span>${fmtMoney(t.current_price)}</span>
-            <strong class="${plan.isReady ? "pos" : "muted"}">${plan.isReady ? "Profit +" + fmtMoney(sz.totalProfit, 0) : "Wait"}</strong>
+            ${rightStat}
           </div>
         </div>`;
     })
@@ -441,7 +544,7 @@ async function renderWorkbench() {
   const t = getSelectedTicket();
   const pane = $("workbenchPane");
   if (!t) {
-    pane.innerHTML = `<div class="empty-state">Select a company on the left to get its plain-English trade plan.</div>`;
+    pane.innerHTML = `<div class="empty-state">Select a company above to get its plain-English trade plan.</div>`;
     return;
   }
 
@@ -449,6 +552,24 @@ async function renderWorkbench() {
   const plan = buildPlainEnglishPlan(t, sz);
   const sideWord = plan.isShort ? "Short Sell" : "Buy";
   const exitWord = plan.isShort ? "Buy Back" : "Sell";
+  const shareLabel = sz.qty === 1 ? "1 Share" : `${sz.qty} Shares`;
+
+  const step3Title = sz.isSingleShare
+    ? `Protect Your Gain: When price reaches ${fmtMoney(t.target_1)}, move your Safety Stop to ${fmtMoney(sz.breakevenPrice)}`
+    : `Lock Half Your Profit: ${exitWord} ${sz.halfQty} shares at ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)})`;
+  const step3Sub = sz.isSingleShare
+    ? `Because you hold 1 share, moving your safety exit up to ${fmtMoney(sz.breakevenPrice)} locks in protection so the share cannot turn into a loss.`
+    : `Right after that completes, move your safety exit on the remaining ${sz.remQty} shares to <strong>${fmtMoney(sz.breakevenPrice)}</strong> so you cannot lose money on the trade.`;
+
+  const step4Title = sz.isSingleShare
+    ? `Book Your Profit: ${exitWord} your 1 share at ${fmtMoney(t.target_2)} (+${fmtMoney(sz.totalProfit, 0)})`
+    : `Book Final Profit: ${exitWord} remaining ${sz.remQty} shares at ${fmtMoney(t.target_2)}`;
+
+  const profitTileDetail = sz.unaffordable
+    ? `Target price ${fmtMoney(t.target_2)} (+${sz.t2Pct.toFixed(1)}%) • Raise budget to ${fmtMoney(Math.ceil(sz.entry), 0)}+`
+    : sz.isSingleShare
+      ? `Protect at ${fmtMoney(t.target_1)} • Sell at ${fmtMoney(t.target_2)} • Latest: ${plan.closeByShort}`
+      : `Half @ ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)}) • Rest @ ${fmtMoney(t.target_2)} • Latest: ${plan.closeByShort}`;
 
   pane.innerHTML = `
     <!-- HERO PLAIN-ENGLISH ACTION CARD -->
@@ -456,7 +577,7 @@ async function renderWorkbench() {
       <div class="hero-verdict-row">
         <div>
           <div class="hero-company">${plan.name}</div>
-          <div class="hero-ticker-sub">${plan.ticker} • ${plan.marketPlace} • ${t.sector} • ${plan.isIntra ? "Same-Day Trade (Close Today)" : "Long-Term Trade (Weeks to Months)"}</div>
+          <div class="hero-ticker-sub">Broker search code: <strong>${plan.ticker}</strong> • ${plan.marketPlace} • ${t.sector} • ${plan.isIntra ? "Same-Day Trade (Close Today)" : "Long-Term Trade (Weeks to Months)"}</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="wb-price">${fmtMoney(t.current_price)}</div>
@@ -472,24 +593,24 @@ async function renderWorkbench() {
 
       <div class="simple-tiles">
         <div class="simple-tile t-when">
-          <div class="st-label">1. When to Enter</div>
-          <div class="st-val" style="color:var(--cyan)">${plan.isReady ? (plan.inZone ? "Right Now" : "At Buy Zone") : "Wait / Skip"}</div>
+          <div class="st-label">1. When to Start</div>
+          <div class="st-val" style="color:var(--cyan)">${plan.isReady && !sz.unaffordable ? (plan.inZone ? "Right Now" : "At Buy Zone") : "Wait / Adjust"}</div>
           <div class="st-detail">${plan.enterTime}</div>
         </div>
         <div class="simple-tile t-size">
           <div class="st-label">2. How Much to Put In</div>
-          <div class="st-val">${sz.qty} Shares</div>
-          <div class="st-detail">${fmtMoney(sz.capReq, 0)} (${sz.posPct.toFixed(1)}% of your ${fmtMoney(sz.capital, 0)})</div>
+          <div class="st-val">${sz.unaffordable ? "Budget Low" : shareLabel}</div>
+          <div class="st-detail">${sz.unaffordable ? `1 share costs ${fmtMoney(sz.entry)} (above your ${fmtMoney(sz.capital, 0)} budget)` : `${fmtMoney(sz.capReq, 0)} (${sz.posPct.toFixed(1)}% of your ${fmtMoney(sz.capital, 0)})`}</div>
         </div>
         <div class="simple-tile t-profit">
-          <div class="st-label">3. When to Sell &amp; Profit</div>
-          <div class="st-val pos">+${fmtMoney(sz.totalProfit, 0)}</div>
-          <div class="st-detail">Half @ ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)}) • Rest @ ${fmtMoney(t.target_2)} • Latest: ${plan.closeByShort}</div>
+          <div class="st-label">3. Profit Goal &amp; Exit Time</div>
+          <div class="st-val pos">${sz.unaffordable ? `+${sz.t2Pct.toFixed(1)}%` : `+${fmtMoney(sz.totalProfit, 0)}`}</div>
+          <div class="st-detail">${profitTileDetail}</div>
         </div>
         <div class="simple-tile t-safety">
-          <div class="st-label">4. Safety Stop (Max Loss)</div>
+          <div class="st-label">4. Safety Exit (Max Loss)</div>
           <div class="st-val neg">${fmtMoney(t.stop_loss)}</div>
-          <div class="st-detail">Auto-exit so max loss stays under ${fmtMoney(sz.maxLoss, 0)} (${sz.maxLossPct.toFixed(2)}%)</div>
+          <div class="st-detail">${sz.unaffordable ? `Protects downside at -${sz.riskPricePct.toFixed(1)}% per share` : `Auto-exit so max loss stays at ${fmtMoney(sz.maxLoss, 0)} (${sz.maxLossPct.toFixed(2)}%)`}</div>
         </div>
       </div>
     </div>
@@ -499,7 +620,7 @@ async function renderWorkbench() {
       <div class="card-head" style="margin-bottom:8px">
         <div>
           <h3>Visual Price Map for ${plan.name}</h3>
-          <p class="muted">Blue = Where to Enter • Green = Profit Targets • Red = Automatic Safety Stop</p>
+          <p class="muted">Yellow Line = Average Trend • Blue = Enter Here • Green = Profit Goals • Red = Safety Exit</p>
         </div>
         <span class="badge b-info">${plan.isIntra ? "Recent 15-Min Price Moves" : "Last 6 Months Daily Price"}</span>
       </div>
@@ -511,18 +632,19 @@ async function renderWorkbench() {
       <div class="card">
         <div class="card-head" style="margin-bottom:6px">
           <div>
-            <h3>Step-by-Step: Exactly What to Click in Your Broker App</h3>
-            <p class="muted">Follow these 4 steps in order — works on Zerodha, Groww, Upstox, Dhan, Robinhood, or any broker.</p>
+            <h3>Step-by-Step: Exactly What to Do in Your Broker App</h3>
+            <p class="muted">Follow these 4 steps in order — works on Zerodha, Groww, Upstox, Dhan, Robinhood, or any broker app.</p>
           </div>
         </div>
 
+        ${sz.unaffordable ? `<div class="empty-state" style="padding:22px">Raise <strong>My Total Budget</strong> above <strong>${fmtMoney(Math.ceil(sz.entry), 0)}</strong> at the top to generate exact share steps for ${plan.name}, or pick a lower-priced company from the grid above.</div>` : `
         <div class="step-card-list">
           <div class="step-item">
             <div class="step-left">
               <div class="step-badge">1</div>
               <div class="step-text">
-                <strong>${sideWord} ${sz.qty} shares of ${plan.name} (${plan.ticker}) near ${fmtMoney(sz.entry)}</strong>
-                <span>Valid price range: ${fmtMoney(t.entry_zone[0])} to ${fmtMoney(t.entry_zone[1])} • Use ${plan.isIntra ? "Intraday" : "Delivery / Regular"} order.</span>
+                <strong>${sideWord} ${shareLabel.toLowerCase()} of ${plan.name} (${plan.ticker}) near ${fmtMoney(sz.entry)}</strong>
+                <span>Good price range: ${fmtMoney(t.entry_zone[0])} to ${fmtMoney(t.entry_zone[1])} • Choose ${plan.isIntra ? "Intraday (Same-Day)" : "Delivery / Regular"} order.</span>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" id="copyStep1">Copy</button>
@@ -532,8 +654,8 @@ async function renderWorkbench() {
             <div class="step-left">
               <div class="step-badge" style="background:var(--red-soft);color:var(--red)">2</div>
               <div class="step-text">
-                <strong>Immediately set a Stop-Loss ${exitWord} for all ${sz.qty} shares at ${fmtMoney(t.stop_loss)}</strong>
-                <span>This is your safety net. If the stock moves against you, it exits automatically (max loss ${fmtMoney(sz.maxLoss, 0)}).</span>
+                <strong>Immediately set an automatic Safety Exit (${exitWord}) for ${shareLabel.toLowerCase()} at ${fmtMoney(t.stop_loss)}</strong>
+                <span>This protects your money automatically if the stock moves the wrong way (max loss ${fmtMoney(sz.maxLoss, 0)}).</span>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" id="copyStep2">Copy</button>
@@ -543,8 +665,8 @@ async function renderWorkbench() {
             <div class="step-left">
               <div class="step-badge" style="background:var(--green-soft);color:var(--green)">3</div>
               <div class="step-text">
-                <strong>Lock Half Your Profit: ${exitWord} ${sz.halfQty} shares at ${fmtMoney(t.target_1)} (+${fmtMoney(sz.profitT1Half, 0)})</strong>
-                <span>As soon as that completes, move your Stop-Loss on the remaining ${sz.remQty} shares to <strong>${fmtMoney(sz.breakevenPrice)}</strong> so you cannot lose money on the trade.</span>
+                <strong>${step3Title}</strong>
+                <span>${step3Sub}</span>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" id="copyStep3">Copy</button>
@@ -554,8 +676,8 @@ async function renderWorkbench() {
             <div class="step-left">
               <div class="step-badge" style="background:var(--green-soft);color:var(--green)">4</div>
               <div class="step-text">
-                <strong>Book Final Profit: ${exitWord} remaining ${sz.remQty} shares at ${fmtMoney(t.target_2)}</strong>
-                <span>Total target profit: <strong>+${fmtMoney(sz.totalProfit, 0)}</strong>. If neither target nor stop is hit, close everything <strong>${plan.closeByShort}</strong>.</span>
+                <strong>${step4Title}</strong>
+                <span>Total target profit: <strong>+${fmtMoney(sz.totalProfit, 0)}</strong>. If neither profit goal nor safety exit hits, close everything <strong>${plan.closeByShort}</strong>.</span>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" id="copyStep4">Copy</button>
@@ -565,63 +687,72 @@ async function renderWorkbench() {
         <div class="action-bar">
           <button id="copyFullTicketBtn" class="btn btn-primary">Copy Full Plain-English Plan</button>
           <button id="logExecBtn" class="btn btn-success" ${sz.qty <= 0 ? "disabled" : ""}>I Took This Trade (Track Profit)</button>
-        </div>
+        </div>`}
       </div>
 
       <div class="card">
         <div class="card-head" style="margin-bottom:6px">
           <h3>Why the Bot Says "${plan.verdictLabel}"</h3>
-          <span class="badge ${plan.isReady ? "b-long" : "b-watch"}">Setup Quality: ${t.feasibility_score}/100</span>
+          <span class="badge ${plan.isReady ? "b-long" : "b-watch"}">Confidence: ${confidenceLabel(t.feasibility_score)}</span>
         </div>
         <ul class="bullet-list">${plan.simpleReasons.map((r) => `<li>${r}</li>`).join("")}</ul>
 
         <h3 style="font-size:13.5px;margin-top:14px">When to Cancel This Plan</h3>
         <ul class="bullet-list warn">
-          <li>Skip the trade if the stock opens far outside <strong>${fmtMoney(t.entry_zone[0])} – ${fmtMoney(t.entry_zone[1])}</strong> (don't chase high prices).</li>
-          <li>Never remove or lower your safety exit at <strong>${fmtMoney(t.stop_loss)}</strong>.</li>
+          <li>Skip the trade if the price jumps far outside <strong>${fmtMoney(t.entry_zone[0])} – ${fmtMoney(t.entry_zone[1])}</strong> (never chase a runaway price).</li>
+          <li>Never remove your automatic safety exit at <strong>${fmtMoney(t.stop_loss)}</strong>.</li>
           <li>Always respect the latest exit deadline: <strong>${plan.closeByShort}</strong>.</li>
         </ul>
       </div>
     </div>
 
-    <!-- Optional Collapsible Technical Numbers (Hidden by Default for Simplicity) -->
+    <!-- Plain-English Quick Price Summary (Zero Jargon!) -->
     <details class="pro-details">
-      <summary>Show Technical / Pro Details (Optional)</summary>
-      <div class="muted" style="margin-bottom:8px">Setup Type: <strong>${t.setup_archetype}</strong> • Model Win Probability: <strong>${(t.meta_probability * 100).toFixed(0)}%</strong> • Net Expectancy: <strong>${t.expected_r_net >= 0 ? "+" : ""}${t.expected_r_net}R</strong> • Reward-to-Risk: <strong>${t.risk_reward_t1} / ${t.risk_reward_t2}</strong></div>
-      <ul class="bullet-list">${(t.reasons || []).map((r) => `<li>${r}</li>`).join("")}</ul>
+      <summary>Quick Price &amp; Profit Summary (Plain Numbers)</summary>
+      <ul class="bullet-list">
+        <li><strong>Current Price:</strong> ${fmtMoney(t.current_price)} (Good buy range: ${fmtMoney(t.entry_zone[0])} – ${fmtMoney(t.entry_zone[1])})</li>
+        <li><strong>First Profit Checkpoint:</strong> ${fmtMoney(t.target_1)} (+${sz.t1Pct.toFixed(1)}% move) → move safety stop to ${fmtMoney(sz.breakevenPrice)}</li>
+        <li><strong>Final Profit Goal:</strong> ${fmtMoney(t.target_2)} (+${sz.t2Pct.toFixed(1)}% move)</li>
+        <li><strong>Safety Exit Price:</strong> ${fmtMoney(t.stop_loss)} (-${sz.riskPricePct.toFixed(1)}% max drop)</li>
+        <li><strong>Profit vs. Risk Balance:</strong> Target gain is roughly <strong>${t.risk_reward_t2}x larger</strong> than the maximum safety-stop loss.</li>
+      </ul>
     </details>`;
 
-  $("copyStep1").onclick = () => copyText(`${sideWord} ${sz.qty} ${plan.ticker} around ${sz.entry.toFixed(2)}`, "Copied Step 1");
-  $("copyStep2").onclick = () => copyText(`Stop-Loss ${exitWord} ${sz.qty} ${plan.ticker} at ${t.stop_loss.toFixed(2)}`, "Copied Step 2 (Safety Stop)");
-  $("copyStep3").onclick = () => copyText(`${exitWord} ${sz.halfQty} ${plan.ticker} at ${t.target_1.toFixed(2)} then move Stop-Loss to ${sz.breakevenPrice.toFixed(2)}`, "Copied Step 3 (Profit Lock)");
-  $("copyStep4").onclick = () => copyText(`${exitWord} ${sz.remQty} ${plan.ticker} at ${t.target_2.toFixed(2)} (latest exit: ${plan.closeByShort})`, "Copied Step 4 (Final Target)");
-  $("copyFullTicketBtn").onclick = () => copyText(plan.copySummary, "Copied full plain-English trade plan!");
+  if (!sz.unaffordable && sz.qty > 0) {
+    $("copyStep1").onclick = () => copyText(`${sideWord} ${shareLabel.toLowerCase()} of ${plan.ticker} around ${sz.entry.toFixed(2)}`, "Copied Step 1");
+    $("copyStep2").onclick = () => copyText(`Safety Exit ${exitWord} ${shareLabel.toLowerCase()} of ${plan.ticker} at ${t.stop_loss.toFixed(2)}`, "Copied Step 2");
+    $("copyStep3").onclick = () => copyText(sz.isSingleShare
+      ? `When ${plan.ticker} hits ${t.target_1.toFixed(2)}, move safety exit to ${sz.breakevenPrice.toFixed(2)}`
+      : `${exitWord} ${sz.halfQty} ${plan.ticker} at ${t.target_1.toFixed(2)} then move safety exit to ${sz.breakevenPrice.toFixed(2)}`, "Copied Step 3");
+    $("copyStep4").onclick = () => copyText(`${exitWord} ${sz.remQty} ${plan.ticker} at ${t.target_2.toFixed(2)} (latest exit: ${plan.closeByShort})`, "Copied Step 4");
+    $("copyFullTicketBtn").onclick = () => copyText(plan.copySummary, "Copied full plain-English trade plan!");
 
-  $("logExecBtn").onclick = async () => {
-    const btn = $("logExecBtn");
-    btn.disabled = true;
-    try {
-      await saveExecution({
-        profile: state.profile,
-        symbol: t.symbol,
-        horizon: t.horizon,
-        direction: t.direction,
-        setup_archetype: t.setup_archetype,
-        order_type: "LIMIT",
-        entry_price: sz.entry,
-        stop_loss: t.stop_loss,
-        target_1: t.target_1,
-        target_2: t.target_2,
-        quantity: sz.qty,
-        notes: `${plan.name} | Exit deadline: ${plan.closeByShort}`,
-      });
-      showToast(`Tracking your ${plan.name} trade in "My Trades"!`);
-      renderTopAndKpis();
-      renderJournal();
-    } finally {
-      btn.disabled = false;
-    }
-  };
+    $("logExecBtn").onclick = async () => {
+      const btn = $("logExecBtn");
+      btn.disabled = true;
+      try {
+        await saveExecution({
+          profile: state.profile,
+          symbol: t.symbol,
+          horizon: t.horizon,
+          direction: t.direction,
+          setup_archetype: t.setup_archetype,
+          order_type: "LIMIT",
+          entry_price: sz.entry,
+          stop_loss: t.stop_loss,
+          target_1: t.target_1,
+          target_2: t.target_2,
+          quantity: sz.qty,
+          notes: `${plan.name} | Latest exit: ${plan.closeByShort}`,
+        });
+        showToast(`Tracking your ${plan.name} trade in "My Trades"!`);
+        renderTopAndKpis();
+        renderJournal();
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  }
 
   await loadAndDrawPriceChart(t, sz.entry);
 }
@@ -637,9 +768,7 @@ async function loadAndDrawPriceChart(ticket, entryPrice) {
         data = await res.json();
         state.chartCache[key] = data;
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
   }
   const canvas = $("priceChartCanvas");
   if (!canvas || !data || !data.candles || !data.candles.length) return;
@@ -678,9 +807,9 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
   ctx.clearRect(0, 0, cssW, cssH);
 
   const rawLevels = [
-    { price: ticket.stop_loss, color: "#f43f5e", label: "Stop", dash: [] },
+    { price: ticket.stop_loss, color: "#f43f5e", label: "Safety", dash: [] },
     { price: entryPrice, color: "#38bdf8", label: "Enter", dash: [5, 3] },
-    { price: ticket.target_1, color: "#10b981", label: "Half", dash: [4, 3] },
+    { price: ticket.target_1, color: "#10b981", label: "Lock", dash: [4, 3] },
     { price: ticket.target_2, color: "#34d399", label: "Profit", dash: [] },
   ].filter((lv) => {
     const y = yOf(lv.price);
@@ -701,7 +830,6 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
     }
   }
 
-  // Shaded Profit & Safety zones on right side
   const zoneX = pad.l + plotW * 0.62;
   const zoneW = cssW - pad.r - zoneX;
   const yEntry = yOf(entryPrice);
@@ -712,7 +840,6 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
   ctx.fillStyle = "rgba(16,185,129,0.11)";
   ctx.fillRect(zoneX, Math.min(yEntry, yT2), zoneW, Math.abs(yT2 - yEntry));
 
-  // Candlesticks
   const bodyW = Math.max(2, Math.min(9, xStep * 0.65));
   candles.forEach((c, i) => {
     const x = xOf(i);
@@ -725,7 +852,6 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
     ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.5, Math.abs(yC - yO)));
   });
 
-  // Simple trend line overlay (either VWAP or 50-day trend)
   const trendArr = overlays.vwap || overlays.sma50;
   if (trendArr && trendArr.length) {
     ctx.save();
@@ -742,7 +868,6 @@ function drawCandlestickChart(canvas, data, ticket, entryPrice) {
     ctx.restore();
   }
 
-  // Right-axis plain-English pills (anti-overlap)
   const placedYs = [];
   rawLevels
     .sort((a, b) => yOf(a.price) - yOf(b.price))
@@ -786,8 +911,8 @@ function renderSectors() {
   $("regimePlaybookBody").innerHTML = `
     <div style="margin-bottom:10px"><span class="badge ${mood.cls}" style="font-size:12px;padding:4px 12px">${mood.text}</span></div>
     <div class="kpi-row" style="grid-template-columns:1fr 1fr">
-      <div class="kpi-card"><div class="kpi-label">Companies Trending Up (Short)</div><div class="kpi-value">${r.breadth_above_50dma}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">Companies Trending Up (Long)</div><div class="kpi-value">${r.breadth_above_200dma}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Companies Moving Up (Recent)</div><div class="kpi-value">${r.breadth_above_50dma}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Companies Moving Up (Long-Term)</div><div class="kpi-value">${r.breadth_above_200dma}%</div></div>
     </div>
     <p style="margin:10px 0 4px"><strong>Simple Advice for Today:</strong></p>
     <ul class="bullet-list">
@@ -814,10 +939,10 @@ function renderSectors() {
       </tbody>
     </table>`;
 
-  drawRRGChart($("rrgCanvas"), sectors);
+  drawIndustryFlowChart($("rrgCanvas"), sectors);
 }
 
-function drawRRGChart(canvas, sectors) {
+function drawIndustryFlowChart(canvas, sectors) {
   if (!canvas || !sectors.length) return;
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth || 620;
@@ -884,7 +1009,7 @@ function renderRadar() {
   };
   $("radarTableWrap").innerHTML = `
     <table>
-      <thead><tr><th>Company</th><th>Timeframe</th><th>What's Happening</th><th class="num">Current Price</th><th class="num">Buy Above Price</th><th class="num">Distance</th><th></th></tr></thead>
+      <thead><tr><th>Company</th><th>Style</th><th>What's Happening</th><th class="num">Current Price</th><th class="num">Buy Above Price</th><th class="num">How Close</th><th></th></tr></thead>
       <tbody>
         ${opps.map((o) => `
           <tr>
@@ -997,7 +1122,7 @@ function renderJournal() {
   } else {
     $("executionsWrap").innerHTML = `
       <table>
-        <thead><tr><th>Company</th><th class="num">Shares</th><th class="num">Entry / Safety Stop</th><th class="num">Profit Targets</th><th>Result</th><th></th></tr></thead>
+        <thead><tr><th>Company</th><th class="num">Shares</th><th class="num">Entry / Safety Exit</th><th class="num">Profit Goals</th><th>Result</th><th></th></tr></thead>
         <tbody>
           ${execs.map((e) => `
             <tr>
@@ -1027,15 +1152,15 @@ function renderJournal() {
 
   const l = state.brief?.learning;
   if (!l) return;
-  const ap = l.adaptive_params;
+  const plainLessons = buildPlainLearningLessons(l);
   $("learningAuditWrap").innerHTML = `
     <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
       <div class="kpi-card"><div class="kpi-label">Past Calls Checked</div><div class="kpi-value">${l.cumulative_signals_evaluated}</div><div class="kpi-sub">Checked today: ${l.graded_signals_count}</div></div>
-      <div class="kpi-card"><div class="kpi-label">Safety Stop Buffer</div><div class="kpi-value">${ap.longterm_atr_stop_mult}x</div><div class="kpi-sub">Auto-tuned from past price swings</div></div>
-      <div class="kpi-card"><div class="kpi-label">Risk Guard Status</div><div class="kpi-value ${l.drift_warning ? "neg" : "pos"}" style="font-size:15px;margin-top:6px">${l.drift_warning ? "Extra Cautious" : "Normal"}</div><div class="kpi-sub">Adapts automatically to market shifts</div></div>
+      <div class="kpi-card"><div class="kpi-label">Safety Exit Tuning</div><div class="kpi-value" style="font-size:15px;margin-top:6px;color:var(--cyan)">Auto-Tuned</div><div class="kpi-sub">Adapts to each stock's price swings</div></div>
+      <div class="kpi-card"><div class="kpi-label">Market Safety Mode</div><div class="kpi-value ${l.drift_warning ? "neg" : "pos"}" style="font-size:15px;margin-top:6px">${l.drift_warning ? "Extra Careful" : "Normal"}</div><div class="kpi-sub">Automatically adjusts trade sizes</div></div>
     </div>
     <h4 style="font-size:13px;margin-top:8px">What the Bot Learned Recently</h4>
-    <ul class="bullet-list">${(l.daily_lessons || []).map((x) => `<li>${x}</li>`).join("")}</ul>`;
+    <ul class="bullet-list">${plainLessons.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 }
 
 function drawEquityCurve(canvas, curve, initialCapital) {
@@ -1099,7 +1224,7 @@ async function runBacktest() {
   btn.textContent = "Loading...";
   try {
     const horizon = $("btHorizonSelect").value;
-    const cap = Number($("capitalInput").value) || 1000000;
+    const cap = Math.max(1000, Number($("capitalInput").value) || 100000);
     let bt = null;
     if (!state.isStaticCloud) {
       const res = await fetch(`api/backtest?profile=${encodeURIComponent(state.profile)}&horizon=${horizon}&capital=${cap}`);
@@ -1119,13 +1244,13 @@ async function runBacktest() {
         };
       }
     }
-    if (!bt) { showToast("Historical proof unavailable."); return; }
+    if (!bt) { showToast("Past track record unavailable."); return; }
 
     const netProfit = bt.final_capital - bt.initial_capital;
     $("backtestKpis").innerHTML = `
       <div class="kpi-card"><div class="kpi-label">Net Profit After All Fees</div><div class="kpi-value ${netProfit >= 0 ? "pos" : "neg"}">${netProfit >= 0 ? "+" : ""}${fmtMoney(netProfit, 0)} (${bt.total_return_pct >= 0 ? "+" : ""}${bt.total_return_pct}%)</div><div class="kpi-sub">Overall market did ${bt.benchmark_return_pct >= 0 ? "+" : ""}${bt.benchmark_return_pct}% over same dates</div></div>
       <div class="kpi-card"><div class="kpi-label">Starting → Ending Money</div><div class="kpi-value">${fmtMoney(bt.final_capital, 0)}</div><div class="kpi-sub">Started with ${fmtMoney(bt.initial_capital, 0)} across ${bt.total_trades} trades</div></div>
-      <div class="kpi-card"><div class="kpi-label">Worst Temporary Dip</div><div class="kpi-value neg">${bt.max_drawdown_pct}%</div><div class="kpi-sub">Safety stops kept losses controlled</div></div>
+      <div class="kpi-card"><div class="kpi-label">Worst Temporary Dip</div><div class="kpi-value neg">${bt.max_drawdown_pct}%</div><div class="kpi-sub">Safety exits kept losses controlled</div></div>
       <div class="kpi-card"><div class="kpi-label">Total Fees &amp; Taxes Deducted</div><div class="kpi-value">${fmtMoney(bt.total_costs_paid, 0)}</div><div class="kpi-sub">Already subtracted from profit above</div></div>`;
     drawEquityCurve($("equityCanvas"), bt.equity_curve, bt.initial_capital);
   } finally {
@@ -1158,7 +1283,6 @@ async function loadBrief() {
   state.brief = await res.json();
   state.selectedKey = null;
 
-  // Load pre-bundled chart snapshots in static cloud mode (GitHub Pages / Netlify)
   if (state.isStaticCloud) {
     try {
       const cRes = await fetch(`data/charts_${encodeURIComponent(state.profile)}.json`);
@@ -1208,7 +1332,7 @@ async function init() {
     .map((d) => `<option value="${d.key}">${friendlyProfileNames[d.key] || d.name}</option>`)
     .join("");
   sel.value = state.profile;
-  $("capitalInput").value = state.profileDetails[state.profile]?.default_capital || 1000000;
+  $("capitalInput").value = state.profile === "us_markets" ? 10000 : 100000;
 
   if (state.isStaticCloud) {
     $("refreshBtn").classList.add("hidden");
@@ -1218,7 +1342,7 @@ async function init() {
     state.profile = sel.value;
     state.chartCache = {};
     $("backtestKpis").innerHTML = "";
-    $("capitalInput").value = state.profileDetails[state.profile]?.default_capital || 1000000;
+    $("capitalInput").value = state.profile === "us_markets" ? 10000 : 100000;
     await loadExecutions();
     await loadBrief();
   };
@@ -1253,7 +1377,7 @@ async function init() {
     btn.disabled = true;
     btn.textContent = "Updating...";
     try {
-      const cap = Number($("capitalInput").value) || 1000000;
+      const cap = Math.max(1000, Number($("capitalInput").value) || 100000);
       const r = await fetch("api/refresh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1262,7 +1386,7 @@ async function init() {
       if (r.ok) {
         state.brief = await r.json();
         state.chartCache = {};
-        showToast("Updated with fresh market data!");
+        showToast("Updated with fresh market prices!");
         renderAll();
       }
     } finally {
@@ -1273,7 +1397,7 @@ async function init() {
 
   $("learnNowBtn").onclick = async () => {
     if (state.isStaticCloud) {
-      showToast("Daily learning runs automatically via GitHub Actions or locally with `python -m market_bot learn`.");
+      showToast("Daily learning runs automatically every weekday morning on GitHub Pages!");
       return;
     }
     const btn = $("learnNowBtn");

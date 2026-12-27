@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TradeGuide — Simple Plain-English Trade Planner</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=5" />
-  <link rel="stylesheet" href="assets/styles.css?v=5" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=6" />
+  <link rel="stylesheet" href="assets/styles.css?v=6" />
 </head>
 <body>
   <div class="app-shell">
     <!-- Clean, Simple Top Bar -->
     <header class="topbar">
       <div class="brand-group">
-        <img src="assets/logo.jpg?v=5" alt="TradeGuide Logo" class="brand-logo" />
+        <img src="assets/logo.jpg?v=6" alt="TradeGuide Logo" class="brand-logo" />
         <div>
           <div class="brand-title">TradeGuide <span class="brand-sub">Simple Company Trade Planner</span></div>
           <div class="regime-strip" id="regimeStrip">Loading today's market mood...</div>
@@ -26,10 +26,10 @@
         </label>
         <label class="field-inline">
           <span>My Total Budget</span>
-          <input id="capitalInput" type="number" min="1000" step="10000" value="1000000" />
+          <input id="capitalInput" type="number" min="100" step="1000" value="100000" />
         </label>
         <label class="field-inline">
-          <span>Max Risk / Trade</span>
+          <span>Max Loss Limit</span>
           <select id="riskPctInput">
             <option value="0.5">0.5% (Extra Safe)</option>
             <option value="1.0" selected>1.0% (Balanced)</option>
@@ -38,11 +38,11 @@
           </select>
         </label>
         <label class="field-inline">
-          <span>Trade Timeframe</span>
+          <span>Trade Style</span>
           <select id="horizonToggle">
             <option value="longterm" selected>Long-Term (Hold Weeks/Months)</option>
             <option value="intraday">Same-Day (Close Today)</option>
-            <option value="all">Both (Same-Day + Long-Term)</option>
+            <option value="all">Both Styles</option>
           </select>
         </label>
         <button id="refreshBtn" class="btn btn-primary">
@@ -54,10 +54,10 @@
     <!-- Plain-English Navigation Tabs -->
     <nav class="tabbar" role="tablist">
       <button class="tab active" data-tab="desk">Pick a Company <span class="tab-count" id="readyCountBadge">0</span></button>
-      <button class="tab" data-tab="sectors">Best Industries Right Now</button>
-      <button class="tab" data-tab="radar">Coming Soon (Watchlist) <span class="tab-count" id="radarCountBadge">0</span></button>
-      <button class="tab" data-tab="journal">My Trades &amp; Daily Learning <span class="tab-count" id="openExecBadge">0</span></button>
-      <button class="tab" data-tab="backtest">Past Results Proof</button>
+      <button class="tab" data-tab="sectors">Best Industries Today</button>
+      <button class="tab" data-tab="radar">Upcoming Picks <span class="tab-count" id="radarCountBadge">0</span></button>
+      <button class="tab" data-tab="journal">My Trades &amp; Bot Learning <span class="tab-count" id="openExecBadge">0</span></button>
+      <button class="tab" data-tab="backtest">Past Track Record</button>
       <div class="tabbar-right">
         <span id="lastUpdatedMeta" class="meta-pill">Updated: --</span>
       </div>
@@ -203,6 +203,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>
