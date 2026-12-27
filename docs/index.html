@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TradeGuide — Simple Plain-English Trade Planner</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=6" />
-  <link rel="stylesheet" href="assets/styles.css?v=6" />
+  <title>TradeGuide — Worldwide Simple Trade Planner</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg?v=7" />
+  <link rel="stylesheet" href="assets/styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
     <!-- Clean, Simple Top Bar -->
     <header class="topbar">
       <div class="brand-group">
-        <img src="assets/logo.jpg?v=6" alt="TradeGuide Logo" class="brand-logo" />
+        <img src="assets/logo.jpg?v=7" alt="TradeGuide Logo" class="brand-logo" />
         <div>
-          <div class="brand-title">TradeGuide <span class="brand-sub">Simple Company Trade Planner</span></div>
+          <div class="brand-title">TradeGuide <span class="brand-sub">Worldwide Simple Company Trade Planner</span></div>
           <div class="regime-strip" id="regimeStrip">Loading today's market mood...</div>
         </div>
       </div>
 
       <div class="toolbar">
         <label class="field-inline">
-          <span>Market</span>
+          <span>Country / Market</span>
           <select id="profileSelect"></select>
         </label>
         <label class="field-inline">
@@ -71,17 +71,20 @@
       <div class="kpi-row" id="deskKpis"></div>
 
       <div class="single-page-flow">
-        <!-- Compact Single-Page Company Selector -->
+        <!-- Compact Single-Page Company Selector + Worldwide Search -->
         <div class="company-picker-card">
           <div class="picker-bar">
             <div class="picker-title-group">
-              <h2>Select Any Company</h2>
+              <h2>Select Any Company Worldwide</h2>
               <div class="filter-pills" id="queueFilters" style="margin-bottom:0">
                 <button class="pill active" data-filter="ready">Best Picks Now</button>
-                <button class="pill" data-filter="all">All Companies</button>
+                <button class="pill" data-filter="all">All in This Market</button>
               </div>
             </div>
-            <input id="symbolSearch" class="search-input picker-search" type="search" placeholder="Search any company (e.g., HDFC, TCS, Apple)..." />
+            <div class="global-search-wrap">
+              <input id="symbolSearch" class="search-input picker-search" type="search" placeholder="Search ANY company, crypto, or asset worldwide (e.g. Toyota, Tesla, Bitcoin, HDFC, LVMH)..." autocomplete="off" />
+              <div id="globalSearchDropdown" class="global-dropdown hidden"></div>
+            </div>
           </div>
           <div id="ticketQueue" class="company-grid"></div>
         </div>
@@ -203,6 +206,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/app.js?v=7"></script>
 </body>
 </html>

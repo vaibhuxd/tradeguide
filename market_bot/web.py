@@ -9,10 +9,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from market_bot.analyzers.intraday import analyze_intraday_symbol
+from market_bot.analyzers.longterm import analyze_longterm_symbol
 from market_bot.config import DEFAULT_DATA_DIR, DEFAULT_REPORTS_DIR, list_profiles, load_config
 from market_bot.engine import MarketIntelligenceEngine
 from market_bot.indicators import session_vwap_bands, sma
+from market_bot.learner import default_adaptive_params
 from market_bot.providers import build_market_provider
+from market_bot.providers.yahoo import fetch_symbol_metadata, search_global_symbols
+from market_bot.regime import analyze_market_regime
 from market_bot.storage import MarketMemoryStore
 
 
@@ -145,6 +150,12 @@ def create_dashboard_server(
                 self._send_file(UI_DIR / rel)
                 return
 
+            if path.startswith("/data/"):
+                rel = Path(path.replace("/data/", "")).name
+                docs_data = UI_DIR.parent.parent / "docs" / "data" / rel
+                self._send_file(docs_data)
+                return
+
             if path == "/api/profiles":
                 details = []
                 for p in profiles:
@@ -241,6 +252,76 @@ def create_dashboard_server(
                     self._send_json({"error": "Invalid profile"}, status=400)
                     return
                 self._send_json({"executions": store.list_user_executions(prof)})
+                return
+
+            if path == "/api/search":
+                q = qs.get("q", [""])[0].strip()
+                if not q:
+                    self._send_json({"results": []})
+                    return
+                try:
+                    self._send_json({"results": search_global_symbols(q, max_results=12)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=500)
+                return
+
+            if path == "/api/analyze":
+                sym = qs.get("symbol", [""])[0].strip()
+                horizon = qs.get("horizon", ["longterm"])[0]
+                cap_str = qs.get("capital", ["100000"])[0]
+                if not sym:
+                    self._send_json({"error": "Missing symbol"}, status=400)
+                    return
+                try:
+                    cap = max(100.0, float(cap_str))
+                    cfg = load_config(profile_name=default_profile, data_dir=dat_dir, reports_dir=rep_dir, enable_news=False)
+                    provider = build_market_provider(cfg)
+                    meta = fetch_symbol_metadata(sym)
+                    daily_df = provider.fetch_ohlcv(sym, interval="1d", period="2y")
+                    intra_df = provider.fetch_ohlcv(sym, interval="15m", period="5d")
+                    bench_sym = "^NSEI" if sym.endswith(".NS") or sym.endswith(".BO") else "SPY"
+                    bench_df = provider.fetch_ohlcv(bench_sym, interval="1d", period="2y")
+                    regime = analyze_market_regime(cfg.profile, {sym: daily_df}, bench_df, None)
+                    adaptive = default_adaptive_params()
+
+                    lt_ticket = analyze_longterm_symbol(
+                        symbol=sym,
+                        sector=meta["exchange"],
+                        daily_df=daily_df,
+                        benchmark_df=bench_df,
+                        regime=regime,
+                        config=cfg,
+                        adaptive=adaptive,
+                        meta_probability=0.58,
+                        capital=cap,
+                    )
+                    it_ticket = analyze_intraday_symbol(
+                        symbol=sym,
+                        sector=meta["exchange"],
+                        intraday_df=intra_df,
+                        daily_df=daily_df,
+                        regime=regime,
+                        config=cfg,
+                        adaptive=adaptive,
+                        meta_probability=0.56,
+                        capital=cap,
+                    )
+                    chosen = it_ticket if (horizon == "intraday" and it_ticket is not None) else (lt_ticket or it_ticket)
+                    if chosen is None:
+                        self._send_json({"error": f"Not enough price history found for {sym}"}, status=404)
+                        return
+                    chart = _build_chart_payload(default_profile, sym, chosen.horizon, dat_dir, rep_dir)
+                    self._send_json(
+                        {
+                            "meta": meta,
+                            "ticket": chosen.to_dict(),
+                            "longterm": lt_ticket.to_dict() if lt_ticket else None,
+                            "intraday": it_ticket.to_dict() if it_ticket else None,
+                            "chart": chart,
+                        }
+                    )
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=500)
                 return
 
             self.send_response(404)

@@ -2,35 +2,85 @@
   "profiles": [
     "india_nse",
     "us_markets",
-    "global_multi_asset"
+    "uk_lse",
+    "europe",
+    "japan",
+    "china_hk",
+    "apac_americas_mena",
+    "crypto_commodities_fx"
   ],
   "details": [
     {
       "key": "india_nse",
-      "name": "India NSE (Liquid Large & Mid Cap)",
+      "name": "India (NSE)",
       "currency": "INR",
       "currency_symbol": "\u20b9",
       "benchmark": "^NSEI",
-      "default_capital": 1000000.0,
-      "symbol_count": 27
+      "default_capital": 100000.0,
+      "symbol_count": 32
     },
     {
       "key": "us_markets",
-      "name": "US Equities & Macro ETFs",
+      "name": "United States (NYSE / NASDAQ)",
       "currency": "USD",
       "currency_symbol": "$",
       "benchmark": "SPY",
-      "default_capital": 1000000.0,
-      "symbol_count": 19
+      "default_capital": 100000.0,
+      "symbol_count": 28
     },
     {
-      "key": "global_multi_asset",
-      "name": "Global Multi-Asset (India + US + Commodities)",
-      "currency": "INR",
-      "currency_symbol": "\u20b9",
-      "benchmark": "^NSEI",
-      "default_capital": 1000000.0,
-      "symbol_count": 18
+      "key": "uk_lse",
+      "name": "United Kingdom (London LSE)",
+      "currency": "GBP",
+      "currency_symbol": "\u00a3",
+      "benchmark": "^FTSE",
+      "default_capital": 100000.0,
+      "symbol_count": 14
+    },
+    {
+      "key": "europe",
+      "name": "Europe (DE / FR / NL / CH / DK / IT / ES)",
+      "currency": "EUR",
+      "currency_symbol": "\u20ac",
+      "benchmark": "^GDAXI",
+      "default_capital": 100000.0,
+      "symbol_count": 15
+    },
+    {
+      "key": "japan",
+      "name": "Japan (Tokyo TSE)",
+      "currency": "JPY",
+      "currency_symbol": "\u00a5",
+      "benchmark": "^N225",
+      "default_capital": 100000.0,
+      "symbol_count": 11
+    },
+    {
+      "key": "china_hk",
+      "name": "China & Hong Kong (HKEX)",
+      "currency": "HKD",
+      "currency_symbol": "HK$",
+      "benchmark": "^HSI",
+      "default_capital": 100000.0,
+      "symbol_count": 11
+    },
+    {
+      "key": "apac_americas_mena",
+      "name": "Asia-Pacific, Canada, LatAm & Middle East",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "benchmark": "SPY",
+      "default_capital": 100000.0,
+      "symbol_count": 13
+    },
+    {
+      "key": "crypto_commodities_fx",
+      "name": "Crypto, Gold, Commodities & Forex",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "benchmark": "BTC-USD",
+      "default_capital": 100000.0,
+      "symbol_count": 15
     }
   ],
   "default_profile": "india_nse"

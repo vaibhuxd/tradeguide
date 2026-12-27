@@ -1,4 +1,4 @@
-"""Builds the 100% static GitHub Pages bundle in `docs/` including pre-bundled OHLC charts for every company."""
+"""Builds the 100% static GitHub Pages bundle in `docs/` across all 8 global regions with instant charts & global search index."""
 
 from __future__ import annotations
 
@@ -19,13 +19,12 @@ def build_github_pages(force_refresh: bool = False) -> Path:
     assets_dir = docs_dir / "assets"
     data_dir = docs_dir / "data"
     ui_dir = ROOT_DIR / "market_bot" / "ui"
-    netlify_data = ROOT_DIR / "netlify_site" / "data"
 
     assets_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # 1. Copy upgraded plain-English UI + logo
+    # 1. Copy upgraded UI + logo
     shutil.copy2(ui_dir / "index.html", docs_dir / "index.html")
     shutil.copy2(ui_dir / "styles.css", assets_dir / "styles.css")
     shutil.copy2(ui_dir / "app.js", assets_dir / "app.js")
@@ -53,33 +52,49 @@ def build_github_pages(force_refresh: bool = False) -> Path:
         encoding="utf-8",
     )
 
-    # 3. Copy or generate latest intelligence, backtests, and pre-bundled charts per profile
-    for prof in profiles:
-        print(f"[build_github_pages] Bundling {prof} ...")
-        cfg = load_config(profile_name=prof, enable_news=False)
+    # 3. Generate live intelligence, backtests, pre-bundled charts, and cross-country global search index
+    global_index: list[dict] = []
+    seen_global: set[tuple[str, str]] = set()
 
-        src_latest = netlify_data / f"latest_{prof}.json"
-        if not force_refresh and src_latest.exists():
-            shutil.copy2(src_latest, data_dir / f"latest_{prof}.json")
-        else:
-            eng = MarketIntelligenceEngine(cfg)
-            brief = eng.run_daily_cycle()
-            (data_dir / f"latest_{prof}.json").write_text(
-                json.dumps(brief.to_dict(), indent=2), encoding="utf-8"
+    for prof in profiles:
+        print(f"[build_github_pages] Building global region: {prof} ...")
+        cfg = load_config(profile_name=prof, enable_news=False)
+        eng = MarketIntelligenceEngine(cfg)
+
+        brief = eng.run_daily_cycle()
+        brief_dict = brief.to_dict()
+        (data_dir / f"latest_{prof}.json").write_text(
+            json.dumps(brief_dict, indent=2), encoding="utf-8"
+        )
+
+        # Populate global cross-country search index
+        for t in brief_dict.get("all_longterm", []) + brief_dict.get("all_intraday", []):
+            key = (prof, t["symbol"])
+            if key in seen_global:
+                continue
+            seen_global.add(key)
+            global_index.append(
+                {
+                    "profile": prof,
+                    "profile_name": cfg.profile.name,
+                    "symbol": t["symbol"],
+                    "sector": t["sector"],
+                    "price": t["current_price"],
+                    "action": t["action"],
+                    "horizon": t["horizon"],
+                }
             )
 
         for hor in ("longterm", "intraday"):
-            src_bt = netlify_data / f"backtest_{prof}_{hor}.json"
-            if not force_refresh and src_bt.exists():
-                shutil.copy2(src_bt, data_dir / f"backtest_{prof}_{hor}.json")
-            else:
-                eng = MarketIntelligenceEngine(cfg)
+            try:
                 bt = eng.run_backtest(horizon=hor)
                 (data_dir / f"backtest_{prof}_{hor}.json").write_text(
                     json.dumps(bt.to_dict(), indent=2), encoding="utf-8"
                 )
+            except Exception as exc:
+                print(f"  [warn] backtest {prof}/{hor} skipped: {exc}")
 
-        # Pre-bundle compact OHLC + overlay charts for every tradable company (instant rendering on GitHub Pages!)
+        # Pre-bundle compact OHLC + overlay charts for every tradable company in this region
         chart_bundle: dict[str, dict] = {}
         tradable = [s for s in cfg.profile.symbols if not s.startswith("^")]
         for sym in tradable:
@@ -87,20 +102,20 @@ def build_github_pages(force_refresh: bool = False) -> Path:
                 try:
                     payload = _build_chart_payload(prof, sym, hor, DEFAULT_DATA_DIR, DEFAULT_REPORTS_DIR)
                     if payload.get("candles"):
-                        # Keep compact last 75 candles for fast static page load
-                        candles = payload["candles"][-75:]
-                        overlays = {
-                            k: v[-75:] for k, v in (payload.get("overlays") or {}).items()
-                        }
+                        candles = payload["candles"][-70:]
+                        overlays = {k: v[-70:] for k, v in (payload.get("overlays") or {}).items()}
                         chart_bundle[f"{hor}|{sym}"] = {"candles": candles, "overlays": overlays}
                 except Exception:
                     continue
         (data_dir / f"charts_{prof}.json").write_text(
             json.dumps(chart_bundle, separators=(",", ":")), encoding="utf-8"
         )
-        print(f"  -> bundled {len(chart_bundle)} instant charts for {prof}")
+        print(f"  -> {prof}: {len(brief_dict.get('all_longterm', []))} LT, {len(brief_dict.get('all_intraday', []))} intra, {len(chart_bundle)} charts")
 
-    print(f"[build_github_pages] GitHub Pages site ready in: {docs_dir}")
+    (data_dir / "global_index.json").write_text(
+        json.dumps(global_index, separators=(",", ":")), encoding="utf-8"
+    )
+    print(f"[build_github_pages] Global bundle ready ({len(global_index)} global companies across {len(profiles)} regions) in: {docs_dir}")
     return docs_dir
 
 

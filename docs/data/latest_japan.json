@@ -1,0 +1,1969 @@
+{
+  "generated_at": "2026-12-27T12:34:31.451626+00:00",
+  "profile": "japan",
+  "profile_name": "Japan (Tokyo TSE)",
+  "currency_symbol": "\u00a5",
+  "capital_used": 100000.0,
+  "provider_name": "yahoo_finance",
+  "regime": {
+    "timestamp": "2026-12-27T12:34:27.380112+00:00",
+    "profile": "japan",
+    "benchmark_symbol": "^N225",
+    "benchmark_price": 60245.04,
+    "benchmark_trend": "BEARISH",
+    "volatility_regime": "HIGH_VOL_STRESS",
+    "volatility_value": 26.38,
+    "breadth_above_50dma": 70.0,
+    "breadth_above_200dma": 70.0,
+    "recommended_intraday_style": "Selective Liquidity-Sweep Reversals & Breakdown Shorts; Cut Position Size 50%",
+    "recommended_longterm_stance": "Defensive Capital Preservation \u2014 Hold Cash/Gold Hedges; Avoid Weak Laggards",
+    "where_to_trade": [
+      "Long Focus: Autos & Industrials (RS +13.0%), Tech, Chips & Gaming (RS +5.6%)",
+      "Short / Avoid Focus: Japan Index (RS +0.0%)",
+      "Breadth: 70% above 50DMA, 70% above 200DMA | Exposure Cap: 40%"
+    ],
+    "risk_exposure_cap_pct": 40.0,
+    "sector_rankings": [
+      {
+        "sector": "Autos & Industrials",
+        "symbols": [
+          "7203.T",
+          "7267.T",
+          "6501.T"
+        ],
+        "avg_return_20d": 8.0,
+        "avg_return_60d": 14.27,
+        "relative_strength_vs_bench": 12.98,
+        "breadth_above_50dma": 100.0,
+        "trend_status": "LEADING",
+        "score": 44.07
+      },
+      {
+        "sector": "Tech, Chips & Gaming",
+        "symbols": [
+          "6758.T",
+          "7974.T",
+          "8035.T",
+          "6861.T",
+          "9984.T"
+        ],
+        "avg_return_20d": 10.36,
+        "avg_return_60d": -5.09,
+        "relative_strength_vs_bench": 5.57,
+        "breadth_above_50dma": 80.0,
+        "trend_status": "LEADING",
+        "score": 24.66
+      },
+      {
+        "sector": "Japan Index",
+        "symbols": [
+          "^N225"
+        ],
+        "avg_return_20d": 2.61,
+        "avg_return_60d": -8.0,
+        "relative_strength_vs_bench": 0.0,
+        "breadth_above_50dma": 0.0,
+        "trend_status": "LAGGING",
+        "score": -16.45
+      },
+      {
+        "sector": "Banking & Retail",
+        "symbols": [
+          "8306.T",
+          "9983.T"
+        ],
+        "avg_return_20d": -7.6,
+        "avg_return_60d": -2.07,
+        "relative_strength_vs_bench": -2.95,
+        "breadth_above_50dma": 0.0,
+        "trend_status": "WEAKENING",
+        "score": -25.86
+      }
+    ]
+  },
+  "intraday_tickets": [
+    {
+      "timestamp": "2026-12-27T12:34:27.878695+00:00",
+      "symbol": "7267.T",
+      "sector": "Autos & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_LONG",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 73.0,
+      "conviction": 61.0,
+      "meta_probability": 0.5168,
+      "expected_r_net": 0.213,
+      "current_price": 1870.0,
+      "entry_zone": [
+        1869.04,
+        1871.28
+      ],
+      "stop_loss": 1861.59,
+      "target_1": 1882.19,
+      "target_2": 1890.6,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0592,
+      "suggested_position_pct": 5.61,
+      "suggested_quantity": 3,
+      "capital_required": 5610.0,
+      "max_loss_amount": 25.23,
+      "factor_scores": {
+        "vwap_structure": 0.6077,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2162,
+        "rvol_confirmation": -0.0079,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1866.62): +0.68\u03c3 | EMA9/21 bearish | RSI(14)=49.5",
+        "RVOL=0.84x | Intraday ATR=6.42 (0.34%) | Net Expected R=+0.21R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1869.04, 1871.28] before fill",
+        "Hard exit immediately if price touches stop-loss 1861.59 (1R = 8.41)",
+        "Move stop to breakeven (1870.00) after booking 50% at Target 1 (1882.19)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.31R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.912204+00:00",
+      "symbol": "9984.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 73.0,
+      "conviction": 53.5,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.343,
+      "current_price": 4439.0,
+      "entry_zone": [
+        4430.12,
+        4447.88
+      ],
+      "stop_loss": 4399.46,
+      "target_1": 4498.31,
+      "target_2": 4537.85,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.2258,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.1667,
+        "rvol_confirmation": 0.2126,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 4508.00",
+        "Price vs VWAP (4447.77): -0.16\u03c3 | EMA9/21 bearish | RSI(14)=49.4",
+        "RVOL=0.55x | Intraday ATR=30.19 (0.68%) | Net Expected R=+0.34R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [4430.12, 4447.88] before fill",
+        "Hard exit immediately if price touches stop-loss 4399.46 (1R = 39.54)",
+        "Move stop to breakeven (4439.00) after booking 50% at Target 1 (4498.31)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.665275+00:00",
+      "symbol": "6861.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 65.8,
+      "meta_probability": 0.5171,
+      "expected_r_net": 0.19,
+      "current_price": 15480.0,
+      "entry_zone": [
+        15470.12,
+        15487.41
+      ],
+      "stop_loss": 15544.7,
+      "target_1": 15386.18,
+      "target_2": 15321.48,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0593,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.5939,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4485,
+        "rvol_confirmation": -0.1258,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 15595.00",
+        "Price vs VWAP (15550.49): -0.65\u03c3 | EMA9/21 bearish | RSI(14)=47.1",
+        "RVOL=1.03x | Intraday ATR=49.39 (0.32%) | Net Expected R=+0.19R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [15470.12, 15487.41] before fill",
+        "Hard exit immediately if price touches stop-loss 15544.70 (1R = 64.70)",
+        "Move stop to breakeven (15480.00) after booking 50% at Target 1 (15386.18)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.33R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.380427+00:00",
+      "symbol": "8035.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 53.3,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.189,
+      "current_price": 8022.0,
+      "entry_zone": [
+        8005.96,
+        8038.04
+      ],
+      "stop_loss": 7985.91,
+      "target_1": 8076.14,
+      "target_2": 8112.23,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.2561,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4488,
+        "rvol_confirmation": 0.0739,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (8023.87): -0.10\u03c3 | EMA9/21 bearish | RSI(14)=39.9",
+        "RVOL=0.75x | Intraday ATR=27.55 (0.34%) | Net Expected R=+0.19R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [8005.96, 8038.04] before fill",
+        "Hard exit immediately if price touches stop-loss 7985.91 (1R = 36.09)",
+        "Move stop to breakeven (8022.00) after booking 50% at Target 1 (8076.14)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.31R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.100666+00:00",
+      "symbol": "7974.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 51.6,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.134,
+      "current_price": 9452.0,
+      "entry_zone": [
+        9433.1,
+        9470.9
+      ],
+      "stop_loss": 9415.89,
+      "target_1": 9506.17,
+      "target_2": 9542.28,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.822,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2516,
+        "rvol_confirmation": 0.1033,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (9475.62): -1.16\u03c3 | EMA9/21 bullish | RSI(14)=55.5",
+        "RVOL=0.71x | Intraday ATR=27.56 (0.29%) | Net Expected R=+0.13R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [9433.10, 9470.90] before fill",
+        "Hard exit immediately if price touches stop-loss 9415.89 (1R = 36.11)",
+        "Move stop to breakeven (9452.00) after booking 50% at Target 1 (9506.17)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.37R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.802661+00:00",
+      "symbol": "6758.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 66.7,
+      "meta_probability": 0.5191,
+      "expected_r_net": 0.104,
+      "current_price": 4261.0,
+      "entry_zone": [
+        4258.87,
+        4262.6
+      ],
+      "stop_loss": 4274.95,
+      "target_1": 4240.77,
+      "target_2": 4226.82,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0599,
+      "suggested_position_pct": 4.26,
+      "suggested_quantity": 1,
+      "capital_required": 4261.0,
+      "max_loss_amount": 13.95,
+      "factor_scores": {
+        "vwap_structure": -0.7369,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.3889,
+        "rvol_confirmation": -0.0538,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 4292.00",
+        "Price vs VWAP (4279.33): -0.97\u03c3 | EMA9/21 bearish | RSI(14)=47.6",
+        "RVOL=0.93x | Intraday ATR=10.08 (0.24%) | Net Expected R=+0.10R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [4258.87, 4262.60] before fill",
+        "Hard exit immediately if price touches stop-loss 4274.95 (1R = 13.95)",
+        "Move stop to breakeven (4261.00) after booking 50% at Target 1 (4240.77)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "longterm_tickets": [
+    {
+      "timestamp": "2026-12-27T12:34:28.626844+00:00",
+      "symbol": "6501.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 86.0,
+      "meta_probability": 0.5536,
+      "expected_r_net": 1.083,
+      "current_price": 5897.0,
+      "entry_zone": [
+        5806.12,
+        5971.36
+      ],
+      "stop_loss": 5588.0,
+      "target_1": 6515.0,
+      "target_2": 6978.5,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.087,
+      "suggested_position_pct": 5.9,
+      "suggested_quantity": 1,
+      "capital_required": 5897.0,
+      "max_loss_amount": 309.0,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.188,
+        "relative_strength": 0.6832,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.3536,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=5352.36, SMA200=5110.42)",
+        "Momentum 12-1M=+5.5% | 60D RS vs Benchmark=+15.9% | Sector: LEADING",
+        "Base VCP contraction=0.41 | Dist to 52W High=-0.0% | Net Expected R=+1.08R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [5806.12, 5971.36]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 5588.00 (1R = 309.00)",
+        "Book 40\u201350% at Target 1 (6515.00) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (43.0%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:27.760101+00:00",
+      "symbol": "7203.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 86.6,
+      "meta_probability": 0.5286,
+      "expected_r_net": 0.981,
+      "current_price": 3540.0,
+      "entry_zone": [
+        3493.71,
+        3577.88
+      ],
+      "stop_loss": 3382.6,
+      "target_1": 3854.8,
+      "target_2": 4090.9,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0796,
+      "suggested_position_pct": 3.54,
+      "suggested_quantity": 1,
+      "capital_required": 3540.0,
+      "max_loss_amount": 157.4,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.4426,
+        "relative_strength": 0.7902,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.6822,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=3324.38, SMA200=3072.79)",
+        "Momentum 12-1M=+12.1% | 60D RS vs Benchmark=+30.8% | Sector: LEADING",
+        "Base VCP contraction=0.59 | Dist to 52W High=-7.4% | Net Expected R=+0.98R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [3493.71, 3577.88]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 3382.60 (1R = 157.40)",
+        "Book 40\u201350% at Target 1 (3854.80) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.671302+00:00",
+      "symbol": "9983.T",
+      "sector": "Banking & Retail",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 87.0,
+      "conviction": 75.4,
+      "meta_probability": 0.5159,
+      "expected_r_net": 0.924,
+      "current_price": 76420.0,
+      "entry_zone": [
+        75323.0,
+        77317.54
+      ],
+      "stop_loss": 73649.25,
+      "target_1": 81961.5,
+      "target_2": 86117.62,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0758,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": 0.8355,
+        "relative_strength": 0.2745,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.575,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=78852.80, SMA200=74770.81)",
+        "Momentum 12-1M=+55.8% | 60D RS vs Benchmark=+19.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-12.4% | Net Expected R=+0.92R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [75323.00, 77317.54]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 73649.25 (1R = 2770.75)",
+        "Book 40\u201350% at Target 1 (81961.50) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (38.1%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.145434+00:00",
+      "symbol": "7267.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 85.6,
+      "meta_probability": 0.4873,
+      "expected_r_net": 0.828,
+      "current_price": 1870.0,
+      "entry_zone": [
+        1842.59,
+        1892.42
+      ],
+      "stop_loss": 1776.82,
+      "target_1": 2056.36,
+      "target_2": 2196.13,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0673,
+      "suggested_position_pct": 5.61,
+      "suggested_quantity": 3,
+      "capital_required": 5610.0,
+      "max_loss_amount": 279.54,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.4414,
+        "relative_strength": 0.6253,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.6702,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1817.64, SMA200=1550.54)",
+        "Momentum 12-1M=+17.8% | 60D RS vs Benchmark=+20.0% | Sector: LEADING",
+        "Base VCP contraction=0.79 | Dist to 52W High=-3.7% | Net Expected R=+0.83R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1842.59, 1892.42]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1776.82 (1R = 93.18)",
+        "Book 40\u201350% at Target 1 (2056.36) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (32.6%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.988518+00:00",
+      "symbol": "6758.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 83.5,
+      "meta_probability": 0.4552,
+      "expected_r_net": 0.701,
+      "current_price": 4261.0,
+      "entry_zone": [
+        4205.22,
+        4306.64
+      ],
+      "stop_loss": 4071.33,
+      "target_1": 4640.34,
+      "target_2": 4924.85,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0577,
+      "suggested_position_pct": 4.26,
+      "suggested_quantity": 1,
+      "capital_required": 4261.0,
+      "max_loss_amount": 189.67,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.321,
+        "relative_strength": 0.514,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7149,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=4182.48, SMA200=3662.76)",
+        "Momentum 12-1M=+9.4% | 60D RS vs Benchmark=+22.2% | Sector: LEADING",
+        "Base VCP contraction=0.50 | Dist to 52W High=-5.6% | Net Expected R=+0.70R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [4205.22, 4306.64]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 4071.33 (1R = 189.67)",
+        "Book 40\u201350% at Target 1 (4640.34) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.802390+00:00",
+      "symbol": "6861.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 76.7,
+      "meta_probability": 0.4533,
+      "expected_r_net": 0.701,
+      "current_price": 15480.0,
+      "entry_zone": [
+        15220.76,
+        15692.1
+      ],
+      "stop_loss": 14619.58,
+      "target_1": 17200.84,
+      "target_2": 18491.47,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0572,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.5353,
+        "relative_strength": 0.2189,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.6282,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=15193.72, SMA200=14842.21)",
+        "Momentum 12-1M=+32.0% | 60D RS vs Benchmark=+5.4% | Sector: LEADING",
+        "Base VCP contraction=0.56 | Dist to 52W High=-11.3% | Net Expected R=+0.70R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [15220.76, 15692.10]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 14619.58 (1R = 860.42)",
+        "Book 40\u201350% at Target 1 (17200.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (34.1%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "future_opportunities": [
+    {
+      "timestamp": "2026-12-27T12:34:30.688473+00:00",
+      "symbol": "7203.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 96.0,
+      "trigger_level": 3648.28,
+      "invalidation_level": 3388.5,
+      "current_price": 3540.0,
+      "distance_to_trigger_pct": 2.85,
+      "persistence_days": 1,
+      "thesis": "Volatility contracting (VCP=0.59) within 7.4% of 52W high; breakout above 3641.00 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.688473+00:00",
+      "symbol": "6501.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 93.5,
+      "trigger_level": 5974.93,
+      "invalidation_level": 5599.57,
+      "current_price": 5897.0,
+      "distance_to_trigger_pct": 1.12,
+      "persistence_days": 1,
+      "thesis": "Volatility contracting (VCP=0.41) within 0.0% of 52W high; breakout above 5963.00 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.688473+00:00",
+      "symbol": "6501.T",
+      "sector": "Autos & Industrials",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 89.5,
+      "trigger_level": 5897.0,
+      "invalidation_level": 5870.0,
+      "current_price": 5897.0,
+      "distance_to_trigger_pct": 0.0,
+      "persistence_days": 1,
+      "thesis": "Intraday bullish sweep (strength 0.84) swept resting stops and snapped back. Follow-through past 5897.00 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.688473+00:00",
+      "symbol": "9983.T",
+      "sector": "Banking & Retail",
+      "horizon": "longterm",
+      "setup_type": "TREND_PULLBACK",
+      "readiness_score": 87.1,
+      "trigger_level": 77980.0,
+      "invalidation_level": 72929.56,
+      "current_price": 76420.0,
+      "distance_to_trigger_pct": 2.04,
+      "persistence_days": 1,
+      "thesis": "Outperforming leader (60D RS +19.2%) resting on 20DMA after controlled 5D dip. Reclaim of 3-day high (77980.00) confirms resumption."
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.688473+00:00",
+      "symbol": "6861.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 85.0,
+      "trigger_level": 16065.0,
+      "invalidation_level": 14145.0,
+      "current_price": 15480.0,
+      "distance_to_trigger_pct": 3.78,
+      "persistence_days": 1,
+      "thesis": "Bollinger width at 10th percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [14145.00, 16065.00]."
+    }
+  ],
+  "learning": {
+    "timestamp": "2026-12-27T12:34:24.117470+00:00",
+    "profile": "japan",
+    "graded_signals_count": 0,
+    "cumulative_signals_evaluated": 0,
+    "intraday_hit_rate": null,
+    "longterm_hit_rate": null,
+    "avg_realized_r": null,
+    "avg_winner_mae_r": null,
+    "avg_loser_mfe_r": null,
+    "intraday_model_auc": 0.5396,
+    "intraday_model_brier": 0.2537,
+    "longterm_model_auc": 0.5176,
+    "longterm_model_brier": 0.2942,
+    "drift_psi": 0.4193,
+    "mistake_counts": {},
+    "factor_ics": {},
+    "drift_warning": "Elevated feature/regime drift detected (PSI=0.42 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+    "daily_lessons": [
+      "Elevated feature/regime drift detected (PSI=0.42 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+      "Intraday Purged CV Meta-Model: AUC=0.540, Brier=0.254, Winner MAE(p85)=0.528R.",
+      "Long-Term Purged CV Meta-Model: AUC=0.518, Brier=0.294, Winner MAE(p85)=0.748R.",
+      "Cold-start initialized: live ticket journal seeded today; outcome grading and Type A\u2013D mistake attribution activate automatically as trading sessions elapse."
+    ],
+    "recent_mistakes": [],
+    "adaptive_params": {
+      "intraday_weights": {
+        "vwap_structure": 0.22,
+        "orb_breakout": 0.2,
+        "liquidity_sweep": 0.16,
+        "ema_momentum": 0.16,
+        "rvol_confirmation": 0.12,
+        "htf_alignment": 0.09,
+        "news_catalyst": 0.05
+      },
+      "longterm_weights": {
+        "trend_template": 0.24,
+        "momentum_12_1": 0.2,
+        "relative_strength": 0.22,
+        "base_vcp_quality": 0.14,
+        "risk_stability": 0.12,
+        "news_catalyst": 0.08
+      },
+      "intraday_atr_stop_mult": 1.31,
+      "longterm_atr_stop_mult": 1.87,
+      "kelly_scale": 0.22,
+      "min_rvol_gate": 1.15,
+      "min_feasibility_gate": 72.0,
+      "circuit_breaker_active": false,
+      "circuit_breaker_reason": null
+    }
+  },
+  "all_intraday": [
+    {
+      "timestamp": "2026-12-27T12:34:27.878695+00:00",
+      "symbol": "7267.T",
+      "sector": "Autos & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_LONG",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 73.0,
+      "conviction": 61.0,
+      "meta_probability": 0.5168,
+      "expected_r_net": 0.213,
+      "current_price": 1870.0,
+      "entry_zone": [
+        1869.04,
+        1871.28
+      ],
+      "stop_loss": 1861.59,
+      "target_1": 1882.19,
+      "target_2": 1890.6,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0592,
+      "suggested_position_pct": 5.61,
+      "suggested_quantity": 3,
+      "capital_required": 5610.0,
+      "max_loss_amount": 25.23,
+      "factor_scores": {
+        "vwap_structure": 0.6077,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2162,
+        "rvol_confirmation": -0.0079,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1866.62): +0.68\u03c3 | EMA9/21 bearish | RSI(14)=49.5",
+        "RVOL=0.84x | Intraday ATR=6.42 (0.34%) | Net Expected R=+0.21R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1869.04, 1871.28] before fill",
+        "Hard exit immediately if price touches stop-loss 1861.59 (1R = 8.41)",
+        "Move stop to breakeven (1870.00) after booking 50% at Target 1 (1882.19)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.31R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.912204+00:00",
+      "symbol": "9984.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 73.0,
+      "conviction": 53.5,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.343,
+      "current_price": 4439.0,
+      "entry_zone": [
+        4430.12,
+        4447.88
+      ],
+      "stop_loss": 4399.46,
+      "target_1": 4498.31,
+      "target_2": 4537.85,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.2258,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.1667,
+        "rvol_confirmation": 0.2126,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 4508.00",
+        "Price vs VWAP (4447.77): -0.16\u03c3 | EMA9/21 bearish | RSI(14)=49.4",
+        "RVOL=0.55x | Intraday ATR=30.19 (0.68%) | Net Expected R=+0.34R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [4430.12, 4447.88] before fill",
+        "Hard exit immediately if price touches stop-loss 4399.46 (1R = 39.54)",
+        "Move stop to breakeven (4439.00) after booking 50% at Target 1 (4498.31)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.665275+00:00",
+      "symbol": "6861.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 65.8,
+      "meta_probability": 0.5171,
+      "expected_r_net": 0.19,
+      "current_price": 15480.0,
+      "entry_zone": [
+        15470.12,
+        15487.41
+      ],
+      "stop_loss": 15544.7,
+      "target_1": 15386.18,
+      "target_2": 15321.48,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0593,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.5939,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4485,
+        "rvol_confirmation": -0.1258,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 15595.00",
+        "Price vs VWAP (15550.49): -0.65\u03c3 | EMA9/21 bearish | RSI(14)=47.1",
+        "RVOL=1.03x | Intraday ATR=49.39 (0.32%) | Net Expected R=+0.19R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [15470.12, 15487.41] before fill",
+        "Hard exit immediately if price touches stop-loss 15544.70 (1R = 64.70)",
+        "Move stop to breakeven (15480.00) after booking 50% at Target 1 (15386.18)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.33R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.380427+00:00",
+      "symbol": "8035.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 53.3,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.189,
+      "current_price": 8022.0,
+      "entry_zone": [
+        8005.96,
+        8038.04
+      ],
+      "stop_loss": 7985.91,
+      "target_1": 8076.14,
+      "target_2": 8112.23,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.2561,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4488,
+        "rvol_confirmation": 0.0739,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (8023.87): -0.10\u03c3 | EMA9/21 bearish | RSI(14)=39.9",
+        "RVOL=0.75x | Intraday ATR=27.55 (0.34%) | Net Expected R=+0.19R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [8005.96, 8038.04] before fill",
+        "Hard exit immediately if price touches stop-loss 7985.91 (1R = 36.09)",
+        "Move stop to breakeven (8022.00) after booking 50% at Target 1 (8076.14)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.31R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.100666+00:00",
+      "symbol": "7974.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 51.6,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.134,
+      "current_price": 9452.0,
+      "entry_zone": [
+        9433.1,
+        9470.9
+      ],
+      "stop_loss": 9415.89,
+      "target_1": 9506.17,
+      "target_2": 9542.28,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.822,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2516,
+        "rvol_confirmation": 0.1033,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (9475.62): -1.16\u03c3 | EMA9/21 bullish | RSI(14)=55.5",
+        "RVOL=0.71x | Intraday ATR=27.56 (0.29%) | Net Expected R=+0.13R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [9433.10, 9470.90] before fill",
+        "Hard exit immediately if price touches stop-loss 9415.89 (1R = 36.11)",
+        "Move stop to breakeven (9452.00) after booking 50% at Target 1 (9506.17)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.37R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.802661+00:00",
+      "symbol": "6758.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 66.7,
+      "meta_probability": 0.5191,
+      "expected_r_net": 0.104,
+      "current_price": 4261.0,
+      "entry_zone": [
+        4258.87,
+        4262.6
+      ],
+      "stop_loss": 4274.95,
+      "target_1": 4240.77,
+      "target_2": 4226.82,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0599,
+      "suggested_position_pct": 4.26,
+      "suggested_quantity": 1,
+      "capital_required": 4261.0,
+      "max_loss_amount": 13.95,
+      "factor_scores": {
+        "vwap_structure": -0.7369,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.3889,
+        "rvol_confirmation": -0.0538,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 4292.00",
+        "Price vs VWAP (4279.33): -0.97\u03c3 | EMA9/21 bearish | RSI(14)=47.6",
+        "RVOL=0.93x | Intraday ATR=10.08 (0.24%) | Net Expected R=+0.10R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [4258.87, 4262.60] before fill",
+        "Hard exit immediately if price touches stop-loss 4274.95 (1R = 13.95)",
+        "Move stop to breakeven (4261.00) after booking 50% at Target 1 (4240.77)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.194031+00:00",
+      "symbol": "8306.T",
+      "sector": "Banking & Retail",
+      "horizon": "intraday",
+      "setup_archetype": "VWAP_REJECTION_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 66.6,
+      "meta_probability": 0.5146,
+      "expected_r_net": 0.091,
+      "current_price": 3040.0,
+      "entry_zone": [
+        3038.48,
+        3041.14
+      ],
+      "stop_loss": 3049.96,
+      "target_1": 3025.56,
+      "target_2": 3015.6,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0584,
+      "suggested_position_pct": 3.04,
+      "suggested_quantity": 1,
+      "capital_required": 3040.0,
+      "max_loss_amount": 9.96,
+      "factor_scores": {
+        "vwap_structure": -0.4447,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.3205,
+        "rvol_confirmation": -0.3195,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (3041.36): -0.32\u03c3 | EMA9/21 bearish | RSI(14)=44.1",
+        "RVOL=1.30x | Intraday ATR=4.92 (0.16%) | Net Expected R=+0.09R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [3038.48, 3041.14] before fill",
+        "Hard exit immediately if price touches stop-loss 3049.96 (1R = 9.96)",
+        "Move stop to breakeven (3040.00) after booking 50% at Target 1 (3025.56)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.514808+00:00",
+      "symbol": "9983.T",
+      "sector": "Banking & Retail",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 57.0,
+      "conviction": 48.9,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.073,
+      "current_price": 76420.0,
+      "entry_zone": [
+        76267.16,
+        76572.84
+      ],
+      "stop_loss": 76169.72,
+      "target_1": 76795.42,
+      "target_2": 77045.7,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.2275,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.0029,
+        "rvol_confirmation": -0.0943,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (76452.30): -0.16\u03c3 | EMA9/21 bullish | RSI(14)=44.6",
+        "RVOL=0.72x | Intraday ATR=129.34 (0.17%) | Net Expected R=+0.07R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [76267.16, 76572.84] before fill",
+        "Hard exit immediately if price touches stop-loss 76169.72 (1R = 250.28)",
+        "Move stop to breakeven (76420.00) after booking 50% at Target 1 (76795.42)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.398837+00:00",
+      "symbol": "6501.T",
+      "sector": "Autos & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 53.5,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.072,
+      "current_price": 5897.0,
+      "entry_zone": [
+        5885.21,
+        5908.79
+      ],
+      "stop_loss": 5877.69,
+      "target_1": 5925.97,
+      "target_2": 5945.28,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.4333,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.842,
+        "ema_momentum": 0.0601,
+        "rvol_confirmation": -0.2581,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 5915.00",
+        "Price vs VWAP (5903.03): -0.30\u03c3 | EMA9/21 bearish | RSI(14)=57.6",
+        "RVOL=1.21x | Intraday ATR=14.06 (0.24%) | Net Expected R=+0.07R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [5885.21, 5908.79] before fill",
+        "Hard exit immediately if price touches stop-loss 5877.69 (1R = 19.31)",
+        "Move stop to breakeven (5897.00) after booking 50% at Target 1 (5925.97)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:27.583866+00:00",
+      "symbol": "7203.T",
+      "sector": "Autos & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 65.9,
+      "meta_probability": 0.4869,
+      "expected_r_net": 0.009,
+      "current_price": 3540.0,
+      "entry_zone": [
+        3538.23,
+        3541.33
+      ],
+      "stop_loss": 3551.59,
+      "target_1": 3523.19,
+      "target_2": 3511.6,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.4708,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4669,
+        "rvol_confirmation": -0.1805,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 3566.00",
+        "Price vs VWAP (3557.41): -1.57\u03c3 | EMA9/21 bearish | RSI(14)=38.5",
+        "RVOL=1.10x | Intraday ATR=7.64 (0.22%) | Net Expected R=+0.01R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [3538.23, 3541.33] before fill",
+        "Hard exit immediately if price touches stop-loss 3551.59 (1R = 11.59)",
+        "Move stop to breakeven (3540.00) after booking 50% at Target 1 (3523.19)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "High-volatility stress regime \u2014 slippage risk elevated, size reduced",
+        "Friction is 0.43R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "all_longterm": [
+    {
+      "timestamp": "2026-12-27T12:34:28.626844+00:00",
+      "symbol": "6501.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 86.0,
+      "meta_probability": 0.5536,
+      "expected_r_net": 1.083,
+      "current_price": 5897.0,
+      "entry_zone": [
+        5806.12,
+        5971.36
+      ],
+      "stop_loss": 5588.0,
+      "target_1": 6515.0,
+      "target_2": 6978.5,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.087,
+      "suggested_position_pct": 5.9,
+      "suggested_quantity": 1,
+      "capital_required": 5897.0,
+      "max_loss_amount": 309.0,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.188,
+        "relative_strength": 0.6832,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.3536,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=5352.36, SMA200=5110.42)",
+        "Momentum 12-1M=+5.5% | 60D RS vs Benchmark=+15.9% | Sector: LEADING",
+        "Base VCP contraction=0.41 | Dist to 52W High=-0.0% | Net Expected R=+1.08R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [5806.12, 5971.36]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 5588.00 (1R = 309.00)",
+        "Book 40\u201350% at Target 1 (6515.00) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (43.0%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:27.760101+00:00",
+      "symbol": "7203.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 86.6,
+      "meta_probability": 0.5286,
+      "expected_r_net": 0.981,
+      "current_price": 3540.0,
+      "entry_zone": [
+        3493.71,
+        3577.88
+      ],
+      "stop_loss": 3382.6,
+      "target_1": 3854.8,
+      "target_2": 4090.9,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0796,
+      "suggested_position_pct": 3.54,
+      "suggested_quantity": 1,
+      "capital_required": 3540.0,
+      "max_loss_amount": 157.4,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.4426,
+        "relative_strength": 0.7902,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.6822,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=3324.38, SMA200=3072.79)",
+        "Momentum 12-1M=+12.1% | 60D RS vs Benchmark=+30.8% | Sector: LEADING",
+        "Base VCP contraction=0.59 | Dist to 52W High=-7.4% | Net Expected R=+0.98R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [3493.71, 3577.88]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 3382.60 (1R = 157.40)",
+        "Book 40\u201350% at Target 1 (3854.80) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.671302+00:00",
+      "symbol": "9983.T",
+      "sector": "Banking & Retail",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 87.0,
+      "conviction": 75.4,
+      "meta_probability": 0.5159,
+      "expected_r_net": 0.924,
+      "current_price": 76420.0,
+      "entry_zone": [
+        75323.0,
+        77317.54
+      ],
+      "stop_loss": 73649.25,
+      "target_1": 81961.5,
+      "target_2": 86117.62,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0758,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": 0.8355,
+        "relative_strength": 0.2745,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.575,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=78852.80, SMA200=74770.81)",
+        "Momentum 12-1M=+55.8% | 60D RS vs Benchmark=+19.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-12.4% | Net Expected R=+0.92R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [75323.00, 77317.54]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 73649.25 (1R = 2770.75)",
+        "Book 40\u201350% at Target 1 (81961.50) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (38.1%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.145434+00:00",
+      "symbol": "7267.T",
+      "sector": "Autos & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 85.6,
+      "meta_probability": 0.4873,
+      "expected_r_net": 0.828,
+      "current_price": 1870.0,
+      "entry_zone": [
+        1842.59,
+        1892.42
+      ],
+      "stop_loss": 1776.82,
+      "target_1": 2056.36,
+      "target_2": 2196.13,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0673,
+      "suggested_position_pct": 5.61,
+      "suggested_quantity": 3,
+      "capital_required": 5610.0,
+      "max_loss_amount": 279.54,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.4414,
+        "relative_strength": 0.6253,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.6702,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1817.64, SMA200=1550.54)",
+        "Momentum 12-1M=+17.8% | 60D RS vs Benchmark=+20.0% | Sector: LEADING",
+        "Base VCP contraction=0.79 | Dist to 52W High=-3.7% | Net Expected R=+0.83R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1842.59, 1892.42]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1776.82 (1R = 93.18)",
+        "Book 40\u201350% at Target 1 (2056.36) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (32.6%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:28.988518+00:00",
+      "symbol": "6758.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 83.5,
+      "meta_probability": 0.4552,
+      "expected_r_net": 0.701,
+      "current_price": 4261.0,
+      "entry_zone": [
+        4205.22,
+        4306.64
+      ],
+      "stop_loss": 4071.33,
+      "target_1": 4640.34,
+      "target_2": 4924.85,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0577,
+      "suggested_position_pct": 4.26,
+      "suggested_quantity": 1,
+      "capital_required": 4261.0,
+      "max_loss_amount": 189.67,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.321,
+        "relative_strength": 0.514,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7149,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=4182.48, SMA200=3662.76)",
+        "Momentum 12-1M=+9.4% | 60D RS vs Benchmark=+22.2% | Sector: LEADING",
+        "Base VCP contraction=0.50 | Dist to 52W High=-5.6% | Net Expected R=+0.70R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [4205.22, 4306.64]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 4071.33 (1R = 189.67)",
+        "Book 40\u201350% at Target 1 (4640.34) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.802390+00:00",
+      "symbol": "6861.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 76.7,
+      "meta_probability": 0.4533,
+      "expected_r_net": 0.701,
+      "current_price": 15480.0,
+      "entry_zone": [
+        15220.76,
+        15692.1
+      ],
+      "stop_loss": 14619.58,
+      "target_1": 17200.84,
+      "target_2": 18491.47,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0572,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.5353,
+        "relative_strength": 0.2189,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.6282,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=15193.72, SMA200=14842.21)",
+        "Momentum 12-1M=+32.0% | 60D RS vs Benchmark=+5.4% | Sector: LEADING",
+        "Base VCP contraction=0.56 | Dist to 52W High=-11.3% | Net Expected R=+0.70R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [15220.76, 15692.10]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 14619.58 (1R = 860.42)",
+        "Book 40\u201350% at Target 1 (17200.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (34.1%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.235352+00:00",
+      "symbol": "7974.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "RELATIVE_STRENGTH_LEADER",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 100.0,
+      "conviction": 68.8,
+      "meta_probability": 0.3279,
+      "expected_r_net": 0.225,
+      "current_price": 9452.0,
+      "entry_zone": [
+        9281.19,
+        9591.76
+      ],
+      "stop_loss": 8871.24,
+      "target_1": 10613.52,
+      "target_2": 11484.66,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0198,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": -0.143,
+        "relative_strength": 0.7481,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.2524,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=8702.26, SMA200=8105.52)",
+        "Momentum 12-1M=-18.0% | 60D RS vs Benchmark=+27.7% | Sector: LEADING",
+        "Base VCP contraction=0.99 | Dist to 52W High=-17.1% | Net Expected R=+0.23R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [9281.19, 9591.76]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 8871.24 (1R = 580.76)",
+        "Book 40\u201350% at Target 1 (10613.52) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (40.0%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.354860+00:00",
+      "symbol": "8306.T",
+      "sector": "Banking & Retail",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 75.0,
+      "conviction": 53.4,
+      "meta_probability": 0.4857,
+      "expected_r_net": 0.821,
+      "current_price": 3040.0,
+      "entry_zone": [
+        2995.67,
+        3076.27
+      ],
+      "stop_loss": 2889.28,
+      "target_1": 3341.44,
+      "target_2": 3567.52,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.0,
+        "momentum_12_1": 0.4325,
+        "relative_strength": -0.4156,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.6925,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 3/6 checks passed (SMA50=3253.78, SMA200=3207.47)",
+        "Momentum 12-1M=+32.0% | 60D RS vs Benchmark=-7.4% | Sector: WEAKENING",
+        "Base VCP contraction=0.36 | Dist to 52W High=-18.9% | Net Expected R=+0.82R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2995.67, 3076.27]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 2889.28 (1R = 150.72)",
+        "Book 40\u201350% at Target 1 (3341.44) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:29.570861+00:00",
+      "symbol": "8035.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 81.0,
+      "conviction": 25.1,
+      "meta_probability": 0.4071,
+      "expected_r_net": 0.535,
+      "current_price": 8022.0,
+      "entry_zone": [
+        7752.93,
+        8242.15
+      ],
+      "stop_loss": 7361.55,
+      "target_1": 9342.9,
+      "target_2": 10333.57,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": 0.1252,
+        "relative_strength": -0.7017,
+        "base_vcp_quality": -0.5,
+        "risk_stability": -0.1132,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=8871.52, SMA200=10381.51)",
+        "Momentum 12-1M=+22.8% | 60D RS vs Benchmark=-22.3% | Sector: LEADING",
+        "Base VCP contraction=0.47 | Dist to 52W High=-48.7% | Net Expected R=+0.54R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [7752.93, 8242.15]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 7361.55 (1R = 660.45)",
+        "Book 40\u201350% at Target 1 (9342.90) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (63.2%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:34:30.096506+00:00",
+      "symbol": "9984.T",
+      "sector": "Tech, Chips & Gaming",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 74.0,
+      "conviction": 24.4,
+      "meta_probability": 0.25,
+      "expected_r_net": -0.06,
+      "current_price": 4439.0,
+      "entry_zone": [
+        4266.91,
+        4579.8
+      ],
+      "stop_loss": 3950.71,
+      "target_1": 5415.58,
+      "target_2": 6148.01,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.6667,
+        "momentum_12_1": -0.7231,
+        "relative_strength": 0.5625,
+        "base_vcp_quality": -0.35,
+        "risk_stability": -0.5382,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 1/6 checks passed (SMA50=3844.20, SMA200=5147.57)",
+        "Momentum 12-1M=-32.6% | 60D RS vs Benchmark=-18.4% | Sector: LEADING",
+        "Base VCP contraction=0.60 | Dist to 52W High=-48.5% | Net Expected R=-0.06R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [4266.91, 4579.80]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 3950.71 (1R = 488.29)",
+        "Book 40\u201350% at Target 1 (5415.58) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Stretched 19.7% above 20DMA \u2014 stagger entry or await pullback",
+        "Elevated annualized volatility (77.5%) \u2014 position size capped",
+        "Broad market benchmark is BEARISH \u2014 keep allocation within 40% exposure cap"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ]
+}

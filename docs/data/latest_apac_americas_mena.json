@@ -1,0 +1,2240 @@
+{
+  "generated_at": "2026-12-27T12:35:07.182816+00:00",
+  "profile": "apac_americas_mena",
+  "profile_name": "Asia-Pacific, Canada, LatAm & Middle East",
+  "currency_symbol": "$",
+  "capital_used": 100000.0,
+  "provider_name": "yahoo_finance",
+  "regime": {
+    "timestamp": "2026-12-27T12:35:01.168735+00:00",
+    "profile": "apac_americas_mena",
+    "benchmark_symbol": "SPY",
+    "benchmark_price": 740.23,
+    "benchmark_trend": "BULLISH",
+    "volatility_regime": "NORMAL_VOL",
+    "volatility_value": 21.21,
+    "breadth_above_50dma": 28.6,
+    "breadth_above_200dma": 35.7,
+    "recommended_intraday_style": "Auction Market Mean-Reversion Around VWAP \u00b11.5\u03c3 & Confirmed Liquidity Sweeps",
+    "recommended_longterm_stance": "Selective Stock-Picking \u2014 Focus Strictly on High-RS Leading/Improving Sectors",
+    "where_to_trade": [
+      "Long Focus: Canada (RS +11.4%), South Korea & Taiwan (RS -8.9%)",
+      "Underweight / Avoid Longs: Brazil, LatAm & Saudi Arabia",
+      "Breadth: 29% above 50DMA, 36% above 200DMA | Exposure Cap: 70%"
+    ],
+    "risk_exposure_cap_pct": 70.0,
+    "sector_rankings": [
+      {
+        "sector": "Canada",
+        "symbols": [
+          "SHOP.TO",
+          "RY.TO"
+        ],
+        "avg_return_20d": 15.47,
+        "avg_return_60d": 8.29,
+        "relative_strength_vs_bench": 11.43,
+        "breadth_above_50dma": 50.0,
+        "trend_status": "LEADING",
+        "score": 26.76
+      },
+      {
+        "sector": "Australia & Singapore",
+        "symbols": [
+          "BHP.AX",
+          "CBA.AX",
+          "CSL.AX",
+          "D05.SI"
+        ],
+        "avg_return_20d": -2.22,
+        "avg_return_60d": -1.01,
+        "relative_strength_vs_bench": -2.48,
+        "breadth_above_50dma": 50.0,
+        "trend_status": "WEAKENING",
+        "score": -5.36
+      },
+      {
+        "sector": "Brazil, LatAm & Saudi Arabia",
+        "symbols": [
+          "PETR4.SA",
+          "VALE3.SA",
+          "MELI",
+          "2222.SR"
+        ],
+        "avg_return_20d": 1.19,
+        "avg_return_60d": -9.67,
+        "relative_strength_vs_bench": -4.51,
+        "breadth_above_50dma": 0.0,
+        "trend_status": "LAGGING",
+        "score": -25.14
+      },
+      {
+        "sector": "South Korea & Taiwan",
+        "symbols": [
+          "005930.KS",
+          "000660.KS",
+          "2330.TW"
+        ],
+        "avg_return_20d": 6.81,
+        "avg_return_60d": -26.2,
+        "relative_strength_vs_bench": -8.86,
+        "breadth_above_50dma": 0.0,
+        "trend_status": "IMPROVING",
+        "score": -30.72
+      }
+    ]
+  },
+  "intraday_tickets": [
+    {
+      "timestamp": "2026-12-27T12:35:01.532295+00:00",
+      "symbol": "000660.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 81.4,
+      "meta_probability": 0.5796,
+      "expected_r_net": 0.474,
+      "current_price": 1178000.0,
+      "entry_zone": [
+        1176551.39,
+        1179086.45
+      ],
+      "stop_loss": 1187488.37,
+      "target_1": 1164241.86,
+      "target_2": 1154753.49,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0801,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.7053,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.029,
+        "rvol_confirmation": -0.6921,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1190000.00",
+        "Price vs VWAP (1183675.06): -0.90\u03c3 | EMA9/21 bullish | RSI(14)=46.4",
+        "RVOL=1.82x | Intraday ATR=7243.03 (0.61%) | Net Expected R=+0.47R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1176551.39, 1179086.45] before fill",
+        "Hard exit immediately if price touches stop-loss 1187488.37 (1R = 9488.37)",
+        "Move stop to breakeven (1178000.00) after booking 50% at Target 1 (1164241.86)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.24R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.729033+00:00",
+      "symbol": "2330.TW",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 51.8,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.221,
+      "current_price": 2120.0,
+      "entry_zone": [
+        2115.76,
+        2124.24
+      ],
+      "stop_loss": 2105.58,
+      "target_1": 2141.63,
+      "target_2": 2156.05,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4547,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2564,
+        "rvol_confirmation": -0.0757,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (2117.28): +0.34\u03c3 | EMA9/21 bullish | RSI(14)=52.1",
+        "RVOL=0.74x | Intraday ATR=11.01 (0.52%) | Net Expected R=+0.22R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2115.76, 2124.24] before fill",
+        "Hard exit immediately if price touches stop-loss 2105.58 (1R = 14.42)",
+        "Move stop to breakeven (2120.00) after booking 50% at Target 1 (2141.63)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.28R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.033799+00:00",
+      "symbol": "SHOP.TO",
+      "sector": "Canada",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 54.7,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.217,
+      "current_price": 257.88,
+      "entry_zone": [
+        257.36,
+        258.4
+      ],
+      "stop_loss": 256.15,
+      "target_1": 260.48,
+      "target_2": 262.21,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.4662,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.1632,
+        "rvol_confirmation": -0.4877,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (259.94): -1.55\u03c3 | EMA9/21 bullish | RSI(14)=47.7",
+        "RVOL=1.53x | Intraday ATR=1.32 (0.51%) | Net Expected R=+0.22R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [257.36, 258.40] before fill",
+        "Hard exit immediately if price touches stop-loss 256.15 (1R = 1.73)",
+        "Move stop to breakeven (257.88) after booking 50% at Target 1 (260.48)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.28R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.314042+00:00",
+      "symbol": "005930.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 56.2,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.2,
+      "current_price": 183700.0,
+      "entry_zone": [
+        183332.6,
+        184067.4
+      ],
+      "stop_loss": 182535.58,
+      "target_1": 185446.63,
+      "target_2": 186611.05,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.5456,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": -0.7,
+        "ema_momentum": 0.396,
+        "rvol_confirmation": 0.7548,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (183373.43): +0.55\u03c3 | EMA9/21 bullish | RSI(14)=54.6",
+        "RVOL=1.91x | Intraday ATR=888.87 (0.48%) | Net Expected R=+0.20R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [183332.60, 184067.40] before fill",
+        "Hard exit immediately if price touches stop-loss 182535.58 (1R = 1164.42)",
+        "Move stop to breakeven (183700.00) after booking 50% at Target 1 (185446.63)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.30R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.305338+00:00",
+      "symbol": "CBA.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 67.9,
+      "meta_probability": 0.5731,
+      "expected_r_net": 0.113,
+      "current_price": 161.1,
+      "entry_zone": [
+        161.02,
+        161.16
+      ],
+      "stop_loss": 161.63,
+      "target_1": 160.33,
+      "target_2": 159.8,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0779,
+      "suggested_position_pct": 10.47,
+      "suggested_quantity": 65,
+      "capital_required": 10471.5,
+      "max_loss_amount": 34.45,
+      "factor_scores": {
+        "vwap_structure": -0.7673,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2604,
+        "rvol_confirmation": -0.4241,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (161.28): -1.04\u03c3 | EMA9/21 bullish | RSI(14)=50.4",
+        "RVOL=1.44x | Intraday ATR=0.41 (0.25%) | Net Expected R=+0.11R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [161.02, 161.16] before fill",
+        "Hard exit immediately if price touches stop-loss 161.63 (1R = 0.53)",
+        "Move stop to breakeven (161.10) after booking 50% at Target 1 (160.33)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.145687+00:00",
+      "symbol": "MELI",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 58.8,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.038,
+      "current_price": 1528.0,
+      "entry_zone": [
+        1524.94,
+        1531.06
+      ],
+      "stop_loss": 1521.72,
+      "target_1": 1537.42,
+      "target_2": 1543.7,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.25,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.3163,
+        "rvol_confirmation": 0.493,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1533.28): -2.61\u03c3 | EMA9/21 bullish | RSI(14)=51.6",
+        "RVOL=1.54x | Intraday ATR=4.80 (0.31%) | Net Expected R=+0.04R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1524.94, 1531.06] before fill",
+        "Hard exit immediately if price touches stop-loss 1521.72 (1R = 6.28)",
+        "Move stop to breakeven (1528.00) after booking 50% at Target 1 (1537.42)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.46R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "longterm_tickets": [
+    {
+      "timestamp": "2026-12-27T12:35:03.240266+00:00",
+      "symbol": "CSL.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 94.0,
+      "conviction": 86.0,
+      "meta_probability": 0.6112,
+      "expected_r_net": 1.266,
+      "current_price": 199.85,
+      "entry_zone": [
+        197.64,
+        201.65
+      ],
+      "stop_loss": 192.39,
+      "target_1": 214.77,
+      "target_2": 225.96,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1042,
+      "suggested_position_pct": 10.39,
+      "suggested_quantity": 52,
+      "capital_required": 10392.2,
+      "max_loss_amount": 387.92,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.5488,
+        "relative_strength": 0.3534,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.1821,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=199.30, SMA200=151.69)",
+        "Momentum 12-1M=+24.1% | 60D RS vs Benchmark=+14.0% | Sector: WEAKENING",
+        "Base VCP contraction=0.48 | Dist to 52W High=-4.3% | Net Expected R=+1.27R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [197.64, 201.65]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 192.39 (1R = 7.46)",
+        "Book 40\u201350% at Target 1 (214.77) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (36.6%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.227793+00:00",
+      "symbol": "SHOP.TO",
+      "sector": "Canada",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 84.6,
+      "meta_probability": 0.596,
+      "expected_r_net": 1.247,
+      "current_price": 257.88,
+      "entry_zone": [
+        251.53,
+        263.08
+      ],
+      "stop_loss": 236.4,
+      "target_1": 300.84,
+      "target_2": 333.06,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0997,
+      "suggested_position_pct": 8.25,
+      "suggested_quantity": 32,
+      "capital_required": 8252.16,
+      "max_loss_amount": 687.36,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": -0.1222,
+        "relative_strength": 0.9249,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.1688,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=219.11, SMA200=187.80)",
+        "Momentum 12-1M=-18.3% | 60D RS vs Benchmark=+24.9% | Sector: LEADING",
+        "Base VCP contraction=0.61 | Dist to 52W High=+0.0% | Net Expected R=+1.25R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [251.53, 263.08]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 236.40 (1R = 21.48)",
+        "Book 40\u201350% at Target 1 (300.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Stretched 14.3% above 20DMA \u2014 stagger entry or await pullback",
+        "Elevated annualized volatility (48.6%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.208074+00:00",
+      "symbol": "BHP.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 80.0,
+      "conviction": 64.9,
+      "meta_probability": 0.4379,
+      "expected_r_net": 0.576,
+      "current_price": 58.66,
+      "entry_zone": [
+        58.01,
+        59.19
+      ],
+      "stop_loss": 57.06,
+      "target_1": 61.86,
+      "target_2": 64.26,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0526,
+      "suggested_position_pct": 10.44,
+      "suggested_quantity": 178,
+      "capital_required": 10441.48,
+      "max_loss_amount": 284.8,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": 0.3936,
+        "relative_strength": 0.039,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=56.78, SMA200=58.09)",
+        "Momentum 12-1M=+23.6% | 60D RS vs Benchmark=-4.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.44 | Dist to 52W High=-11.4% | Net Expected R=+0.58R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [58.01, 59.19]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 57.06 (1R = 1.60)",
+        "Book 40\u201350% at Target 1 (61.86) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.590125+00:00",
+      "symbol": "2222.SR",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 82.0,
+      "conviction": 68.3,
+      "meta_probability": 0.3758,
+      "expected_r_net": 0.234,
+      "current_price": 26.08,
+      "entry_zone": [
+        25.94,
+        26.2
+      ],
+      "stop_loss": 25.73,
+      "target_1": 26.78,
+      "target_2": 27.3,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.49,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.034,
+      "suggested_position_pct": 10.48,
+      "suggested_quantity": 402,
+      "capital_required": 10484.16,
+      "max_loss_amount": 140.7,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.3523,
+        "relative_strength": 0.107,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=26.10, SMA200=25.98)",
+        "Momentum 12-1M=+16.5% | 60D RS vs Benchmark=+4.5% | Sector: LAGGING",
+        "Base VCP contraction=0.43 | Dist to 52W High=-3.3% | Net Expected R=+0.23R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [25.94, 26.20]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 25.73 (1R = 0.35)",
+        "Book 40\u201350% at Target 1 (26.78) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.816021+00:00",
+      "symbol": "PETR4.SA",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 70.0,
+      "conviction": 49.9,
+      "meta_probability": 0.5243,
+      "expected_r_net": 0.955,
+      "current_price": 41.04,
+      "entry_zone": [
+        40.4,
+        41.57
+      ],
+      "stop_loss": 38.86,
+      "target_1": 45.4,
+      "target_2": 48.67,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.6482,
+        "relative_strength": -0.173,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.6431,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=44.04, SMA200=41.64)",
+        "Momentum 12-1M=+44.7% | 60D RS vs Benchmark=-9.5% | Sector: LAGGING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-27.1% | Net Expected R=+0.95R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [40.40, 41.57]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 38.86 (1R = 2.18)",
+        "Book 40\u201350% at Target 1 (45.40) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.833234+00:00",
+      "symbol": "2330.TW",
+      "sector": "South Korea & Taiwan",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 81.0,
+      "conviction": 44.8,
+      "meta_probability": 0.4443,
+      "expected_r_net": 0.659,
+      "current_price": 2120.0,
+      "entry_zone": [
+        2077.88,
+        2154.46
+      ],
+      "stop_loss": 1977.57,
+      "target_1": 2404.86,
+      "target_2": 2618.51,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.6183,
+        "relative_strength": -0.4515,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.4216,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=2224.35, SMA200=2252.30)",
+        "Momentum 12-1M=+44.6% | 60D RS vs Benchmark=-14.1% | Sector: IMPROVING",
+        "Base VCP contraction=0.56 | Dist to 52W High=-17.7% | Net Expected R=+0.66R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2077.88, 2154.46]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1977.57 (1R = 142.43)",
+        "Book 40\u201350% at Target 1 (2404.86) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (43.9%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "future_opportunities": [
+    {
+      "timestamp": "2026-12-27T12:35:05.603500+00:00",
+      "symbol": "SHOP.TO",
+      "sector": "Canada",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 95.7,
+      "trigger_level": 264.73,
+      "invalidation_level": 237.1,
+      "current_price": 257.88,
+      "distance_to_trigger_pct": 2.45,
+      "persistence_days": 1,
+      "thesis": "Volatility contracting (VCP=0.61) within 0.0% of 52W high; breakout above 264.20 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.603500+00:00",
+      "symbol": "CSL.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 90.2,
+      "trigger_level": 210.07,
+      "invalidation_level": 192.63,
+      "current_price": 199.85,
+      "distance_to_trigger_pct": 4.9,
+      "persistence_days": 1,
+      "thesis": "Volatility contracting (VCP=0.48) within 4.3% of 52W high; breakout above 209.65 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.603500+00:00",
+      "symbol": "005930.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 84.5,
+      "trigger_level": 183700.0,
+      "invalidation_level": 185000.0,
+      "current_price": 183700.0,
+      "distance_to_trigger_pct": 0.0,
+      "persistence_days": 1,
+      "thesis": "Intraday bearish sweep (strength 0.70) swept resting stops and snapped back. Follow-through past 183700.00 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.603500+00:00",
+      "symbol": "BHP.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 69.5,
+      "trigger_level": 59.23,
+      "invalidation_level": 54.74,
+      "current_price": 58.66,
+      "distance_to_trigger_pct": 0.97,
+      "persistence_days": 1,
+      "thesis": "Bollinger width at 18th percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [54.74, 59.23]."
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.603500+00:00",
+      "symbol": "2222.SR",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_type": "TREND_PULLBACK",
+      "readiness_score": 69.4,
+      "trigger_level": 26.34,
+      "invalidation_level": 25.65,
+      "current_price": 26.08,
+      "distance_to_trigger_pct": 1.0,
+      "persistence_days": 1,
+      "thesis": "Outperforming leader (60D RS +4.5%) resting on 20DMA after controlled 5D dip. Reclaim of 3-day high (26.34) confirms resumption."
+    }
+  ],
+  "learning": {
+    "timestamp": "2026-12-27T12:34:57.677474+00:00",
+    "profile": "apac_americas_mena",
+    "graded_signals_count": 0,
+    "cumulative_signals_evaluated": 0,
+    "intraday_hit_rate": null,
+    "longterm_hit_rate": null,
+    "avg_realized_r": null,
+    "avg_winner_mae_r": null,
+    "avg_loser_mfe_r": null,
+    "intraday_model_auc": 0.505,
+    "intraday_model_brier": 0.2641,
+    "longterm_model_auc": 0.4467,
+    "longterm_model_brier": 0.3095,
+    "drift_psi": 0.5523,
+    "mistake_counts": {},
+    "factor_ics": {},
+    "drift_warning": "Elevated feature/regime drift detected (PSI=0.55 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+    "daily_lessons": [
+      "Elevated feature/regime drift detected (PSI=0.55 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+      "Intraday Purged CV Meta-Model: AUC=0.505, Brier=0.264, Winner MAE(p85)=0.535R.",
+      "Long-Term Purged CV Meta-Model: AUC=0.447, Brier=0.309, Winner MAE(p85)=0.729R.",
+      "Cold-start initialized: live ticket journal seeded today; outcome grading and Type A\u2013D mistake attribution activate automatically as trading sessions elapse."
+    ],
+    "recent_mistakes": [],
+    "adaptive_params": {
+      "intraday_weights": {
+        "vwap_structure": 0.22,
+        "orb_breakout": 0.2,
+        "liquidity_sweep": 0.16,
+        "ema_momentum": 0.16,
+        "rvol_confirmation": 0.12,
+        "htf_alignment": 0.09,
+        "news_catalyst": 0.05
+      },
+      "longterm_weights": {
+        "trend_template": 0.24,
+        "momentum_12_1": 0.2,
+        "relative_strength": 0.22,
+        "base_vcp_quality": 0.14,
+        "risk_stability": 0.12,
+        "news_catalyst": 0.08
+      },
+      "intraday_atr_stop_mult": 1.31,
+      "longterm_atr_stop_mult": 1.86,
+      "kelly_scale": 0.22,
+      "min_rvol_gate": 1.15,
+      "min_feasibility_gate": 72.0,
+      "circuit_breaker_active": false,
+      "circuit_breaker_reason": null
+    }
+  },
+  "all_intraday": [
+    {
+      "timestamp": "2026-12-27T12:35:01.532295+00:00",
+      "symbol": "000660.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 81.4,
+      "meta_probability": 0.5796,
+      "expected_r_net": 0.474,
+      "current_price": 1178000.0,
+      "entry_zone": [
+        1176551.39,
+        1179086.45
+      ],
+      "stop_loss": 1187488.37,
+      "target_1": 1164241.86,
+      "target_2": 1154753.49,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0801,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.7053,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.029,
+        "rvol_confirmation": -0.6921,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1190000.00",
+        "Price vs VWAP (1183675.06): -0.90\u03c3 | EMA9/21 bullish | RSI(14)=46.4",
+        "RVOL=1.82x | Intraday ATR=7243.03 (0.61%) | Net Expected R=+0.47R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1176551.39, 1179086.45] before fill",
+        "Hard exit immediately if price touches stop-loss 1187488.37 (1R = 9488.37)",
+        "Move stop to breakeven (1178000.00) after booking 50% at Target 1 (1164241.86)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.24R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.729033+00:00",
+      "symbol": "2330.TW",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 51.8,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.221,
+      "current_price": 2120.0,
+      "entry_zone": [
+        2115.76,
+        2124.24
+      ],
+      "stop_loss": 2105.58,
+      "target_1": 2141.63,
+      "target_2": 2156.05,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4547,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2564,
+        "rvol_confirmation": -0.0757,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (2117.28): +0.34\u03c3 | EMA9/21 bullish | RSI(14)=52.1",
+        "RVOL=0.74x | Intraday ATR=11.01 (0.52%) | Net Expected R=+0.22R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2115.76, 2124.24] before fill",
+        "Hard exit immediately if price touches stop-loss 2105.58 (1R = 14.42)",
+        "Move stop to breakeven (2120.00) after booking 50% at Target 1 (2141.63)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.28R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.033799+00:00",
+      "symbol": "SHOP.TO",
+      "sector": "Canada",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 54.7,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.217,
+      "current_price": 257.88,
+      "entry_zone": [
+        257.36,
+        258.4
+      ],
+      "stop_loss": 256.15,
+      "target_1": 260.48,
+      "target_2": 262.21,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.4662,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.1632,
+        "rvol_confirmation": -0.4877,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (259.94): -1.55\u03c3 | EMA9/21 bullish | RSI(14)=47.7",
+        "RVOL=1.53x | Intraday ATR=1.32 (0.51%) | Net Expected R=+0.22R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [257.36, 258.40] before fill",
+        "Hard exit immediately if price touches stop-loss 256.15 (1R = 1.73)",
+        "Move stop to breakeven (257.88) after booking 50% at Target 1 (260.48)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.28R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.314042+00:00",
+      "symbol": "005930.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 56.2,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.2,
+      "current_price": 183700.0,
+      "entry_zone": [
+        183332.6,
+        184067.4
+      ],
+      "stop_loss": 182535.58,
+      "target_1": 185446.63,
+      "target_2": 186611.05,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.5456,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": -0.7,
+        "ema_momentum": 0.396,
+        "rvol_confirmation": 0.7548,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (183373.43): +0.55\u03c3 | EMA9/21 bullish | RSI(14)=54.6",
+        "RVOL=1.91x | Intraday ATR=888.87 (0.48%) | Net Expected R=+0.20R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [183332.60, 184067.40] before fill",
+        "Hard exit immediately if price touches stop-loss 182535.58 (1R = 1164.42)",
+        "Move stop to breakeven (183700.00) after booking 50% at Target 1 (185446.63)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.30R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.305338+00:00",
+      "symbol": "CBA.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 67.9,
+      "meta_probability": 0.5731,
+      "expected_r_net": 0.113,
+      "current_price": 161.1,
+      "entry_zone": [
+        161.02,
+        161.16
+      ],
+      "stop_loss": 161.63,
+      "target_1": 160.33,
+      "target_2": 159.8,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0779,
+      "suggested_position_pct": 10.47,
+      "suggested_quantity": 65,
+      "capital_required": 10471.5,
+      "max_loss_amount": 34.45,
+      "factor_scores": {
+        "vwap_structure": -0.7673,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2604,
+        "rvol_confirmation": -0.4241,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (161.28): -1.04\u03c3 | EMA9/21 bullish | RSI(14)=50.4",
+        "RVOL=1.44x | Intraday ATR=0.41 (0.25%) | Net Expected R=+0.11R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [161.02, 161.16] before fill",
+        "Hard exit immediately if price touches stop-loss 161.63 (1R = 0.53)",
+        "Move stop to breakeven (161.10) after booking 50% at Target 1 (160.33)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.145687+00:00",
+      "symbol": "MELI",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 58.8,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.038,
+      "current_price": 1528.0,
+      "entry_zone": [
+        1524.94,
+        1531.06
+      ],
+      "stop_loss": 1521.72,
+      "target_1": 1537.42,
+      "target_2": 1543.7,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.25,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.3163,
+        "rvol_confirmation": 0.493,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1533.28): -2.61\u03c3 | EMA9/21 bullish | RSI(14)=51.6",
+        "RVOL=1.54x | Intraday ATR=4.80 (0.31%) | Net Expected R=+0.04R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1524.94, 1531.06] before fill",
+        "Hard exit immediately if price touches stop-loss 1521.72 (1R = 6.28)",
+        "Move stop to breakeven (1528.00) after booking 50% at Target 1 (1537.42)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.46R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.345607+00:00",
+      "symbol": "RY.TO",
+      "sector": "Canada",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 68.8,
+      "meta_probability": 0.5456,
+      "expected_r_net": 0.03,
+      "current_price": 262.39,
+      "entry_zone": [
+        262.26,
+        262.49
+      ],
+      "stop_loss": 263.25,
+      "target_1": 261.14,
+      "target_2": 260.28,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.635,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.3437,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (262.58): -0.74\u03c3 | EMA9/21 bullish | RSI(14)=49.9",
+        "RVOL=2.88x | Intraday ATR=0.42 (0.16%) | Net Expected R=+0.03R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [262.26, 262.49] before fill",
+        "Hard exit immediately if price touches stop-loss 263.25 (1R = 0.86)",
+        "Move stop to breakeven (262.39) after booking 50% at Target 1 (261.14)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.619546+00:00",
+      "symbol": "PETR4.SA",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_LONG",
+      "action": "WATCHLIST",
+      "direction": "LONG",
+      "feasibility_score": 71.0,
+      "conviction": 67.1,
+      "meta_probability": 0.5077,
+      "expected_r_net": 0.005,
+      "current_price": 41.04,
+      "entry_zone": [
+        41.02,
+        41.06
+      ],
+      "stop_loss": 40.88,
+      "target_1": 41.27,
+      "target_2": 41.43,
+      "risk_reward_t1": 1.44,
+      "risk_reward_t2": 2.44,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4744,
+        "orb_breakout": 0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.2673,
+        "rvol_confirmation": 0.1216,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakout above 40.41",
+        "Price vs VWAP (40.70): +1.58\u03c3 | EMA9/21 bullish | RSI(14)=57.6",
+        "RVOL=1.02x | Intraday ATR=0.12 (0.29%) | Net Expected R=+0.01R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [41.02, 41.06] before fill",
+        "Hard exit immediately if price touches stop-loss 40.88 (1R = 0.16)",
+        "Move stop to breakeven (41.04) after booking 50% at Target 1 (41.27)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.49R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.927323+00:00",
+      "symbol": "BHP.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 56.1,
+      "meta_probability": 0.5,
+      "expected_r_net": -0.041,
+      "current_price": 58.66,
+      "entry_zone": [
+        58.54,
+        58.78
+      ],
+      "stop_loss": 58.45,
+      "target_1": 58.97,
+      "target_2": 59.18,
+      "risk_reward_t1": 1.48,
+      "risk_reward_t2": 2.48,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.8027,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.4258,
+        "rvol_confirmation": -0.4279,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (58.73): -1.12\u03c3 | EMA9/21 bullish | RSI(14)=53.1",
+        "RVOL=1.45x | Intraday ATR=0.16 (0.27%) | Net Expected R=-0.04R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [58.54, 58.78] before fill",
+        "Hard exit immediately if price touches stop-loss 58.45 (1R = 0.21)",
+        "Move stop to breakeven (58.66) after booking 50% at Target 1 (58.97)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.53R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.905332+00:00",
+      "symbol": "VALE3.SA",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 52.7,
+      "meta_probability": 0.5,
+      "expected_r_net": -0.082,
+      "current_price": 55.1,
+      "entry_zone": [
+        54.99,
+        55.21
+      ],
+      "stop_loss": 54.92,
+      "target_1": 55.37,
+      "target_2": 55.55,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.6577,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.1658,
+        "rvol_confirmation": -0.1973,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (55.01): +0.79\u03c3 | EMA9/21 bullish | RSI(14)=55.7",
+        "RVOL=0.57x | Intraday ATR=0.13 (0.24%) | Net Expected R=-0.08R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [54.99, 55.21] before fill",
+        "Hard exit immediately if price touches stop-loss 54.92 (1R = 0.18)",
+        "Move stop to breakeven (55.10) after booking 50% at Target 1 (55.37)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.458408+00:00",
+      "symbol": "2222.SR",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "intraday",
+      "setup_archetype": "VWAP_REJECTION_SHORT",
+      "action": "AVOID",
+      "direction": "SHORT",
+      "feasibility_score": 58.0,
+      "conviction": 71.9,
+      "meta_probability": 0.5638,
+      "expected_r_net": 0.107,
+      "current_price": 26.08,
+      "entry_zone": [
+        26.07,
+        26.09
+      ],
+      "stop_loss": 26.17,
+      "target_1": 25.95,
+      "target_2": 25.86,
+      "risk_reward_t1": 1.44,
+      "risk_reward_t2": 2.44,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0746,
+      "suggested_position_pct": 10.48,
+      "suggested_quantity": 402,
+      "capital_required": 10484.16,
+      "max_loss_amount": 36.18,
+      "factor_scores": {
+        "vwap_structure": -0.8543,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.304,
+        "rvol_confirmation": 0.2588,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 26.10",
+        "Price vs VWAP (26.11): -1.23\u03c3 | EMA9/21 bearish | RSI(14)=38.4",
+        "RVOL=0.49x | Intraday ATR=0.05 (0.20%) | Net Expected R=+0.11R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [26.07, 26.09] before fill",
+        "Hard exit immediately if price touches stop-loss 26.17 (1R = 0.09)",
+        "Move stop to breakeven (26.08) after booking 50% at Target 1 (25.95)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.55R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.890994+00:00",
+      "symbol": "CSL.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKOUT",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 84.0,
+      "conviction": 80.5,
+      "meta_probability": 0.5197,
+      "expected_r_net": -0.051,
+      "current_price": 199.85,
+      "entry_zone": [
+        199.78,
+        199.95
+      ],
+      "stop_loss": 199.2,
+      "target_1": 200.79,
+      "target_2": 201.44,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.947,
+        "orb_breakout": 0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.4467,
+        "rvol_confirmation": 0.2942,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakout above 199.76",
+        "Price vs VWAP (199.48): +1.44\u03c3 | EMA9/21 bullish | RSI(14)=61.3",
+        "RVOL=1.26x | Intraday ATR=0.46 (0.23%) | Net Expected R=-0.05R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [199.78, 199.95] before fill",
+        "Hard exit immediately if price touches stop-loss 199.20 (1R = 0.65)",
+        "Move stop to breakeven (199.85) after booking 50% at Target 1 (200.79)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:03.516882+00:00",
+      "symbol": "D05.SI",
+      "sector": "Australia & Singapore",
+      "horizon": "intraday",
+      "setup_archetype": "VWAP_RECLAIM_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 76.0,
+      "conviction": 59.2,
+      "meta_probability": 0.4351,
+      "expected_r_net": -0.297,
+      "current_price": 61.13,
+      "entry_zone": [
+        61.11,
+        61.16
+      ],
+      "stop_loss": 60.93,
+      "target_1": 61.42,
+      "target_2": 61.62,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.6026,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.4799,
+        "rvol_confirmation": 0.4504,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (61.08): +0.67\u03c3 | EMA9/21 bullish | RSI(14)=60.4",
+        "RVOL=1.48x | Intraday ATR=0.12 (0.20%) | Net Expected R=-0.30R"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [61.11, 61.16] before fill",
+        "Hard exit immediately if price touches stop-loss 60.93 (1R = 0.20)",
+        "Move stop to breakeven (61.13) after booking 50% at Target 1 (61.42)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.58R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ],
+  "all_longterm": [
+    {
+      "timestamp": "2026-12-27T12:35:03.240266+00:00",
+      "symbol": "CSL.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 94.0,
+      "conviction": 86.0,
+      "meta_probability": 0.6112,
+      "expected_r_net": 1.266,
+      "current_price": 199.85,
+      "entry_zone": [
+        197.64,
+        201.65
+      ],
+      "stop_loss": 192.39,
+      "target_1": 214.77,
+      "target_2": 225.96,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1042,
+      "suggested_position_pct": 10.39,
+      "suggested_quantity": 52,
+      "capital_required": 10392.2,
+      "max_loss_amount": 387.92,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.5488,
+        "relative_strength": 0.3534,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.1821,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=199.30, SMA200=151.69)",
+        "Momentum 12-1M=+24.1% | 60D RS vs Benchmark=+14.0% | Sector: WEAKENING",
+        "Base VCP contraction=0.48 | Dist to 52W High=-4.3% | Net Expected R=+1.27R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [197.64, 201.65]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 192.39 (1R = 7.46)",
+        "Book 40\u201350% at Target 1 (214.77) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (36.6%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.227793+00:00",
+      "symbol": "SHOP.TO",
+      "sector": "Canada",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 84.6,
+      "meta_probability": 0.596,
+      "expected_r_net": 1.247,
+      "current_price": 257.88,
+      "entry_zone": [
+        251.53,
+        263.08
+      ],
+      "stop_loss": 236.4,
+      "target_1": 300.84,
+      "target_2": 333.06,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0997,
+      "suggested_position_pct": 8.25,
+      "suggested_quantity": 32,
+      "capital_required": 8252.16,
+      "max_loss_amount": 687.36,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": -0.1222,
+        "relative_strength": 0.9249,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.1688,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=219.11, SMA200=187.80)",
+        "Momentum 12-1M=-18.3% | 60D RS vs Benchmark=+24.9% | Sector: LEADING",
+        "Base VCP contraction=0.61 | Dist to 52W High=+0.0% | Net Expected R=+1.25R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [251.53, 263.08]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 236.40 (1R = 21.48)",
+        "Book 40\u201350% at Target 1 (300.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Stretched 14.3% above 20DMA \u2014 stagger entry or await pullback",
+        "Elevated annualized volatility (48.6%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.208074+00:00",
+      "symbol": "BHP.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 80.0,
+      "conviction": 64.9,
+      "meta_probability": 0.4379,
+      "expected_r_net": 0.576,
+      "current_price": 58.66,
+      "entry_zone": [
+        58.01,
+        59.19
+      ],
+      "stop_loss": 57.06,
+      "target_1": 61.86,
+      "target_2": 64.26,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0526,
+      "suggested_position_pct": 10.44,
+      "suggested_quantity": 178,
+      "capital_required": 10441.48,
+      "max_loss_amount": 284.8,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": 0.3936,
+        "relative_strength": 0.039,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=56.78, SMA200=58.09)",
+        "Momentum 12-1M=+23.6% | 60D RS vs Benchmark=-4.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.44 | Dist to 52W High=-11.4% | Net Expected R=+0.58R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [58.01, 59.19]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 57.06 (1R = 1.60)",
+        "Book 40\u201350% at Target 1 (61.86) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.590125+00:00",
+      "symbol": "2222.SR",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 82.0,
+      "conviction": 68.3,
+      "meta_probability": 0.3758,
+      "expected_r_net": 0.234,
+      "current_price": 26.08,
+      "entry_zone": [
+        25.94,
+        26.2
+      ],
+      "stop_loss": 25.73,
+      "target_1": 26.78,
+      "target_2": 27.3,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.49,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.034,
+      "suggested_position_pct": 10.48,
+      "suggested_quantity": 402,
+      "capital_required": 10484.16,
+      "max_loss_amount": 140.7,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.3523,
+        "relative_strength": 0.107,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=26.10, SMA200=25.98)",
+        "Momentum 12-1M=+16.5% | 60D RS vs Benchmark=+4.5% | Sector: LAGGING",
+        "Base VCP contraction=0.43 | Dist to 52W High=-3.3% | Net Expected R=+0.23R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [25.94, 26.20]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 25.73 (1R = 0.35)",
+        "Book 40\u201350% at Target 1 (26.78) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.816021+00:00",
+      "symbol": "PETR4.SA",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 70.0,
+      "conviction": 49.9,
+      "meta_probability": 0.5243,
+      "expected_r_net": 0.955,
+      "current_price": 41.04,
+      "entry_zone": [
+        40.4,
+        41.57
+      ],
+      "stop_loss": 38.86,
+      "target_1": 45.4,
+      "target_2": 48.67,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.6482,
+        "relative_strength": -0.173,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.6431,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=44.04, SMA200=41.64)",
+        "Momentum 12-1M=+44.7% | 60D RS vs Benchmark=-9.5% | Sector: LAGGING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-27.1% | Net Expected R=+0.95R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [40.40, 41.57]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 38.86 (1R = 2.18)",
+        "Book 40\u201350% at Target 1 (45.40) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.833234+00:00",
+      "symbol": "2330.TW",
+      "sector": "South Korea & Taiwan",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 81.0,
+      "conviction": 44.8,
+      "meta_probability": 0.4443,
+      "expected_r_net": 0.659,
+      "current_price": 2120.0,
+      "entry_zone": [
+        2077.88,
+        2154.46
+      ],
+      "stop_loss": 1977.57,
+      "target_1": 2404.86,
+      "target_2": 2618.51,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.6183,
+        "relative_strength": -0.4515,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.4216,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=2224.35, SMA200=2252.30)",
+        "Momentum 12-1M=+44.6% | 60D RS vs Benchmark=-14.1% | Sector: IMPROVING",
+        "Base VCP contraction=0.56 | Dist to 52W High=-17.7% | Net Expected R=+0.66R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2077.88, 2154.46]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1977.57 (1R = 142.43)",
+        "Book 40\u201350% at Target 1 (2404.86) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (43.9%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.431888+00:00",
+      "symbol": "005930.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 81.0,
+      "conviction": 35.6,
+      "meta_probability": 0.4156,
+      "expected_r_net": 0.561,
+      "current_price": 183700.0,
+      "entry_zone": [
+        178668.95,
+        187816.31
+      ],
+      "stop_loss": 166685.91,
+      "target_1": 217728.18,
+      "target_2": 243249.32,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.6667,
+        "momentum_12_1": 0.6871,
+        "relative_strength": -0.7064,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.0454,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 1/6 checks passed (SMA50=196860.00, SMA200=238966.75)",
+        "Momentum 12-1M=+60.8% | 60D RS vs Benchmark=-32.6% | Sector: IMPROVING",
+        "Base VCP contraction=0.31 | Dist to 52W High=-48.4% | Net Expected R=+0.56R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [178668.95, 187816.31]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 166685.91 (1R = 17014.09)",
+        "Book 40\u201350% at Target 1 (217728.18) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (53.2%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:04.499418+00:00",
+      "symbol": "RY.TO",
+      "sector": "Canada",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 74.0,
+      "conviction": 51.8,
+      "meta_probability": 0.4318,
+      "expected_r_net": 0.559,
+      "current_price": 262.39,
+      "entry_zone": [
+        260.12,
+        264.25
+      ],
+      "stop_loss": 254.72,
+      "target_1": 277.73,
+      "target_2": 289.24,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.0,
+        "momentum_12_1": 0.285,
+        "relative_strength": -0.2559,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 3/6 checks passed (SMA50=273.93, SMA200=268.47)",
+        "Momentum 12-1M=+18.1% | 60D RS vs Benchmark=-3.1% | Sector: LEADING",
+        "Base VCP contraction=0.25 | Dist to 52W High=-13.1% | Net Expected R=+0.56R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [260.12, 264.25]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 254.72 (1R = 7.67)",
+        "Book 40\u201350% at Target 1 (277.73) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:01.666243+00:00",
+      "symbol": "000660.KS",
+      "sector": "South Korea & Taiwan",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 81.0,
+      "conviction": 34.1,
+      "meta_probability": 0.3793,
+      "expected_r_net": 0.426,
+      "current_price": 1178000.0,
+      "entry_zone": [
+        1134214.35,
+        1213824.62
+      ],
+      "stop_loss": 1048420.0,
+      "target_1": 1437160.0,
+      "target_2": 1631530.0,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.6667,
+        "momentum_12_1": 0.8454,
+        "relative_strength": -0.5888,
+        "base_vcp_quality": -0.5,
+        "risk_stability": -0.415,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 1/6 checks passed (SMA50=1221070.43, SMA200=1535892.96)",
+        "Momentum 12-1M=+80.8% | 60D RS vs Benchmark=-32.0% | Sector: IMPROVING",
+        "Base VCP contraction=0.36 | Dist to 52W High=-58.9% | Net Expected R=+0.43R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1134214.35, 1213824.62]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1048420.00 (1R = 129580.00)",
+        "Book 40\u201350% at Target 1 (1437160.00) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (72.7%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:03.878701+00:00",
+      "symbol": "D05.SI",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 75.0,
+      "conviction": 45.0,
+      "meta_probability": 0.3907,
+      "expected_r_net": 0.418,
+      "current_price": 61.13,
+      "entry_zone": [
+        60.49,
+        61.65
+      ],
+      "stop_loss": 58.97,
+      "target_1": 65.45,
+      "target_2": 68.69,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.0,
+        "momentum_12_1": 0.2159,
+        "relative_strength": -0.6965,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 3/6 checks passed (SMA50=67.56, SMA200=66.37)",
+        "Momentum 12-1M=+22.1% | 60D RS vs Benchmark=-20.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.34 | Dist to 52W High=-21.4% | Net Expected R=+0.42R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [60.49, 61.65]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 58.97 (1R = 2.16)",
+        "Book 40\u201350% at Target 1 (65.45) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:02.666949+00:00",
+      "symbol": "CBA.AX",
+      "sector": "Australia & Singapore",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 75.0,
+      "conviction": 44.6,
+      "meta_probability": 0.3765,
+      "expected_r_net": 0.368,
+      "current_price": 161.1,
+      "entry_zone": [
+        159.33,
+        162.55
+      ],
+      "stop_loss": 155.1,
+      "target_1": 173.1,
+      "target_2": 182.1,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.2395,
+        "relative_strength": 0.0795,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7925,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=166.26, SMA200=164.22)",
+        "Momentum 12-1M=+9.1% | 60D RS vs Benchmark=+6.4% | Sector: WEAKENING",
+        "Base VCP contraction=0.60 | Dist to 52W High=-10.7% | Net Expected R=+0.37R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [159.33, 162.55]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 155.10 (1R = 6.00)",
+        "Book 40\u201350% at Target 1 (173.10) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.360061+00:00",
+      "symbol": "MELI",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 70.0,
+      "conviction": 26.7,
+      "meta_probability": 0.4791,
+      "expected_r_net": 0.786,
+      "current_price": 1529.8,
+      "entry_zone": [
+        1503.36,
+        1551.43
+      ],
+      "stop_loss": 1440.38,
+      "target_1": 1708.64,
+      "target_2": 1842.77,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.5738,
+        "relative_strength": -0.2689,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.4802,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=1555.95, SMA200=1720.20)",
+        "Momentum 12-1M=-27.3% | 60D RS vs Benchmark=-8.9% | Sector: LAGGING",
+        "Base VCP contraction=0.42 | Dist to 52W High=-33.3% | Net Expected R=+0.79R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1503.36, 1551.43]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1440.38 (1R = 89.42)",
+        "Book 40\u201350% at Target 1 (1708.64) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T12:35:05.034103+00:00",
+      "symbol": "VALE3.SA",
+      "sector": "Brazil, LatAm & Saudi Arabia",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 70.0,
+      "conviction": 18.8,
+      "meta_probability": 0.358,
+      "expected_r_net": 0.294,
+      "current_price": 55.1,
+      "entry_zone": [
+        54.29,
+        55.76
+      ],
+      "stop_loss": 53.12,
+      "target_1": 59.06,
+      "target_2": 62.03,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.5268,
+        "relative_strength": -0.6729,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.6617,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=60.27, SMA200=72.53)",
+        "Momentum 12-1M=-18.1% | 60D RS vs Benchmark=-22.1% | Sector: LAGGING",
+        "Base VCP contraction=0.40 | Dist to 52W High=-37.1% | Net Expected R=+0.29R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [54.29, 55.76]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 53.12 (1R = 1.98)",
+        "Book 40\u201350% at Target 1 (59.06) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    }
+  ]
+}

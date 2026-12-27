@@ -179,3 +179,74 @@ class YahooMarketProvider(MarketDataProvider):
                 except Exception:
                     continue
         return results
+
+
+def search_global_symbols(query: str, max_results: int = 10, timeout: int = 8) -> list[dict[str, str]]:
+    """Search EVERY public stock, ETF, index, crypto, commodity, or forex pair worldwide via Yahoo Finance."""
+    q = query.strip()
+    if not q:
+        return []
+    resp = requests.get(
+        "https://query2.finance.yahoo.com/v1/finance/search",
+        params={"q": q, "quotesCount": max_results, "newsCount": 0},
+        headers=_HEADERS,
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    quotes = resp.json().get("quotes") or []
+    allowed_types = {"EQUITY", "ETF", "CRYPTOCURRENCY", "FUTURE", "CURRENCY", "INDEX"}
+    out: list[dict[str, str]] = []
+    for item in quotes:
+        sym = item.get("symbol")
+        qtype = (item.get("quoteType") or "").upper()
+        if not sym or (qtype and qtype not in allowed_types):
+            continue
+        out.append(
+            {
+                "symbol": sym,
+                "name": item.get("shortname") or item.get("longname") or sym,
+                "exchange": item.get("exchDisp") or item.get("exchange") or "Global Market",
+                "type": qtype or "EQUITY",
+            }
+        )
+    return out
+
+
+def fetch_symbol_metadata(symbol: str, timeout: int = 8) -> dict[str, str]:
+    """Fetch exact currency, exchange, and full name metadata for any global ticker."""
+    resp = requests.get(
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
+        params={"range": "5d", "interval": "1d", "includePrePost": "false"},
+        headers=_HEADERS,
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    meta = resp.json().get("chart", {}).get("result", [{}])[0].get("meta", {})
+    currency = meta.get("currency") or "USD"
+    currency_map = {
+        "INR": "₹",
+        "USD": "$",
+        "EUR": "€",
+        "GBP": "£",
+        "GBp": "p",
+        "JPY": "¥",
+        "HKD": "HK$",
+        "KRW": "₩",
+        "TWD": "NT$",
+        "AUD": "A$",
+        "CAD": "C$",
+        "SGD": "S$",
+        "BRL": "R$",
+        "SAR": "SAR ",
+        "CHF": "CHF ",
+        "DKK": "kr ",
+        "CNY": "¥",
+    }
+    return {
+        "symbol": symbol,
+        "name": meta.get("longName") or meta.get("shortName") or symbol,
+        "exchange": meta.get("fullExchangeName") or meta.get("exchangeName") or "Global Market",
+        "currency": currency,
+        "currency_symbol": currency_map.get(currency, f"{currency} "),
+        "timezone": meta.get("exchangeTimezoneName") or "UTC",
+    }

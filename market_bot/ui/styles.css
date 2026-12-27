@@ -373,7 +373,64 @@ body {
 }
 
 .picker-search {
-  width: min(320px, 100%);
+  width: min(460px, 100%);
+}
+
+.global-search-wrap {
+  position: relative;
+  width: min(460px, 100%);
+}
+
+.global-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #0d1527;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.gd-section {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  padding: 8px 12px 4px;
+  border-top: 1px solid var(--border);
+}
+
+.gd-section:first-child {
+  border-top: none;
+}
+
+.gd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.gd-row:hover {
+  background: #162646;
+}
+
+.gd-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.gd-sub {
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .filter-pills {

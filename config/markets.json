@@ -2,63 +2,127 @@
   "default_profile": "india_nse",
   "profiles": {
     "india_nse": {
-      "name": "India NSE (Liquid Large & Mid Cap)",
+      "name": "India (NSE)",
       "currency": "INR",
       "currency_symbol": "₹",
       "timezone": "Asia/Kolkata",
       "benchmark": "^NSEI",
       "volatility_index": "^INDIAVIX",
-      "cost_model": {
-        "intraday_roundtrip_bps": 12.0,
-        "delivery_roundtrip_bps": 28.0,
-        "slippage_bps": 6.0
-      },
+      "cost_model": { "intraday_roundtrip_bps": 12.0, "delivery_roundtrip_bps": 28.0, "slippage_bps": 6.0 },
       "sectors": {
         "Index & Broad Market": ["^NSEI", "^NSEBANK", "NIFTYBEES.NS"],
-        "IT & Technology": ["TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS"],
-        "Banking & Financials": ["HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "KOTAKBANK.NS", "BAJFINANCE.NS"],
-        "Energy & Industrials": ["RELIANCE.NS", "LT.NS", "NTPC.NS", "ONGC.NS"],
-        "Auto & Consumer": ["TATAMOTORS.NS", "M&M.NS", "MARUTI.NS", "ITC.NS", "HINDUNILVR.NS"],
+        "IT & Technology": ["TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS", "BHARTIARTL.NS"],
+        "Banking & Financials": ["HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "KOTAKBANK.NS", "AXISBANK.NS", "BAJFINANCE.NS"],
+        "Energy & Industrials": ["RELIANCE.NS", "LT.NS", "NTPC.NS", "ONGC.NS", "ADANIENT.NS"],
+        "Auto, Retail & Consumer": ["M&M.NS", "MARUTI.NS", "ITC.NS", "HINDUNILVR.NS", "TITAN.NS", "TRENT.NS", "ETERNAL.NS"],
         "Pharma & Healthcare": ["SUNPHARMA.NS", "CIPLA.NS", "DRREDDY.NS"],
-        "Metals & Commodities": ["TATASTEEL.NS", "HINDALCO.NS", "GOLDBEES.NS"]
+        "Metals & Gold": ["TATASTEEL.NS", "HINDALCO.NS", "GOLDBEES.NS"]
       }
     },
     "us_markets": {
-      "name": "US Equities & Macro ETFs",
+      "name": "United States (NYSE / NASDAQ)",
       "currency": "USD",
       "currency_symbol": "$",
       "timezone": "America/New_York",
       "benchmark": "SPY",
       "volatility_index": "^VIX",
-      "cost_model": {
-        "intraday_roundtrip_bps": 6.0,
-        "delivery_roundtrip_bps": 6.0,
-        "slippage_bps": 4.0
-      },
+      "cost_model": { "intraday_roundtrip_bps": 6.0, "delivery_roundtrip_bps": 6.0, "slippage_bps": 4.0 },
       "sectors": {
-        "Broad Market & Macro": ["SPY", "QQQ", "IWM", "GLD", "TLT"],
-        "Technology & AI": ["NVDA", "MSFT", "AAPL", "GOOGL", "META", "AMZN"],
-        "Financials": ["JPM", "GS", "V"],
+        "Broad Market & Bonds": ["SPY", "QQQ", "IWM", "GLD", "TLT"],
+        "Big Tech & AI": ["NVDA", "MSFT", "AAPL", "GOOGL", "META", "AMZN", "TSLA", "AMD", "NFLX"],
+        "Finance & Payments": ["JPM", "GS", "V", "BRK-B"],
+        "Consumer & Retail": ["WMT", "COST", "KO", "DIS"],
         "Energy & Industrials": ["XOM", "CAT", "GE"],
-        "Healthcare": ["UNH", "LLY"]
+        "Healthcare": ["UNH", "LLY", "JNJ"]
       }
     },
-    "global_multi_asset": {
-      "name": "Global Multi-Asset (India + US + Commodities)",
-      "currency": "INR",
-      "currency_symbol": "₹",
-      "timezone": "Asia/Kolkata",
-      "benchmark": "^NSEI",
-      "volatility_index": "^INDIAVIX",
-      "cost_model": {
-        "intraday_roundtrip_bps": 12.0,
-        "delivery_roundtrip_bps": 25.0,
-        "slippage_bps": 6.0
-      },
+    "uk_lse": {
+      "name": "United Kingdom (London LSE)",
+      "currency": "GBP",
+      "currency_symbol": "£",
+      "timezone": "Europe/London",
+      "benchmark": "^FTSE",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 10.0, "delivery_roundtrip_bps": 55.0, "slippage_bps": 6.0 },
       "sectors": {
-        "India Core": ["RELIANCE.NS", "HDFCBANK.NS", "ICICIBANK.NS", "TCS.NS", "INFY.NS", "LT.NS", "SBIN.NS", "SUNPHARMA.NS"],
-        "US Tech & Index": ["SPY", "QQQ", "NVDA", "MSFT", "AAPL", "GOOGL"],
-        "Commodities & Hedges": ["GC=F", "SI=F", "CL=F", "GOLDBEES.NS"]
+        "UK Market Index": ["^FTSE", "ISF.L"],
+        "Energy & Mining": ["SHEL.L", "BP.L", "RIO.L"],
+        "Banking & Finance": ["HSBA.L", "BARC.L", "LLOY.L"],
+        "Healthcare & Pharma": ["AZN.L", "GSK.L"],
+        "Industrials & Consumer": ["RR.L", "ULVR.L", "DGE.L", "VOD.L"]
+      }
+    },
+    "europe": {
+      "name": "Europe (DE / FR / NL / CH / DK / IT / ES)",
+      "currency": "EUR",
+      "currency_symbol": "€",
+      "timezone": "Europe/Berlin",
+      "benchmark": "^GDAXI",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 10.0, "delivery_roundtrip_bps": 22.0, "slippage_bps": 6.0 },
+      "sectors": {
+        "European Tech & Industry": ["^GDAXI", "ASML.AS", "SAP.DE", "SIE.DE", "AIR.PA"],
+        "Luxury & Auto": ["MC.PA", "OR.PA", "RACE.MI", "ITX.MC"],
+        "Healthcare & Consumer": ["NOVO-B.CO", "NESN.SW", "NOVN.SW"],
+        "Finance & Energy": ["ALV.DE", "SAN.MC", "TTE.PA"]
+      }
+    },
+    "japan": {
+      "name": "Japan (Tokyo TSE)",
+      "currency": "JPY",
+      "currency_symbol": "¥",
+      "timezone": "Asia/Tokyo",
+      "benchmark": "^N225",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 8.0, "delivery_roundtrip_bps": 12.0, "slippage_bps": 6.0 },
+      "sectors": {
+        "Japan Index": ["^N225"],
+        "Autos & Industrials": ["7203.T", "7267.T", "6501.T"],
+        "Tech, Chips & Gaming": ["6758.T", "7974.T", "8035.T", "6861.T", "9984.T"],
+        "Banking & Retail": ["8306.T", "9983.T"]
+      }
+    },
+    "china_hk": {
+      "name": "China & Hong Kong (HKEX)",
+      "currency": "HKD",
+      "currency_symbol": "HK$",
+      "timezone": "Asia/Hong_Kong",
+      "benchmark": "^HSI",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 16.0, "delivery_roundtrip_bps": 28.0, "slippage_bps": 7.0 },
+      "sectors": {
+        "Hong Kong Index": ["^HSI", "2800.HK"],
+        "Tech & Internet": ["0700.HK", "9988.HK", "3690.HK", "1810.HK", "9618.HK"],
+        "EVs, Finance & Telecom": ["1211.HK", "0005.HK", "2318.HK", "0941.HK"]
+      }
+    },
+    "apac_americas_mena": {
+      "name": "Asia-Pacific, Canada, LatAm & Middle East",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "timezone": "UTC",
+      "benchmark": "SPY",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 12.0, "delivery_roundtrip_bps": 20.0, "slippage_bps": 7.0 },
+      "sectors": {
+        "South Korea & Taiwan": ["005930.KS", "000660.KS", "2330.TW"],
+        "Australia & Singapore": ["BHP.AX", "CBA.AX", "CSL.AX", "D05.SI"],
+        "Canada": ["SHOP.TO", "RY.TO"],
+        "Brazil, LatAm & Saudi Arabia": ["PETR4.SA", "VALE3.SA", "MELI", "2222.SR"]
+      }
+    },
+    "crypto_commodities_fx": {
+      "name": "Crypto, Gold, Commodities & Forex",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "timezone": "UTC",
+      "benchmark": "BTC-USD",
+      "volatility_index": "",
+      "cost_model": { "intraday_roundtrip_bps": 14.0, "delivery_roundtrip_bps": 14.0, "slippage_bps": 8.0 },
+      "sectors": {
+        "Major Cryptocurrencies": ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "BNB-USD", "DOGE-USD"],
+        "Precious Metals & Energy": ["GC=F", "SI=F", "CL=F", "NG=F", "HG=F"],
+        "Major Currencies (Forex)": ["EURUSD=X", "GBPUSD=X", "USDJPY=X", "USDINR=X"]
       }
     }
   },
@@ -67,6 +131,6 @@
     "max_daily_loss_pct": 2.5,
     "min_risk_reward_ratio": 1.6,
     "max_single_position_pct": 15.0,
-    "default_capital": 1000000.0
+    "default_capital": 100000.0
   }
 }
