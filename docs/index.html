@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradeGuide — Simple Plain-English Trade Planner</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean, Simple Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark">TG</div>
+        <div>
+          <div class="brand-title">TradeGuide <span class="brand-sub">Simple Company Trade Planner</span></div>
+          <div class="regime-strip" id="regimeStrip">Loading today's market mood...</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="field-inline">
+          <span>Market</span>
+          <select id="profileSelect"></select>
+        </label>
+        <label class="field-inline">
+          <span>My Total Budget</span>
+          <input id="capitalInput" type="number" min="1000" step="10000" value="1000000" />
+        </label>
+        <label class="field-inline">
+          <span>Max Risk / Trade</span>
+          <select id="riskPctInput">
+            <option value="0.5">0.5% (Extra Safe)</option>
+            <option value="1.0" selected>1.0% (Balanced)</option>
+            <option value="1.5">1.5% (Moderate)</option>
+            <option value="2.0">2.0% (Active)</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span>Trade Timeframe</span>
+          <select id="horizonToggle">
+            <option value="longterm" selected>Long-Term (Hold Weeks/Months)</option>
+            <option value="intraday">Same-Day (Close Today)</option>
+            <option value="all">Both (Same-Day + Long-Term)</option>
+          </select>
+        </label>
+        <button id="refreshBtn" class="btn btn-primary">
+          <span class="btn-dot"></span> Refresh Data
+        </button>
+      </div>
+    </header>
+
+    <!-- Plain-English Navigation Tabs -->
+    <nav class="tabbar" role="tablist">
+      <button class="tab active" data-tab="desk">Pick a Company <span class="tab-count" id="readyCountBadge">0</span></button>
+      <button class="tab" data-tab="sectors">Best Industries Right Now</button>
+      <button class="tab" data-tab="radar">Coming Soon (Watchlist) <span class="tab-count" id="radarCountBadge">0</span></button>
+      <button class="tab" data-tab="journal">My Trades &amp; Daily Learning <span class="tab-count" id="openExecBadge">0</span></button>
+      <button class="tab" data-tab="backtest">Past Results Proof</button>
+      <div class="tabbar-right">
+        <span id="lastUpdatedMeta" class="meta-pill">Updated: --</span>
+      </div>
+    </nav>
+
+    <!-- Caution Notice (only shown when market conditions shift sharply) -->
+    <div id="alertBanner" class="alert-banner hidden"></div>
+
+    <!-- TAB 1: PICK A COMPANY (SIMPLE PLAIN-ENGLISH ACTION PLAN) -->
+    <section id="tab-desk" class="tab-panel active">
+      <div class="kpi-row" id="deskKpis"></div>
+
+      <div class="desk-split">
+        <!-- Left: Simple Company Selector -->
+        <aside class="queue-pane">
+          <div class="pane-header">
+            <h2>Select Any Company</h2>
+            <input id="symbolSearch" class="search-input" type="search" placeholder="Type a company name (e.g., HDFC, TCS, Apple)..." />
+          </div>
+          <div class="filter-pills" id="queueFilters">
+            <button class="pill active" data-filter="ready">Best Picks Now</button>
+            <button class="pill" data-filter="all">All Companies</button>
+          </div>
+          <div id="ticketQueue" class="ticket-list"></div>
+        </aside>
+
+        <!-- Right: Pure Plain-English Trade Plan -->
+        <main class="workbench-pane" id="workbenchPane">
+          <div class="empty-state">Click any company on the left to see exactly when to enter, when to sell for profit, and how much you could make.</div>
+        </main>
+      </div>
+    </section>
+
+    <!-- TAB 2: BEST INDUSTRIES RIGHT NOW -->
+    <section id="tab-sectors" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Where Money Is Flowing Today</h3>
+              <p class="muted">Focus on green (Strong &amp; Leading) and blue (Turning Strong) industries. Avoid red (Weak) industries.</p>
+            </div>
+          </div>
+          <canvas id="rrgCanvas" width="640" height="380" class="chart-canvas"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Today's Simple Market Guide</h3>
+              <p class="muted">Plain-English summary of whether the overall market is healthy or risky right now.</p>
+            </div>
+          </div>
+          <div id="regimePlaybookBody"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><h3>Industry Strength Ranking</h3></div>
+        <div id="sectorTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMING SOON WATCHLIST -->
+    <section id="tab-radar" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Companies Getting Ready to Move Next</h3>
+            <p class="muted">These companies are not quite ready yet—watch for the Trigger Price below before buying.</p>
+          </div>
+        </div>
+        <div id="radarTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MY TRADES & DAILY LEARNING -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>My Tracked Trades</h3>
+              <p class="muted">When you take a trade, log it here and record your sell price to track real profit &amp; loss.</p>
+            </div>
+          </div>
+          <div id="executionsWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>How the Bot Learns Every Day</h3>
+              <p class="muted">Every day the bot checks its past calls, spots mistakes, and tightens its safety rules automatically.</p>
+            </div>
+            <button id="learnNowBtn" class="btn btn-secondary">Run Daily Check</button>
+          </div>
+          <div id="learningAuditWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PAST RESULTS PROOF -->
+    <section id="tab-backtest" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Historical Performance Proof (After Real Fees)</h3>
+            <p class="muted">Honest simulation of how these exact rules performed over the past 1.5 years after subtracting brokerage, taxes, and price slippage.</p>
+          </div>
+          <div class="bt-controls">
+            <select id="btHorizonSelect">
+              <option value="longterm">Long-Term Strategy</option>
+              <option value="intraday">Short-Term Strategy</option>
+            </select>
+            <button id="runBacktestBtn" class="btn btn-primary">Show Results</button>
+          </div>
+        </div>
+        <div id="backtestKpis" class="kpi-row" style="margin-top:12px"></div>
+        <canvas id="equityCanvas" width="1180" height="320" class="chart-canvas" style="margin-top:14px"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- Close Trade Modal -->
+  <div id="closeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Record Your Sell / Exit Price</h3>
+      <p class="muted" id="closeModalTitle"></p>
+      <label class="modal-field">
+        <span>Price You Exited At</span>
+        <input id="closeExitPrice" type="number" step="0.05" />
+      </label>
+      <label class="modal-field">
+        <span>Short Note (optional)</span>
+        <input id="closeNotes" type="text" placeholder="e.g., Booked profit at Target 1" />
+      </label>
+      <div class="modal-actions">
+        <button id="closeCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button id="closeConfirmBtn" class="btn btn-primary">Save Profit / Loss</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

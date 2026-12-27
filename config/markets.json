@@ -1,0 +1,72 @@
+{
+  "default_profile": "india_nse",
+  "profiles": {
+    "india_nse": {
+      "name": "India NSE (Liquid Large & Mid Cap)",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "timezone": "Asia/Kolkata",
+      "benchmark": "^NSEI",
+      "volatility_index": "^INDIAVIX",
+      "cost_model": {
+        "intraday_roundtrip_bps": 12.0,
+        "delivery_roundtrip_bps": 28.0,
+        "slippage_bps": 6.0
+      },
+      "sectors": {
+        "Index & Broad Market": ["^NSEI", "^NSEBANK", "NIFTYBEES.NS"],
+        "IT & Technology": ["TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS"],
+        "Banking & Financials": ["HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "KOTAKBANK.NS", "BAJFINANCE.NS"],
+        "Energy & Industrials": ["RELIANCE.NS", "LT.NS", "NTPC.NS", "ONGC.NS"],
+        "Auto & Consumer": ["TATAMOTORS.NS", "M&M.NS", "MARUTI.NS", "ITC.NS", "HINDUNILVR.NS"],
+        "Pharma & Healthcare": ["SUNPHARMA.NS", "CIPLA.NS", "DRREDDY.NS"],
+        "Metals & Commodities": ["TATASTEEL.NS", "HINDALCO.NS", "GOLDBEES.NS"]
+      }
+    },
+    "us_markets": {
+      "name": "US Equities & Macro ETFs",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "timezone": "America/New_York",
+      "benchmark": "SPY",
+      "volatility_index": "^VIX",
+      "cost_model": {
+        "intraday_roundtrip_bps": 6.0,
+        "delivery_roundtrip_bps": 6.0,
+        "slippage_bps": 4.0
+      },
+      "sectors": {
+        "Broad Market & Macro": ["SPY", "QQQ", "IWM", "GLD", "TLT"],
+        "Technology & AI": ["NVDA", "MSFT", "AAPL", "GOOGL", "META", "AMZN"],
+        "Financials": ["JPM", "GS", "V"],
+        "Energy & Industrials": ["XOM", "CAT", "GE"],
+        "Healthcare": ["UNH", "LLY"]
+      }
+    },
+    "global_multi_asset": {
+      "name": "Global Multi-Asset (India + US + Commodities)",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "timezone": "Asia/Kolkata",
+      "benchmark": "^NSEI",
+      "volatility_index": "^INDIAVIX",
+      "cost_model": {
+        "intraday_roundtrip_bps": 12.0,
+        "delivery_roundtrip_bps": 25.0,
+        "slippage_bps": 6.0
+      },
+      "sectors": {
+        "India Core": ["RELIANCE.NS", "HDFCBANK.NS", "ICICIBANK.NS", "TCS.NS", "INFY.NS", "LT.NS", "SBIN.NS", "SUNPHARMA.NS"],
+        "US Tech & Index": ["SPY", "QQQ", "NVDA", "MSFT", "AAPL", "GOOGL"],
+        "Commodities & Hedges": ["GC=F", "SI=F", "CL=F", "GOLDBEES.NS"]
+      }
+    }
+  },
+  "risk_defaults": {
+    "max_risk_per_trade_pct": 1.0,
+    "max_daily_loss_pct": 2.5,
+    "min_risk_reward_ratio": 1.6,
+    "max_single_position_pct": 15.0,
+    "default_capital": 1000000.0
+  }
+}

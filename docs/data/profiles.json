@@ -1,0 +1,37 @@
+{
+  "profiles": [
+    "india_nse",
+    "us_markets",
+    "global_multi_asset"
+  ],
+  "details": [
+    {
+      "key": "india_nse",
+      "name": "India NSE (Liquid Large & Mid Cap)",
+      "currency": "INR",
+      "currency_symbol": "\u20b9",
+      "benchmark": "^NSEI",
+      "default_capital": 1000000.0,
+      "symbol_count": 27
+    },
+    {
+      "key": "us_markets",
+      "name": "US Equities & Macro ETFs",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "benchmark": "SPY",
+      "default_capital": 1000000.0,
+      "symbol_count": 19
+    },
+    {
+      "key": "global_multi_asset",
+      "name": "Global Multi-Asset (India + US + Commodities)",
+      "currency": "INR",
+      "currency_symbol": "\u20b9",
+      "benchmark": "^NSEI",
+      "default_capital": 1000000.0,
+      "symbol_count": 18
+    }
+  ],
+  "default_profile": "india_nse"
+}

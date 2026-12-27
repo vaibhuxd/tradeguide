@@ -1,0 +1,52 @@
+name: Deploy & Daily Refresh GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Run every weekday at 03:30 UTC (09:00 AM IST, right before Indian market open)
+    - cron: "30 3 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install numpy pandas scipy scikit-learn requests rich
+
+      - name: Refresh live market data and build static bundle
+        if: github.event_name != 'push'
+        run: python scripts/build_github_pages.py --refresh
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,3761 @@
+{
+  "generated_at": "2026-12-27T11:09:09.152264+00:00",
+  "profile": "india_nse",
+  "profile_name": "India NSE (Liquid Large & Mid Cap)",
+  "currency_symbol": "\u20b9",
+  "capital_used": 1000000.0,
+  "provider_name": "yahoo_finance",
+  "regime": {
+    "timestamp": "2026-12-27T11:08:59.883083+00:00",
+    "profile": "india_nse",
+    "benchmark_symbol": "^NSEI",
+    "benchmark_price": 25280.4,
+    "benchmark_trend": "BULLISH",
+    "volatility_regime": "LOW_VOL",
+    "volatility_value": 12.66,
+    "breadth_above_50dma": 58.3,
+    "breadth_above_200dma": 66.7,
+    "recommended_intraday_style": "Momentum Breakouts (ORB) & VWAP Pullback Longs in Leading Sectors",
+    "recommended_longterm_stance": "Constructive Risk-On \u2014 Accumulate Stage-2 Leaders on VCP Breakouts / Pullbacks",
+    "where_to_trade": [
+      "Long Focus: Banking & Financials (RS +4.2%), Index & Broad Market (RS +1.0%), Pharma & Healthcare (RS +4.8%)",
+      "Underweight / Avoid Longs: Energy & Industrials",
+      "Breadth: 58% above 50DMA, 67% above 200DMA | Exposure Cap: 100%"
+    ],
+    "risk_exposure_cap_pct": 100.0,
+    "sector_rankings": [
+      {
+        "sector": "Banking & Financials",
+        "symbols": [
+          "HDFCBANK.NS",
+          "ICICIBANK.NS",
+          "SBIN.NS",
+          "KOTAKBANK.NS",
+          "BAJFINANCE.NS"
+        ],
+        "avg_return_20d": -1.02,
+        "avg_return_60d": 16.98,
+        "relative_strength_vs_bench": 4.2,
+        "breadth_above_50dma": 100.0,
+        "trend_status": "LEADING",
+        "score": 24.66
+      },
+      {
+        "sector": "Index & Broad Market",
+        "symbols": [
+          "^NSEI",
+          "^NSEBANK",
+          "NIFTYBEES.NS"
+        ],
+        "avg_return_20d": -1.17,
+        "avg_return_60d": 10.13,
+        "relative_strength_vs_bench": 1.03,
+        "breadth_above_50dma": 100.0,
+        "trend_status": "LEADING",
+        "score": 18.89
+      },
+      {
+        "sector": "Auto & Consumer",
+        "symbols": [
+          "TATAMOTORS.NS",
+          "M&M.NS",
+          "MARUTI.NS",
+          "ITC.NS",
+          "HINDUNILVR.NS"
+        ],
+        "avg_return_20d": -2.65,
+        "avg_return_60d": 10.93,
+        "relative_strength_vs_bench": 0.58,
+        "breadth_above_50dma": 100.0,
+        "trend_status": "WEAKENING",
+        "score": 17.49
+      },
+      {
+        "sector": "Pharma & Healthcare",
+        "symbols": [
+          "SUNPHARMA.NS",
+          "CIPLA.NS",
+          "DRREDDY.NS"
+        ],
+        "avg_return_20d": 4.23,
+        "avg_return_60d": 11.84,
+        "relative_strength_vs_bench": 4.78,
+        "breadth_above_50dma": 66.7,
+        "trend_status": "LEADING",
+        "score": 16.12
+      },
+      {
+        "sector": "Energy & Industrials",
+        "symbols": [
+          "RELIANCE.NS",
+          "LT.NS",
+          "NTPC.NS",
+          "ONGC.NS"
+        ],
+        "avg_return_20d": -3.49,
+        "avg_return_60d": 0.47,
+        "relative_strength_vs_bench": -4.59,
+        "breadth_above_50dma": 25.0,
+        "trend_status": "LAGGING",
+        "score": -18.4
+      },
+      {
+        "sector": "IT & Technology",
+        "symbols": [
+          "TCS.NS",
+          "INFY.NS",
+          "HCLTECH.NS",
+          "WIPRO.NS"
+        ],
+        "avg_return_20d": -6.77,
+        "avg_return_60d": 13.29,
+        "relative_strength_vs_bench": -0.62,
+        "breadth_above_50dma": 0.0,
+        "trend_status": "WEAKENING",
+        "score": -21.33
+      },
+      {
+        "sector": "Metals & Commodities",
+        "symbols": [
+          "TATASTEEL.NS",
+          "HINDALCO.NS",
+          "GOLDBEES.NS"
+        ],
+        "avg_return_20d": -0.98,
+        "avg_return_60d": -13.06,
+        "relative_strength_vs_bench": -9.29,
+        "breadth_above_50dma": 33.3,
+        "trend_status": "IMPROVING",
+        "score": -22.95
+      }
+    ]
+  },
+  "intraday_tickets": [
+    {
+      "timestamp": "2026-12-27T11:09:06.730363+00:00",
+      "symbol": "NTPC.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 71.2,
+      "meta_probability": 0.5902,
+      "expected_r_net": 0.326,
+      "current_price": 316.2,
+      "entry_zone": [
+        315.97,
+        316.37
+      ],
+      "stop_loss": 317.57,
+      "target_1": 314.21,
+      "target_2": 312.84,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0836,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 474,
+      "capital_required": 149878.81,
+      "max_loss_amount": 649.37,
+      "factor_scores": {
+        "vwap_structure": 0.2289,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2779,
+        "rvol_confirmation": -0.485,
+        "htf_alignment": -0.35,
+        "news_catalyst": -0.0405
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 317.15",
+        "Price vs VWAP (316.49): -0.16\u03c3 | EMA9/21 bearish | RSI(14)=50.7",
+        "RVOL=1.53x | Intraday ATR=1.13 (0.36%) | Net Expected R=+0.33R",
+        "News catalysts: CAPITAL_ACTION (sentiment -0.04)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [315.97, 316.37] before fill",
+        "Hard exit immediately if price touches stop-loss 317.57 (1R = 1.37)",
+        "Move stop to breakeven (316.20) after booking 50% at Target 1 (314.21)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.42R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": -0.0405,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.119265+00:00",
+      "symbol": "TCS.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 73.3,
+      "meta_probability": 0.567,
+      "expected_r_net": 0.252,
+      "current_price": 2474.9,
+      "entry_zone": [
+        2473.15,
+        2476.21
+      ],
+      "stop_loss": 2485.49,
+      "target_1": 2459.54,
+      "target_2": 2448.95,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0759,
+      "suggested_position_pct": 14.85,
+      "suggested_quantity": 60,
+      "capital_required": 148493.99,
+      "max_loss_amount": 635.41,
+      "factor_scores": {
+        "vwap_structure": 0.2322,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2884,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0944
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 2489.50",
+        "Price vs VWAP (2476.13): -0.15\u03c3 | EMA9/21 bearish | RSI(14)=47.0",
+        "RVOL=2.76x | Intraday ATR=8.76 (0.35%) | Net Expected R=+0.25R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2473.15, 2476.21] before fill",
+        "Hard exit immediately if price touches stop-loss 2485.49 (1R = 10.59)",
+        "Move stop to breakeven (2474.90) after booking 50% at Target 1 (2459.54)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.42R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0944,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.289460+00:00",
+      "symbol": "INFY.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 79.0,
+      "meta_probability": 0.5623,
+      "expected_r_net": 0.175,
+      "current_price": 1083.5,
+      "entry_zone": [
+        1082.83,
+        1084.0
+      ],
+      "stop_loss": 1087.53,
+      "target_1": 1077.66,
+      "target_2": 1073.63,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0743,
+      "suggested_position_pct": 14.95,
+      "suggested_quantity": 138,
+      "capital_required": 149523.0,
+      "max_loss_amount": 556.14,
+      "factor_scores": {
+        "vwap_structure": -0.6302,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.634,
+        "ema_momentum": -0.634,
+        "rvol_confirmation": -0.6531,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1100.90",
+        "Price vs VWAP (1088.62): -0.73\u03c3 | EMA9/21 bearish | RSI(14)=38.2",
+        "RVOL=1.76x | Intraday ATR=3.33 (0.31%) | Net Expected R=+0.17R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1082.83, 1084.00] before fill",
+        "Hard exit immediately if price touches stop-loss 1087.53 (1R = 4.03)",
+        "Move stop to breakeven (1083.50) after booking 50% at Target 1 (1077.66)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.48R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.845331+00:00",
+      "symbol": "TATASTEEL.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 86.3,
+      "meta_probability": 0.5946,
+      "expected_r_net": 0.166,
+      "current_price": 158.41,
+      "entry_zone": [
+        158.33,
+        158.47
+      ],
+      "stop_loss": 158.89,
+      "target_1": 157.71,
+      "target_2": 157.23,
+      "risk_reward_t1": 1.46,
+      "risk_reward_t2": 2.46,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0853,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 946,
+      "capital_required": 149855.86,
+      "max_loss_amount": 454.08,
+      "factor_scores": {
+        "vwap_structure": -0.6262,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4793,
+        "rvol_confirmation": -0.5498,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 158.71",
+        "Price vs VWAP (158.77): -0.72\u03c3 | EMA9/21 bearish | RSI(14)=43.9",
+        "RVOL=1.62x | Intraday ATR=0.39 (0.24%) | Net Expected R=+0.17R",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [158.33, 158.47] before fill",
+        "Hard exit immediately if price touches stop-loss 158.89 (1R = 0.48)",
+        "Move stop to breakeven (158.41) after booking 50% at Target 1 (157.71)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.871471+00:00",
+      "symbol": "ICICIBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 65.7,
+      "meta_probability": 0.5944,
+      "expected_r_net": 0.158,
+      "current_price": 1630.0,
+      "entry_zone": [
+        1629.18,
+        1630.61
+      ],
+      "stop_loss": 1634.93,
+      "target_1": 1622.85,
+      "target_2": 1617.92,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.085,
+      "suggested_position_pct": 15.0,
+      "suggested_quantity": 92,
+      "capital_required": 149960.0,
+      "max_loss_amount": 453.56,
+      "factor_scores": {
+        "vwap_structure": -0.4771,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.0245,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1630.88): -0.39\u03c3 | EMA9/21 bullish | RSI(14)=46.8",
+        "RVOL=2.71x | Intraday ATR=3.48 (0.21%) | Net Expected R=+0.16R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1629.18, 1630.61] before fill",
+        "Hard exit immediately if price touches stop-loss 1634.93 (1R = 4.93)",
+        "Move stop to breakeven (1630.00) after booking 50% at Target 1 (1622.85)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.466980+00:00",
+      "symbol": "HCLTECH.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 71.1,
+      "meta_probability": 0.5535,
+      "expected_r_net": 0.113,
+      "current_price": 1394.0,
+      "entry_zone": [
+        1393.2,
+        1394.6
+      ],
+      "stop_loss": 1398.83,
+      "target_1": 1387.0,
+      "target_2": 1382.17,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0714,
+      "suggested_position_pct": 14.92,
+      "suggested_quantity": 107,
+      "capital_required": 149158.0,
+      "max_loss_amount": 516.81,
+      "factor_scores": {
+        "vwap_structure": 0.2131,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.6183,
+        "rvol_confirmation": -0.3748,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.35
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1416.70",
+        "Price vs VWAP (1395.66): -0.19\u03c3 | EMA9/21 bearish | RSI(14)=42.7",
+        "RVOL=1.37x | Intraday ATR=3.99 (0.29%) | Net Expected R=+0.11R",
+        "News catalysts: CAPITAL_ACTION, DEAL_ORDER, EARNINGS (sentiment +0.35)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1393.20, 1394.60] before fill",
+        "Hard exit immediately if price touches stop-loss 1398.83 (1R = 4.83)",
+        "Move stop to breakeven (1394.00) after booking 50% at Target 1 (1387.00)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.52R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.35,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "DEAL_ORDER",
+        "EARNINGS"
+      ]
+    }
+  ],
+  "longterm_tickets": [
+    {
+      "timestamp": "2026-12-27T11:09:05.524949+00:00",
+      "symbol": "HCLTECH.NS",
+      "sector": "IT & Technology",
+      "horizon": "longterm",
+      "setup_archetype": "RELATIVE_STRENGTH_LEADER",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 94.0,
+      "conviction": 70.1,
+      "meta_probability": 0.6243,
+      "expected_r_net": 1.311,
+      "current_price": 1394.0,
+      "entry_zone": [
+        1368.82,
+        1414.6
+      ],
+      "stop_loss": 1332.19,
+      "target_1": 1517.62,
+      "target_2": 1610.33,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1081,
+      "suggested_position_pct": 14.92,
+      "suggested_quantity": 107,
+      "capital_required": 149158.0,
+      "max_loss_amount": 6613.67,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": -0.121,
+        "relative_strength": 0.01,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.3384,
+        "news_catalyst": 0.35
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=1422.68, SMA200=1280.17)",
+        "Momentum 12-1M=-12.6% | 60D RS vs Benchmark=+2.5% | Sector: WEAKENING",
+        "Base VCP contraction=0.61 | Dist to 52W High=-16.3% | Net Expected R=+1.31R",
+        "News catalysts: CAPITAL_ACTION, DEAL_ORDER, EARNINGS (sentiment +0.35)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1368.82, 1414.60]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1332.19 (1R = 61.81)",
+        "Book 40\u201350% at Target 1 (1517.62) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (40.4%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.35,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "DEAL_ORDER",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.814997+00:00",
+      "symbol": "HDFCBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 77.9,
+      "meta_probability": 0.6327,
+      "expected_r_net": 1.287,
+      "current_price": 859.8,
+      "entry_zone": [
+        850.83,
+        867.14
+      ],
+      "stop_loss": 837.78,
+      "target_1": 903.84,
+      "target_2": 936.87,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1106,
+      "suggested_position_pct": 14.96,
+      "suggested_quantity": 174,
+      "capital_required": 149605.2,
+      "max_loss_amount": 3831.48,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": -0.0855,
+        "relative_strength": 0.2987,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.7326,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=800.62, SMA200=768.40)",
+        "Momentum 12-1M=-13.5% | 60D RS vs Benchmark=+7.6% | Sector: LEADING",
+        "Base VCP contraction=0.18 | Dist to 52W High=-12.7% | Net Expected R=+1.29R",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [850.83, 867.14]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 837.78 (1R = 22.02)",
+        "Book 40\u201350% at Target 1 (903.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.077281+00:00",
+      "symbol": "M&M.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 87.0,
+      "conviction": 75.3,
+      "meta_probability": 0.5596,
+      "expected_r_net": 1.052,
+      "current_price": 3442.0,
+      "entry_zone": [
+        3399.69,
+        3476.62
+      ],
+      "stop_loss": 3310.37,
+      "target_1": 3705.26,
+      "target_2": 3902.71,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0888,
+      "suggested_position_pct": 14.8,
+      "suggested_quantity": 43,
+      "capital_required": 148006.0,
+      "max_loss_amount": 5660.09,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.1003,
+        "relative_strength": 0.1637,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7811,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=3251.06, SMA200=3161.85)",
+        "Momentum 12-1M=-2.1% | 60D RS vs Benchmark=+4.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.23 | Dist to 52W High=-8.5% | Net Expected R=+1.05R",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [3399.69, 3476.62]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 3310.37 (1R = 131.63)",
+        "Book 40\u201350% at Target 1 (3705.26) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.677750+00:00",
+      "symbol": "CIPLA.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 79.9,
+      "meta_probability": 0.5499,
+      "expected_r_net": 1.019,
+      "current_price": 1536.6,
+      "entry_zone": [
+        1516.76,
+        1552.84
+      ],
+      "stop_loss": 1474.54,
+      "target_1": 1660.72,
+      "target_2": 1753.81,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0859,
+      "suggested_position_pct": 14.91,
+      "suggested_quantity": 97,
+      "capital_required": 149050.2,
+      "max_loss_amount": 6019.82,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.0338,
+        "relative_strength": 0.2373,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.6923,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1426.45, SMA200=1379.29)",
+        "Momentum 12-1M=-3.5% | 60D RS vs Benchmark=+0.5% | Sector: LEADING",
+        "Base VCP contraction=0.42 | Dist to 52W High=-3.3% | Net Expected R=+1.02R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1516.76, 1552.84]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1474.54 (1R = 62.06)",
+        "Book 40\u201350% at Target 1 (1660.72) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.257806+00:00",
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 88.2,
+      "meta_probability": 0.5369,
+      "expected_r_net": 0.932,
+      "current_price": 510.0,
+      "entry_zone": [
+        504.17,
+        514.77
+      ],
+      "stop_loss": 495.69,
+      "target_1": 538.62,
+      "target_2": 560.09,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0821,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 294,
+      "capital_required": 149940.0,
+      "max_loss_amount": 4207.14,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.5395,
+        "relative_strength": 0.5539,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=488.14, SMA200=415.63)",
+        "Momentum 12-1M=+16.8% | 60D RS vs Benchmark=+17.0% | Sector: LEADING",
+        "Base VCP contraction=0.23 | Dist to 52W High=-3.8% | Net Expected R=+0.93R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [504.17, 514.77]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 495.69 (1R = 14.31)",
+        "Book 40\u201350% at Target 1 (538.62) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.397422+00:00",
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 78.6,
+      "meta_probability": 0.4985,
+      "expected_r_net": 0.818,
+      "current_price": 1075.0,
+      "entry_zone": [
+        1059.57,
+        1087.63
+      ],
+      "stop_loss": 1033.78,
+      "target_1": 1157.44,
+      "target_2": 1219.27,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0706,
+      "suggested_position_pct": 14.94,
+      "suggested_quantity": 139,
+      "capital_required": 149425.0,
+      "max_loss_amount": 5729.58,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.3413,
+        "relative_strength": -0.0398,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7826,
+        "news_catalyst": 0.0915
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1045.40, SMA200=990.58)",
+        "Momentum 12-1M=+14.0% | 60D RS vs Benchmark=-1.4% | Sector: LEADING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-7.2% | Net Expected R=+0.82R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1059.57, 1087.63]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1033.78 (1R = 41.22)",
+        "Book 40\u201350% at Target 1 (1157.44) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0915,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    }
+  ],
+  "future_opportunities": [
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "ICICIBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 96.0,
+      "trigger_level": 1688.47,
+      "invalidation_level": 1584.9,
+      "current_price": 1630.0,
+      "distance_to_trigger_pct": 3.38,
+      "persistence_days": 2,
+      "thesis": "Volatility contracting (VCP=0.23) within 3.3% of 52W high; breakout above 1685.10 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 96.0,
+      "trigger_level": 538.12,
+      "invalidation_level": 499.8,
+      "current_price": 510.0,
+      "distance_to_trigger_pct": 5.3,
+      "persistence_days": 2,
+      "thesis": "Volatility contracting (VCP=0.23) within 3.8% of 52W high; breakout above 537.05 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "GOLDBEES.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 95.0,
+      "trigger_level": 103.06,
+      "invalidation_level": 102.64,
+      "current_price": 102.81,
+      "distance_to_trigger_pct": 0.24,
+      "persistence_days": 2,
+      "thesis": "Intraday bullish sweep (strength 1.00) swept resting stops and snapped back. Follow-through past 103.06 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 94.0,
+      "trigger_level": 1112.9,
+      "invalidation_level": 1043.6,
+      "current_price": 1075.0,
+      "distance_to_trigger_pct": 3.53,
+      "persistence_days": 2,
+      "thesis": "Bollinger width at 1st percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [1043.60, 1112.90]."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "HDFCBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 93.3,
+      "trigger_level": 886.3,
+      "invalidation_level": 846.0,
+      "current_price": 859.8,
+      "distance_to_trigger_pct": 3.08,
+      "persistence_days": 2,
+      "thesis": "Bollinger width at 2nd percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [846.00, 886.30]."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "RELIANCE.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 90.5,
+      "trigger_level": 1226.5,
+      "invalidation_level": 1229.2,
+      "current_price": 1228.8,
+      "distance_to_trigger_pct": 0.19,
+      "persistence_days": 2,
+      "thesis": "Intraday bearish sweep (strength 0.87) swept resting stops and snapped back. Follow-through past 1226.50 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 89.2,
+      "trigger_level": 537.05,
+      "invalidation_level": 499.8,
+      "current_price": 510.0,
+      "distance_to_trigger_pct": 5.3,
+      "persistence_days": 2,
+      "thesis": "Bollinger width at 6th percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [499.80, 537.05]."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "HINDUNILVR.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 88.7,
+      "trigger_level": 2125.0,
+      "invalidation_level": 2117.8,
+      "current_price": 2125.0,
+      "distance_to_trigger_pct": 0.0,
+      "persistence_days": 2,
+      "thesis": "Intraday bullish sweep (strength 0.82) swept resting stops and snapped back. Follow-through past 2125.00 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "DRREDDY.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 88.6,
+      "trigger_level": 1338.3,
+      "invalidation_level": 1329.5,
+      "current_price": 1329.5,
+      "distance_to_trigger_pct": 0.66,
+      "persistence_days": 2,
+      "thesis": "Intraday bullish sweep (strength 0.82) swept resting stops and snapped back. Follow-through past 1338.30 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "M&M.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 88.5,
+      "trigger_level": 3549.08,
+      "invalidation_level": 3337.3,
+      "current_price": 3442.0,
+      "distance_to_trigger_pct": 2.91,
+      "persistence_days": 2,
+      "thesis": "Volatility contracting (VCP=0.23) within 8.5% of 52W high; breakout above 3542.00 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "MARUTI.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 85.8,
+      "trigger_level": 13234.0,
+      "invalidation_level": 13198.0,
+      "current_price": 13231.0,
+      "distance_to_trigger_pct": 0.02,
+      "persistence_days": 2,
+      "thesis": "Intraday bullish sweep (strength 0.74) swept resting stops and snapped back. Follow-through past 13234.00 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "NIFTYBEES.NS",
+      "sector": "Index & Broad Market",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 85.7,
+      "trigger_level": 299.59,
+      "invalidation_level": 288.2,
+      "current_price": 288.53,
+      "distance_to_trigger_pct": 3.63,
+      "persistence_days": 2,
+      "thesis": "Volatility contracting (VCP=0.21) within 3.0% of 52W high; breakout above 298.99 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_type": "VCP_BASE_BREAKOUT",
+      "readiness_score": 84.2,
+      "trigger_level": 1115.13,
+      "invalidation_level": 1043.6,
+      "current_price": 1075.0,
+      "distance_to_trigger_pct": 3.53,
+      "persistence_days": 2,
+      "thesis": "Volatility contracting (VCP=0.27) within 7.2% of 52W high; breakout above 1112.90 on >1.5x RVOL triggers Stage-2 expansion."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "INFY.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_type": "LIQUIDITY_SWEEP_WATCH",
+      "readiness_score": 82.2,
+      "trigger_level": 1084.7,
+      "invalidation_level": 1079.5,
+      "current_price": 1083.5,
+      "distance_to_trigger_pct": 0.11,
+      "persistence_days": 2,
+      "thesis": "Intraday bullish sweep (strength 0.63) swept resting stops and snapped back. Follow-through past 1084.70 confirms institutional absorption."
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.161512+00:00",
+      "symbol": "M&M.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_type": "VOLATILITY_SQUEEZE",
+      "readiness_score": 82.0,
+      "trigger_level": 3542.0,
+      "invalidation_level": 3337.3,
+      "current_price": 3442.0,
+      "distance_to_trigger_pct": 2.91,
+      "persistence_days": 2,
+      "thesis": "Bollinger width at 5th percentile (tight coil) above 200DMA. Watch for high-RVOL expansion out of [3337.30, 3542.00]."
+    }
+  ],
+  "learning": {
+    "timestamp": "2026-12-27T11:08:55.651303+00:00",
+    "profile": "india_nse",
+    "graded_signals_count": 0,
+    "cumulative_signals_evaluated": 0,
+    "intraday_hit_rate": null,
+    "longterm_hit_rate": null,
+    "avg_realized_r": null,
+    "avg_winner_mae_r": null,
+    "avg_loser_mfe_r": null,
+    "intraday_model_auc": 0.4638,
+    "intraday_model_brier": 0.2618,
+    "longterm_model_auc": 0.5612,
+    "longterm_model_brier": 0.2633,
+    "drift_psi": 0.7194,
+    "mistake_counts": {},
+    "factor_ics": {},
+    "drift_warning": "Elevated feature/regime drift detected (PSI=0.72 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+    "daily_lessons": [
+      "Elevated feature/regime drift detected (PSI=0.72 >= 0.30). Position sizing scaled down until new regime stabilizes.",
+      "Intraday Purged CV Meta-Model: AUC=0.464, Brier=0.262, Winner MAE(p85)=0.536R.",
+      "Long-Term Purged CV Meta-Model: AUC=0.561, Brier=0.263, Winner MAE(p85)=0.754R.",
+      "Cold-start initialized: live ticket journal seeded today; outcome grading and Type A\u2013D mistake attribution activate automatically as trading sessions elapse."
+    ],
+    "recent_mistakes": [],
+    "adaptive_params": {
+      "intraday_weights": {
+        "vwap_structure": 0.22,
+        "orb_breakout": 0.2,
+        "liquidity_sweep": 0.16,
+        "ema_momentum": 0.16,
+        "rvol_confirmation": 0.12,
+        "htf_alignment": 0.09,
+        "news_catalyst": 0.05
+      },
+      "longterm_weights": {
+        "trend_template": 0.24,
+        "momentum_12_1": 0.2,
+        "relative_strength": 0.22,
+        "base_vcp_quality": 0.14,
+        "risk_stability": 0.12,
+        "news_catalyst": 0.08
+      },
+      "intraday_atr_stop_mult": 1.21,
+      "longterm_atr_stop_mult": 1.72,
+      "kelly_scale": 0.22,
+      "min_rvol_gate": 1.15,
+      "min_feasibility_gate": 72.0,
+      "circuit_breaker_active": false,
+      "circuit_breaker_reason": null
+    }
+  },
+  "all_intraday": [
+    {
+      "timestamp": "2026-12-27T11:09:06.730363+00:00",
+      "symbol": "NTPC.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 71.2,
+      "meta_probability": 0.5902,
+      "expected_r_net": 0.326,
+      "current_price": 316.2,
+      "entry_zone": [
+        315.97,
+        316.37
+      ],
+      "stop_loss": 317.57,
+      "target_1": 314.21,
+      "target_2": 312.84,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0836,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 474,
+      "capital_required": 149878.81,
+      "max_loss_amount": 649.37,
+      "factor_scores": {
+        "vwap_structure": 0.2289,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2779,
+        "rvol_confirmation": -0.485,
+        "htf_alignment": -0.35,
+        "news_catalyst": -0.0405
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 317.15",
+        "Price vs VWAP (316.49): -0.16\u03c3 | EMA9/21 bearish | RSI(14)=50.7",
+        "RVOL=1.53x | Intraday ATR=1.13 (0.36%) | Net Expected R=+0.33R",
+        "News catalysts: CAPITAL_ACTION (sentiment -0.04)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [315.97, 316.37] before fill",
+        "Hard exit immediately if price touches stop-loss 317.57 (1R = 1.37)",
+        "Move stop to breakeven (316.20) after booking 50% at Target 1 (314.21)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.42R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": -0.0405,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.119265+00:00",
+      "symbol": "TCS.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 73.3,
+      "meta_probability": 0.567,
+      "expected_r_net": 0.252,
+      "current_price": 2474.9,
+      "entry_zone": [
+        2473.15,
+        2476.21
+      ],
+      "stop_loss": 2485.49,
+      "target_1": 2459.54,
+      "target_2": 2448.95,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0759,
+      "suggested_position_pct": 14.85,
+      "suggested_quantity": 60,
+      "capital_required": 148493.99,
+      "max_loss_amount": 635.41,
+      "factor_scores": {
+        "vwap_structure": 0.2322,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2884,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0944
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 2489.50",
+        "Price vs VWAP (2476.13): -0.15\u03c3 | EMA9/21 bearish | RSI(14)=47.0",
+        "RVOL=2.76x | Intraday ATR=8.76 (0.35%) | Net Expected R=+0.25R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2473.15, 2476.21] before fill",
+        "Hard exit immediately if price touches stop-loss 2485.49 (1R = 10.59)",
+        "Move stop to breakeven (2474.90) after booking 50% at Target 1 (2459.54)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.42R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0944,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.289460+00:00",
+      "symbol": "INFY.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 79.0,
+      "meta_probability": 0.5623,
+      "expected_r_net": 0.175,
+      "current_price": 1083.5,
+      "entry_zone": [
+        1082.83,
+        1084.0
+      ],
+      "stop_loss": 1087.53,
+      "target_1": 1077.66,
+      "target_2": 1073.63,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0743,
+      "suggested_position_pct": 14.95,
+      "suggested_quantity": 138,
+      "capital_required": 149523.0,
+      "max_loss_amount": 556.14,
+      "factor_scores": {
+        "vwap_structure": -0.6302,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.634,
+        "ema_momentum": -0.634,
+        "rvol_confirmation": -0.6531,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1100.90",
+        "Price vs VWAP (1088.62): -0.73\u03c3 | EMA9/21 bearish | RSI(14)=38.2",
+        "RVOL=1.76x | Intraday ATR=3.33 (0.31%) | Net Expected R=+0.17R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1082.83, 1084.00] before fill",
+        "Hard exit immediately if price touches stop-loss 1087.53 (1R = 4.03)",
+        "Move stop to breakeven (1083.50) after booking 50% at Target 1 (1077.66)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.48R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.845331+00:00",
+      "symbol": "TATASTEEL.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 86.3,
+      "meta_probability": 0.5946,
+      "expected_r_net": 0.166,
+      "current_price": 158.41,
+      "entry_zone": [
+        158.33,
+        158.47
+      ],
+      "stop_loss": 158.89,
+      "target_1": 157.71,
+      "target_2": 157.23,
+      "risk_reward_t1": 1.46,
+      "risk_reward_t2": 2.46,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0853,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 946,
+      "capital_required": 149855.86,
+      "max_loss_amount": 454.08,
+      "factor_scores": {
+        "vwap_structure": -0.6262,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4793,
+        "rvol_confirmation": -0.5498,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 158.71",
+        "Price vs VWAP (158.77): -0.72\u03c3 | EMA9/21 bearish | RSI(14)=43.9",
+        "RVOL=1.62x | Intraday ATR=0.39 (0.24%) | Net Expected R=+0.17R",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [158.33, 158.47] before fill",
+        "Hard exit immediately if price touches stop-loss 158.89 (1R = 0.48)",
+        "Move stop to breakeven (158.41) after booking 50% at Target 1 (157.71)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.871471+00:00",
+      "symbol": "ICICIBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "READY_SHORT",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 65.7,
+      "meta_probability": 0.5944,
+      "expected_r_net": 0.158,
+      "current_price": 1630.0,
+      "entry_zone": [
+        1629.18,
+        1630.61
+      ],
+      "stop_loss": 1634.93,
+      "target_1": 1622.85,
+      "target_2": 1617.92,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.085,
+      "suggested_position_pct": 15.0,
+      "suggested_quantity": 92,
+      "capital_required": 149960.0,
+      "max_loss_amount": 453.56,
+      "factor_scores": {
+        "vwap_structure": -0.4771,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.0245,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (1630.88): -0.39\u03c3 | EMA9/21 bullish | RSI(14)=46.8",
+        "RVOL=2.71x | Intraday ATR=3.48 (0.21%) | Net Expected R=+0.16R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1629.18, 1630.61] before fill",
+        "Hard exit immediately if price touches stop-loss 1634.93 (1R = 4.93)",
+        "Move stop to breakeven (1630.00) after booking 50% at Target 1 (1622.85)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.466980+00:00",
+      "symbol": "HCLTECH.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 71.1,
+      "meta_probability": 0.5535,
+      "expected_r_net": 0.113,
+      "current_price": 1394.0,
+      "entry_zone": [
+        1393.2,
+        1394.6
+      ],
+      "stop_loss": 1398.83,
+      "target_1": 1387.0,
+      "target_2": 1382.17,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0714,
+      "suggested_position_pct": 14.92,
+      "suggested_quantity": 107,
+      "capital_required": 149158.0,
+      "max_loss_amount": 516.81,
+      "factor_scores": {
+        "vwap_structure": 0.2131,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.6183,
+        "rvol_confirmation": -0.3748,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.35
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1416.70",
+        "Price vs VWAP (1395.66): -0.19\u03c3 | EMA9/21 bearish | RSI(14)=42.7",
+        "RVOL=1.37x | Intraday ATR=3.99 (0.29%) | Net Expected R=+0.11R",
+        "News catalysts: CAPITAL_ACTION, DEAL_ORDER, EARNINGS (sentiment +0.35)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1393.20, 1394.60] before fill",
+        "Hard exit immediately if price touches stop-loss 1398.83 (1R = 4.83)",
+        "Move stop to breakeven (1394.00) after booking 50% at Target 1 (1387.00)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.52R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.35,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "DEAL_ORDER",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.150288+00:00",
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "VWAP_REJECTION_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 63.5,
+      "meta_probability": 0.5713,
+      "expected_r_net": 0.097,
+      "current_price": 510.0,
+      "entry_zone": [
+        509.74,
+        510.19
+      ],
+      "stop_loss": 511.56,
+      "target_1": 507.74,
+      "target_2": 506.18,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0773,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 294,
+      "capital_required": 149940.0,
+      "max_loss_amount": 458.64,
+      "factor_scores": {
+        "vwap_structure": -0.4688,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.2487,
+        "rvol_confirmation": -0.4582,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (510.42): -0.38\u03c3 | EMA9/21 bearish | RSI(14)=47.5",
+        "RVOL=1.49x | Intraday ATR=1.29 (0.25%) | Net Expected R=+0.10R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [509.74, 510.19] before fill",
+        "Hard exit immediately if price touches stop-loss 511.56 (1R = 1.56)",
+        "Move stop to breakeven (510.00) after booking 50% at Target 1 (507.74)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.014320+00:00",
+      "symbol": "M&M.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 71.0,
+      "conviction": 70.9,
+      "meta_probability": 0.5382,
+      "expected_r_net": 0.094,
+      "current_price": 3442.0,
+      "entry_zone": [
+        3439.93,
+        3443.56
+      ],
+      "stop_loss": 3454.55,
+      "target_1": 3423.8,
+      "target_2": 3411.25,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0663,
+      "suggested_position_pct": 14.8,
+      "suggested_quantity": 43,
+      "capital_required": 148006.0,
+      "max_loss_amount": 539.65,
+      "factor_scores": {
+        "vwap_structure": -0.5543,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4703,
+        "rvol_confirmation": -0.1042,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 3472.00",
+        "Price vs VWAP (3464.93): -1.85\u03c3 | EMA9/21 bearish | RSI(14)=37.1",
+        "RVOL=1.00x | Intraday ATR=10.37 (0.30%) | Net Expected R=+0.09R",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [3439.93, 3443.56] before fill",
+        "Hard exit immediately if price touches stop-loss 3454.55 (1R = 12.55)",
+        "Move stop to breakeven (3442.00) after booking 50% at Target 1 (3423.80)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.49R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.366944+00:00",
+      "symbol": "HINDUNILVR.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 68.9,
+      "meta_probability": 0.5696,
+      "expected_r_net": 0.085,
+      "current_price": 2125.0,
+      "entry_zone": [
+        2123.94,
+        2125.8
+      ],
+      "stop_loss": 2131.43,
+      "target_1": 2115.68,
+      "target_2": 2109.25,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0768,
+      "suggested_position_pct": 14.88,
+      "suggested_quantity": 70,
+      "capital_required": 148750.0,
+      "max_loss_amount": 450.1,
+      "factor_scores": {
+        "vwap_structure": -0.58,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.82,
+        "ema_momentum": -0.6293,
+        "rvol_confirmation": -0.337,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.2181
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 2153.00",
+        "Price vs VWAP (2131.67): -0.62\u03c3 | EMA9/21 bearish | RSI(14)=41.0",
+        "RVOL=1.32x | Intraday ATR=4.91 (0.23%) | Net Expected R=+0.09R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: ANALYST_ACTION, EARNINGS (sentiment +0.22)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2123.94, 2125.80] before fill",
+        "Hard exit immediately if price touches stop-loss 2131.43 (1R = 6.43)",
+        "Move stop to breakeven (2125.00) after booking 50% at Target 1 (2115.68)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.2181,
+      "catalysts": [
+        "ANALYST_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.581943+00:00",
+      "symbol": "WIPRO.NS",
+      "sector": "IT & Technology",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 84.0,
+      "conviction": 84.0,
+      "meta_probability": 0.5553,
+      "expected_r_net": 0.073,
+      "current_price": 182.13,
+      "entry_zone": [
+        182.03,
+        182.2
+      ],
+      "stop_loss": 182.71,
+      "target_1": 181.29,
+      "target_2": 180.71,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.072,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 823,
+      "capital_required": 149892.99,
+      "max_loss_amount": 477.34,
+      "factor_scores": {
+        "vwap_structure": -0.555,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.6872,
+        "rvol_confirmation": -0.674,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 185.08",
+        "Price vs VWAP (182.83): -0.57\u03c3 | EMA9/21 bearish | RSI(14)=37.0",
+        "RVOL=1.79x | Intraday ATR=0.48 (0.26%) | Net Expected R=+0.07R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [182.03, 182.20] before fill",
+        "Hard exit immediately if price touches stop-loss 182.71 (1R = 0.58)",
+        "Move stop to breakeven (182.13) after booking 50% at Target 1 (181.29)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.57R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.596312+00:00",
+      "symbol": "LT.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 68.0,
+      "conviction": 74.9,
+      "meta_probability": 0.5575,
+      "expected_r_net": 0.05,
+      "current_price": 4220.0,
+      "entry_zone": [
+        4217.89,
+        4221.58
+      ],
+      "stop_loss": 4232.77,
+      "target_1": 4201.48,
+      "target_2": 4188.71,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.7872,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.5282,
+        "rvol_confirmation": -0.6768,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.26
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 4242.00",
+        "Price vs VWAP (4229.76): -1.08\u03c3 | EMA9/21 bearish | RSI(14)=36.1",
+        "RVOL=1.80x | Intraday ATR=8.37 (0.20%) | Net Expected R=+0.05R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.26)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [4217.89, 4221.58] before fill",
+        "Hard exit immediately if price touches stop-loss 4232.77 (1R = 12.77)",
+        "Move stop to breakeven (4220.00) after booking 50% at Target 1 (4201.48)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.26,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.720165+00:00",
+      "symbol": "DRREDDY.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 53.1,
+      "meta_probability": 0.5,
+      "expected_r_net": 0.042,
+      "current_price": 1329.5,
+      "entry_zone": [
+        1326.84,
+        1332.16
+      ],
+      "stop_loss": 1324.27,
+      "target_1": 1337.35,
+      "target_2": 1342.58,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.25,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.817,
+        "ema_momentum": -0.4156,
+        "rvol_confirmation": 0.6002,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1335.20",
+        "Price vs VWAP (1338.71): -4.00\u03c3 | EMA9/21 bearish | RSI(14)=35.2",
+        "RVOL=1.69x | Intraday ATR=4.32 (0.33%) | Net Expected R=+0.04R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1326.84, 1332.16] before fill",
+        "Hard exit immediately if price touches stop-loss 1324.27 (1R = 5.23)",
+        "Move stop to breakeven (1329.50) after booking 50% at Target 1 (1337.35)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.46R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.125581+00:00",
+      "symbol": "MARUTI.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 74.2,
+      "meta_probability": 0.5479,
+      "expected_r_net": 0.021,
+      "current_price": 13231.0,
+      "entry_zone": [
+        13224.38,
+        13235.96
+      ],
+      "stop_loss": 13271.02,
+      "target_1": 13172.97,
+      "target_2": 13132.95,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.7875,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.738,
+        "ema_momentum": -0.6766,
+        "rvol_confirmation": -0.639,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 13360.00",
+        "Price vs VWAP (13294.34): -1.08\u03c3 | EMA9/21 bearish | RSI(14)=35.8",
+        "RVOL=1.74x | Intraday ATR=31.60 (0.24%) | Net Expected R=+0.02R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [13224.38, 13235.96] before fill",
+        "Hard exit immediately if price touches stop-loss 13271.02 (1R = 40.02)",
+        "Move stop to breakeven (13231.00) after booking 50% at Target 1 (13172.97)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.462840+00:00",
+      "symbol": "RELIANCE.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "LIQUIDITY_SWEEP_SHORT",
+      "action": "WATCHLIST",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 61.4,
+      "meta_probability": 0.5467,
+      "expected_r_net": 0.018,
+      "current_price": 1228.8,
+      "entry_zone": [
+        1228.19,
+        1229.26
+      ],
+      "stop_loss": 1232.52,
+      "target_1": 1223.41,
+      "target_2": 1219.69,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.5598,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": -0.871,
+        "ema_momentum": 0.1312,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": -0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Institutional bearish sweep detected (strength 0.87)",
+        "Price vs VWAP (1227.66): +0.58\u03c3 | EMA9/21 bullish | RSI(14)=56.4",
+        "RVOL=2.85x | Intraday ATR=2.36 (0.19%) | Net Expected R=+0.02R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1228.19, 1229.26] before fill",
+        "Hard exit immediately if price touches stop-loss 1232.52 (1R = 3.72)",
+        "Move stop to breakeven (1228.80) after booking 50% at Target 1 (1223.41)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.504042+00:00",
+      "symbol": "SUNPHARMA.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 65.0,
+      "conviction": 55.2,
+      "meta_probability": 0.5,
+      "expected_r_net": -0.063,
+      "current_price": 2130.5,
+      "entry_zone": [
+        2126.24,
+        2134.76
+      ],
+      "stop_loss": 2123.69,
+      "target_1": 2140.72,
+      "target_2": 2147.52,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.25,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.5034,
+        "rvol_confirmation": 0.009,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 2150.00",
+        "Price vs VWAP (2141.99): -3.11\u03c3 | EMA9/21 bearish | RSI(14)=35.1",
+        "RVOL=0.84x | Intraday ATR=5.63 (0.26%) | Net Expected R=-0.06R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [2126.24, 2134.76] before fill",
+        "Hard exit immediately if price touches stop-loss 2123.69 (1R = 6.81)",
+        "Move stop to breakeven (2130.50) after booking 50% at Target 1 (2140.72)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.56R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.950837+00:00",
+      "symbol": "HINDALCO.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "intraday",
+      "setup_archetype": "BALANCED_NO_EDGE",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 76.0,
+      "conviction": 55.2,
+      "meta_probability": 0.5,
+      "expected_r_net": -0.095,
+      "current_price": 919.55,
+      "entry_zone": [
+        917.71,
+        921.39
+      ],
+      "stop_loss": 916.77,
+      "target_1": 923.72,
+      "target_2": 926.5,
+      "risk_reward_t1": 1.5,
+      "risk_reward_t2": 2.5,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.449,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.0272,
+        "rvol_confirmation": -0.4544,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0915
+      },
+      "reasons": [
+        "Price vs VWAP (919.93): -0.33\u03c3 | EMA9/21 bullish | RSI(14)=50.6",
+        "RVOL=1.49x | Intraday ATR=2.09 (0.23%) | Net Expected R=-0.10R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [917.71, 921.39] before fill",
+        "Hard exit immediately if price touches stop-loss 916.77 (1R = 2.78)",
+        "Move stop to breakeven (919.55) after booking 50% at Target 1 (923.72)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0915,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:04.899899+00:00",
+      "symbol": "NIFTYBEES.NS",
+      "sector": "Index & Broad Market",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "AVOID",
+      "direction": "SHORT",
+      "feasibility_score": 68.0,
+      "conviction": 71.3,
+      "meta_probability": 0.5413,
+      "expected_r_net": -0.001,
+      "current_price": 288.76,
+      "entry_zone": [
+        288.62,
+        288.87
+      ],
+      "stop_loss": 289.63,
+      "target_1": 287.5,
+      "target_2": 286.63,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.6579,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.55,
+        "ema_momentum": -0.5172,
+        "rvol_confirmation": -0.729,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 290.00",
+        "Price vs VWAP (289.15): -0.80\u03c3 | EMA9/21 bearish | RSI(14)=41.3",
+        "RVOL=1.87x | Intraday ATR=0.35 (0.12%) | Net Expected R=-0.00R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [288.62, 288.87] before fill",
+        "Hard exit immediately if price touches stop-loss 289.63 (1R = 0.87)",
+        "Move stop to breakeven (288.76) after booking 50% at Target 1 (287.50)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.615594+00:00",
+      "symbol": "CIPLA.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "AVOID",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 73.2,
+      "meta_probability": 0.5217,
+      "expected_r_net": -0.013,
+      "current_price": 1536.6,
+      "entry_zone": [
+        1535.77,
+        1537.22
+      ],
+      "stop_loss": 1541.61,
+      "target_1": 1529.34,
+      "target_2": 1524.33,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.5951,
+        "orb_breakout": -0.65,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.4673,
+        "rvol_confirmation": -1.0,
+        "htf_alignment": 0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 1550.00",
+        "Price vs VWAP (1539.45): -0.66\u03c3 | EMA9/21 bearish | RSI(14)=44.4",
+        "RVOL=2.27x | Intraday ATR=4.14 (0.27%) | Net Expected R=-0.01R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1535.77, 1537.22] before fill",
+        "Hard exit immediately if price touches stop-loss 1541.61 (1R = 5.01)",
+        "Move stop to breakeven (1536.60) after booking 50% at Target 1 (1529.34)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.55R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.247309+00:00",
+      "symbol": "ITC.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "intraday",
+      "setup_archetype": "ORB_VOLUME_BREAKDOWN",
+      "action": "AVOID",
+      "direction": "SHORT",
+      "feasibility_score": 76.0,
+      "conviction": 81.8,
+      "meta_probability": 0.5283,
+      "expected_r_net": -0.015,
+      "current_price": 296.5,
+      "entry_zone": [
+        296.35,
+        296.62
+      ],
+      "stop_loss": 297.43,
+      "target_1": 295.15,
+      "target_2": 294.22,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": -0.8506,
+        "orb_breakout": -0.85,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.7819,
+        "rvol_confirmation": -0.664,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Session Opening Range breakdown below 300.35",
+        "Price vs VWAP (298.44): -1.22\u03c3 | EMA9/21 bearish | RSI(14)=33.2",
+        "RVOL=1.78x | Intraday ATR=0.77 (0.26%) | Net Expected R=-0.01R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [296.35, 296.62] before fill",
+        "Hard exit immediately if price touches stop-loss 297.43 (1R = 0.93)",
+        "Move stop to breakeven (296.50) after booking 50% at Target 1 (295.15)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.57R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.739018+00:00",
+      "symbol": "HDFCBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 84.0,
+      "conviction": 65.3,
+      "meta_probability": 0.4611,
+      "expected_r_net": -0.235,
+      "current_price": 859.8,
+      "entry_zone": [
+        859.48,
+        860.23
+      ],
+      "stop_loss": 857.2,
+      "target_1": 863.57,
+      "target_2": 866.17,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4472,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": -0.047,
+        "rvol_confirmation": 1.0,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Price vs VWAP (859.32): +0.33\u03c3 | EMA9/21 bearish | RSI(14)=49.5",
+        "RVOL=2.38x | Intraday ATR=2.12 (0.25%) | Net Expected R=-0.23R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [859.48, 860.23] before fill",
+        "Hard exit immediately if price touches stop-loss 857.20 (1R = 2.60)",
+        "Move stop to breakeven (859.80) after booking 50% at Target 1 (863.57)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.322533+00:00",
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "LIQUIDITY_SWEEP_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 84.0,
+      "conviction": 67.1,
+      "meta_probability": 0.4342,
+      "expected_r_net": -0.251,
+      "current_price": 1075.0,
+      "entry_zone": [
+        1074.55,
+        1075.6
+      ],
+      "stop_loss": 1071.36,
+      "target_1": 1080.28,
+      "target_2": 1083.92,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4829,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.855,
+        "ema_momentum": -0.2848,
+        "rvol_confirmation": 0.5104,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.0915
+      },
+      "reasons": [
+        "Institutional bullish sweep detected (strength 0.85)",
+        "Price vs VWAP (1073.73): +0.41\u03c3 | EMA9/21 bearish | RSI(14)=51.8",
+        "RVOL=1.56x | Intraday ATR=3.01 (0.28%) | Net Expected R=-0.25R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1074.55, 1075.60] before fill",
+        "Hard exit immediately if price touches stop-loss 1071.36 (1R = 3.64)",
+        "Move stop to breakeven (1075.00) after booking 50% at Target 1 (1080.28)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.53R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0915,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.080065+00:00",
+      "symbol": "GOLDBEES.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "intraday",
+      "setup_archetype": "LIQUIDITY_SWEEP_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 68.0,
+      "conviction": 76.6,
+      "meta_probability": 0.4069,
+      "expected_r_net": -0.397,
+      "current_price": 102.92,
+      "entry_zone": [
+        102.88,
+        102.97
+      ],
+      "stop_loss": 102.61,
+      "target_1": 103.37,
+      "target_2": 103.68,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.4751,
+        "orb_breakout": 0.85,
+        "liquidity_sweep": 1.0,
+        "ema_momentum": 0.5127,
+        "rvol_confirmation": 1.0,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Institutional bullish sweep detected (strength 1.00)",
+        "Session Opening Range breakout above 102.54",
+        "Price vs VWAP (102.86): +0.39\u03c3 | EMA9/21 bullish | RSI(14)=58.3",
+        "RVOL=2.27x | Intraday ATR=0.16 (0.16%) | Net Expected R=-0.40R",
+        "Bollinger volatility compression active \u2014 expansion energy primed"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [102.88, 102.97] before fill",
+        "Hard exit immediately if price touches stop-loss 102.61 (1R = 0.31)",
+        "Move stop to breakeven (102.92) after booking 50% at Target 1 (103.37)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.898571+00:00",
+      "symbol": "ONGC.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "intraday",
+      "setup_archetype": "INTRADAY_MOMENTUM_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 68.0,
+      "conviction": 54.2,
+      "meta_probability": 0.4043,
+      "expected_r_net": -0.398,
+      "current_price": 216.54,
+      "entry_zone": [
+        216.46,
+        216.65
+      ],
+      "stop_loss": 215.88,
+      "target_1": 217.5,
+      "target_2": 218.16,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.5284,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.1837,
+        "rvol_confirmation": 0.6872,
+        "htf_alignment": -0.85,
+        "news_catalyst": 0.0764
+      },
+      "reasons": [
+        "Price vs VWAP (215.66): +1.76\u03c3 | EMA9/21 bullish | RSI(14)=61.9",
+        "RVOL=1.81x | Intraday ATR=0.42 (0.19%) | Net Expected R=-0.40R",
+        "News catalysts: CAPITAL_ACTION, REGULATORY (sentiment +0.08)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [216.46, 216.65] before fill",
+        "Hard exit immediately if price touches stop-loss 215.88 (1R = 0.66)",
+        "Move stop to breakeven (216.54) after booking 50% at Target 1 (217.50)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Counter-trend vs higher-timeframe daily structure \u2014 take quicker profits at T1",
+        "Friction is 0.59R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.0764,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "REGULATORY"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.016074+00:00",
+      "symbol": "SBIN.NS",
+      "sector": "Banking & Financials",
+      "horizon": "intraday",
+      "setup_archetype": "VWAP_RECLAIM_LONG",
+      "action": "AVOID",
+      "direction": "LONG",
+      "feasibility_score": 84.0,
+      "conviction": 63.7,
+      "meta_probability": 0.4048,
+      "expected_r_net": -0.401,
+      "current_price": 1092.0,
+      "entry_zone": [
+        1091.59,
+        1092.55
+      ],
+      "stop_loss": 1088.7,
+      "target_1": 1096.78,
+      "target_2": 1100.08,
+      "risk_reward_t1": 1.45,
+      "risk_reward_t2": 2.45,
+      "time_stop": "Exit 15 min before market close (no overnight carry)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "vwap_structure": 0.5043,
+        "orb_breakout": 0.0,
+        "liquidity_sweep": 0.0,
+        "ema_momentum": 0.3273,
+        "rvol_confirmation": 0.442,
+        "htf_alignment": 0.35,
+        "news_catalyst": 0.1266
+      },
+      "reasons": [
+        "Price vs VWAP (1091.26): +0.45\u03c3 | EMA9/21 bullish | RSI(14)=55.8",
+        "RVOL=1.47x | Intraday ATR=2.69 (0.25%) | Net Expected R=-0.40R",
+        "Bollinger volatility compression active \u2014 expansion energy primed",
+        "News catalysts: EARNINGS (sentiment +0.13)"
+      ],
+      "invalidation_rules": [
+        "Abort if price gaps/opens outside entry band [1091.59, 1092.55] before fill",
+        "Hard exit immediately if price touches stop-loss 1088.70 (1R = 3.30)",
+        "Move stop to breakeven (1092.00) after booking 50% at Target 1 (1096.78)",
+        "Do not enter during low-liquidity midday chop if RVOL drops below 1.15x"
+      ],
+      "risks": [
+        "Friction is 0.60R per trade \u2014 use limit orders inside entry zone"
+      ],
+      "news_sentiment": 0.1266,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    }
+  ],
+  "all_longterm": [
+    {
+      "timestamp": "2026-12-27T11:09:05.524949+00:00",
+      "symbol": "HCLTECH.NS",
+      "sector": "IT & Technology",
+      "horizon": "longterm",
+      "setup_archetype": "RELATIVE_STRENGTH_LEADER",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 94.0,
+      "conviction": 70.1,
+      "meta_probability": 0.6243,
+      "expected_r_net": 1.311,
+      "current_price": 1394.0,
+      "entry_zone": [
+        1368.82,
+        1414.6
+      ],
+      "stop_loss": 1332.19,
+      "target_1": 1517.62,
+      "target_2": 1610.33,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1081,
+      "suggested_position_pct": 14.92,
+      "suggested_quantity": 107,
+      "capital_required": 149158.0,
+      "max_loss_amount": 6613.67,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": -0.121,
+        "relative_strength": 0.01,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.3384,
+        "news_catalyst": 0.35
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=1422.68, SMA200=1280.17)",
+        "Momentum 12-1M=-12.6% | 60D RS vs Benchmark=+2.5% | Sector: WEAKENING",
+        "Base VCP contraction=0.61 | Dist to 52W High=-16.3% | Net Expected R=+1.31R",
+        "News catalysts: CAPITAL_ACTION, DEAL_ORDER, EARNINGS (sentiment +0.35)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1368.82, 1414.60]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1332.19 (1R = 61.81)",
+        "Book 40\u201350% at Target 1 (1517.62) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (40.4%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.35,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "DEAL_ORDER",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.814997+00:00",
+      "symbol": "HDFCBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 77.9,
+      "meta_probability": 0.6327,
+      "expected_r_net": 1.287,
+      "current_price": 859.8,
+      "entry_zone": [
+        850.83,
+        867.14
+      ],
+      "stop_loss": 837.78,
+      "target_1": 903.84,
+      "target_2": 936.87,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.1106,
+      "suggested_position_pct": 14.96,
+      "suggested_quantity": 174,
+      "capital_required": 149605.2,
+      "max_loss_amount": 3831.48,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": -0.0855,
+        "relative_strength": 0.2987,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.7326,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=800.62, SMA200=768.40)",
+        "Momentum 12-1M=-13.5% | 60D RS vs Benchmark=+7.6% | Sector: LEADING",
+        "Base VCP contraction=0.18 | Dist to 52W High=-12.7% | Net Expected R=+1.29R",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [850.83, 867.14]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 837.78 (1R = 22.02)",
+        "Book 40\u201350% at Target 1 (903.84) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.077281+00:00",
+      "symbol": "M&M.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 87.0,
+      "conviction": 75.3,
+      "meta_probability": 0.5596,
+      "expected_r_net": 1.052,
+      "current_price": 3442.0,
+      "entry_zone": [
+        3399.69,
+        3476.62
+      ],
+      "stop_loss": 3310.37,
+      "target_1": 3705.26,
+      "target_2": 3902.71,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0888,
+      "suggested_position_pct": 14.8,
+      "suggested_quantity": 43,
+      "capital_required": 148006.0,
+      "max_loss_amount": 5660.09,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.1003,
+        "relative_strength": 0.1637,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7811,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=3251.06, SMA200=3161.85)",
+        "Momentum 12-1M=-2.1% | 60D RS vs Benchmark=+4.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.23 | Dist to 52W High=-8.5% | Net Expected R=+1.05R",
+        "News catalysts: CAPITAL_ACTION (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [3399.69, 3476.62]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 3310.37 (1R = 131.63)",
+        "Book 40\u201350% at Target 1 (3705.26) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.677750+00:00",
+      "symbol": "CIPLA.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 79.9,
+      "meta_probability": 0.5499,
+      "expected_r_net": 1.019,
+      "current_price": 1536.6,
+      "entry_zone": [
+        1516.76,
+        1552.84
+      ],
+      "stop_loss": 1474.54,
+      "target_1": 1660.72,
+      "target_2": 1753.81,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0859,
+      "suggested_position_pct": 14.91,
+      "suggested_quantity": 97,
+      "capital_required": 149050.2,
+      "max_loss_amount": 6019.82,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.0338,
+        "relative_strength": 0.2373,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.6923,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1426.45, SMA200=1379.29)",
+        "Momentum 12-1M=-3.5% | 60D RS vs Benchmark=+0.5% | Sector: LEADING",
+        "Base VCP contraction=0.42 | Dist to 52W High=-3.3% | Net Expected R=+1.02R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1516.76, 1552.84]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1474.54 (1R = 62.06)",
+        "Book 40\u201350% at Target 1 (1660.72) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.257806+00:00",
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 88.2,
+      "meta_probability": 0.5369,
+      "expected_r_net": 0.932,
+      "current_price": 510.0,
+      "entry_zone": [
+        504.17,
+        514.77
+      ],
+      "stop_loss": 495.69,
+      "target_1": 538.62,
+      "target_2": 560.09,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0821,
+      "suggested_position_pct": 14.99,
+      "suggested_quantity": 294,
+      "capital_required": 149940.0,
+      "max_loss_amount": 4207.14,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.5395,
+        "relative_strength": 0.5539,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=488.14, SMA200=415.63)",
+        "Momentum 12-1M=+16.8% | 60D RS vs Benchmark=+17.0% | Sector: LEADING",
+        "Base VCP contraction=0.23 | Dist to 52W High=-3.8% | Net Expected R=+0.93R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [504.17, 514.77]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 495.69 (1R = 14.31)",
+        "Book 40\u201350% at Target 1 (538.62) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.397422+00:00",
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 78.6,
+      "meta_probability": 0.4985,
+      "expected_r_net": 0.818,
+      "current_price": 1075.0,
+      "entry_zone": [
+        1059.57,
+        1087.63
+      ],
+      "stop_loss": 1033.78,
+      "target_1": 1157.44,
+      "target_2": 1219.27,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0706,
+      "suggested_position_pct": 14.94,
+      "suggested_quantity": 139,
+      "capital_required": 149425.0,
+      "max_loss_amount": 5729.58,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.3413,
+        "relative_strength": -0.0398,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7826,
+        "news_catalyst": 0.0915
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1045.40, SMA200=990.58)",
+        "Momentum 12-1M=+14.0% | 60D RS vs Benchmark=-1.4% | Sector: LEADING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-7.2% | Net Expected R=+0.82R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1059.57, 1087.63]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1033.78 (1R = 41.22)",
+        "Book 40\u201350% at Target 1 (1157.44) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0915,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.444183+00:00",
+      "symbol": "HINDUNILVR.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 80.0,
+      "conviction": 65.1,
+      "meta_probability": 0.5015,
+      "expected_r_net": 0.805,
+      "current_price": 2125.0,
+      "entry_zone": [
+        2099.08,
+        2146.2
+      ],
+      "stop_loss": 2061.39,
+      "target_1": 2252.22,
+      "target_2": 2347.64,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0715,
+      "suggested_position_pct": 14.88,
+      "suggested_quantity": 70,
+      "capital_required": 148750.0,
+      "max_loss_amount": 4452.7,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": 0.0264,
+        "relative_strength": 0.0937,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.7362,
+        "news_catalyst": 0.2181
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=2031.43, SMA200=2068.86)",
+        "Momentum 12-1M=-4.3% | 60D RS vs Benchmark=+1.2% | Sector: WEAKENING",
+        "Base VCP contraction=0.22 | Dist to 52W High=-12.0% | Net Expected R=+0.81R",
+        "News catalysts: ANALYST_ACTION, EARNINGS (sentiment +0.22)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2099.08, 2146.20]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 2061.39 (1R = 63.61)",
+        "Book 40\u201350% at Target 1 (2252.22) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.2181,
+      "catalysts": [
+        "ANALYST_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.041936+00:00",
+      "symbol": "NIFTYBEES.NS",
+      "sector": "Index & Broad Market",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 76.4,
+      "meta_probability": 0.5018,
+      "expected_r_net": 0.729,
+      "current_price": 288.53,
+      "entry_zone": [
+        286.43,
+        290.25
+      ],
+      "stop_loss": 283.37,
+      "target_1": 298.85,
+      "target_2": 306.59,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0716,
+      "suggested_position_pct": 14.97,
+      "suggested_quantity": 519,
+      "capital_required": 149747.07,
+      "max_loss_amount": 2678.04,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.0789,
+        "relative_strength": -0.0008,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=280.59, SMA200=273.06)",
+        "Momentum 12-1M=-0.2% | 60D RS vs Benchmark=+0.0% | Sector: LEADING",
+        "Base VCP contraction=0.21 | Dist to 52W High=-3.0% | Net Expected R=+0.73R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [286.43, 290.25]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 283.37 (1R = 5.16)",
+        "Book 40\u201350% at Target 1 (298.85) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.681011+00:00",
+      "symbol": "LT.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 82.0,
+      "conviction": 75.3,
+      "meta_probability": 0.4733,
+      "expected_r_net": 0.697,
+      "current_price": 4220.0,
+      "entry_zone": [
+        4179.61,
+        4253.05
+      ],
+      "stop_loss": 4093.68,
+      "target_1": 4472.64,
+      "target_2": 4662.12,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0631,
+      "suggested_position_pct": 14.77,
+      "suggested_quantity": 35,
+      "capital_required": 147700.0,
+      "max_loss_amount": 4421.2,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.1556,
+        "relative_strength": 0.1076,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.26
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=4037.77, SMA200=3941.27)",
+        "Momentum 12-1M=+3.3% | 60D RS vs Benchmark=-0.4% | Sector: LAGGING",
+        "Base VCP contraction=0.47 | Dist to 52W High=-3.6% | Net Expected R=+0.70R",
+        "News catalysts: EARNINGS (sentiment +0.26)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [4179.61, 4253.05]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 4093.68 (1R = 126.32)",
+        "Book 40\u201350% at Target 1 (4472.64) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.26,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.099897+00:00",
+      "symbol": "SBIN.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 75.3,
+      "meta_probability": 0.466,
+      "expected_r_net": 0.686,
+      "current_price": 1092.0,
+      "entry_zone": [
+        1078.82,
+        1102.78
+      ],
+      "stop_loss": 1053.52,
+      "target_1": 1168.96,
+      "target_2": 1226.68,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0609,
+      "suggested_position_pct": 14.96,
+      "suggested_quantity": 137,
+      "capital_required": 149604.0,
+      "max_loss_amount": 5271.76,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.4755,
+        "relative_strength": 0.0177,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.7505,
+        "news_catalyst": 0.1266
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=1062.31, SMA200=1032.53)",
+        "Momentum 12-1M=+20.5% | 60D RS vs Benchmark=+1.8% | Sector: LEADING",
+        "Base VCP contraction=0.33 | Dist to 52W High=-9.5% | Net Expected R=+0.69R",
+        "News catalysts: EARNINGS (sentiment +0.13)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1078.82, 1102.78]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1053.52 (1R = 38.48)",
+        "Book 40\u201350% at Target 1 (1168.96) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.1266,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.569710+00:00",
+      "symbol": "SUNPHARMA.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 81.2,
+      "meta_probability": 0.4527,
+      "expected_r_net": 0.636,
+      "current_price": 2130.5,
+      "entry_zone": [
+        2106.19,
+        2150.39
+      ],
+      "stop_loss": 2054.48,
+      "target_1": 2282.54,
+      "target_2": 2396.57,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.057,
+      "suggested_position_pct": 14.91,
+      "suggested_quantity": 70,
+      "capital_required": 149135.0,
+      "max_loss_amount": 5321.4,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.2984,
+        "relative_strength": 0.5053,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.699,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1889.86, SMA200=1851.90)",
+        "Momentum 12-1M=+7.7% | 60D RS vs Benchmark=+5.8% | Sector: LEADING",
+        "Base VCP contraction=0.59 | Dist to 52W High=-1.9% | Net Expected R=+0.64R",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2106.19, 2150.39]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 2054.48 (1R = 76.02)",
+        "Book 40\u201350% at Target 1 (2282.54) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.944061+00:00",
+      "symbol": "ICICIBANK.NS",
+      "sector": "Banking & Financials",
+      "horizon": "longterm",
+      "setup_archetype": "VCP_BASE_BREAKOUT_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 83.7,
+      "meta_probability": 0.4427,
+      "expected_r_net": 0.587,
+      "current_price": 1630.0,
+      "entry_zone": [
+        1613.33,
+        1643.64
+      ],
+      "stop_loss": 1577.86,
+      "target_1": 1734.28,
+      "target_2": 1812.49,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.054,
+      "suggested_position_pct": 15.0,
+      "suggested_quantity": 92,
+      "capital_required": 149960.0,
+      "max_loss_amount": 4796.88,
+      "factor_scores": {
+        "trend_template": 1.0,
+        "momentum_12_1": 0.5722,
+        "relative_strength": 0.4959,
+        "base_vcp_quality": 0.85,
+        "risk_stability": 0.771,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 6/6 checks passed (SMA50=1549.76, SMA200=1388.97)",
+        "Momentum 12-1M=+21.1% | 60D RS vs Benchmark=+13.6% | Sector: LEADING",
+        "Base VCP contraction=0.23 | Dist to 52W High=-3.3% | Net Expected R=+0.59R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1613.33, 1643.64]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1577.86 (1R = 52.14)",
+        "Book 40\u201350% at Target 1 (1734.28) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.805338+00:00",
+      "symbol": "DRREDDY.NS",
+      "sector": "Pharma & Healthcare",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE2_PULLBACK_ACCUMULATE",
+      "action": "READY_LONG",
+      "direction": "LONG",
+      "feasibility_score": 93.0,
+      "conviction": 70.0,
+      "meta_probability": 0.4374,
+      "expected_r_net": 0.577,
+      "current_price": 1329.5,
+      "entry_zone": [
+        1310.84,
+        1344.77
+      ],
+      "stop_loss": 1282.52,
+      "target_1": 1423.46,
+      "target_2": 1493.93,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0524,
+      "suggested_position_pct": 14.89,
+      "suggested_quantity": 112,
+      "capital_required": 148904.0,
+      "max_loss_amount": 5261.76,
+      "factor_scores": {
+        "trend_template": 0.6667,
+        "momentum_12_1": 0.3012,
+        "relative_strength": -0.0103,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.7002,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 5/6 checks passed (SMA50=1352.36, SMA200=1267.84)",
+        "Momentum 12-1M=+10.2% | 60D RS vs Benchmark=+1.5% | Sector: LEADING",
+        "Base VCP contraction=0.80 | Dist to 52W High=-8.1% | Net Expected R=+0.58R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1310.84, 1344.77]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1282.52 (1R = 46.98)",
+        "Book 40\u201350% at Target 1 (1423.46) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.318225+00:00",
+      "symbol": "ITC.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 80.0,
+      "conviction": 64.6,
+      "meta_probability": 0.6121,
+      "expected_r_net": 1.221,
+      "current_price": 296.5,
+      "entry_zone": [
+        293.08,
+        299.3
+      ],
+      "stop_loss": 288.09,
+      "target_1": 313.32,
+      "target_2": 325.94,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.3333,
+        "momentum_12_1": -0.262,
+        "relative_strength": 0.0029,
+        "base_vcp_quality": 0.65,
+        "risk_stability": 0.6375,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 4/6 checks passed (SMA50=287.40, SMA200=284.58)",
+        "Momentum 12-1M=-19.3% | 60D RS vs Benchmark=+1.0% | Sector: WEAKENING",
+        "Base VCP contraction=0.24 | Dist to 52W High=-23.7% | Net Expected R=+1.22R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [293.08, 299.30]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 288.09 (1R = 8.41)",
+        "Book 40\u201350% at Target 1 (313.32) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.653036+00:00",
+      "symbol": "WIPRO.NS",
+      "sector": "IT & Technology",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 68.0,
+      "conviction": 43.6,
+      "meta_probability": 0.5995,
+      "expected_r_net": 1.203,
+      "current_price": 182.13,
+      "entry_zone": [
+        179.32,
+        184.43
+      ],
+      "stop_loss": 175.23,
+      "target_1": 195.93,
+      "target_2": 206.28,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": -0.3439,
+        "relative_strength": -0.0756,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.5568,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=191.01, SMA200=185.37)",
+        "Momentum 12-1M=-24.3% | 60D RS vs Benchmark=+1.8% | Sector: WEAKENING",
+        "Base VCP contraction=0.75 | Dist to 52W High=-30.7% | Net Expected R=+1.20R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [179.32, 184.43]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 175.23 (1R = 6.90)",
+        "Book 40\u201350% at Target 1 (195.93) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.199041+00:00",
+      "symbol": "TCS.NS",
+      "sector": "IT & Technology",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 68.0,
+      "conviction": 56.2,
+      "meta_probability": 0.5913,
+      "expected_r_net": 1.173,
+      "current_price": 2474.9,
+      "entry_zone": [
+        2436.46,
+        2506.35
+      ],
+      "stop_loss": 2380.56,
+      "target_1": 2663.58,
+      "target_2": 2805.09,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.0,
+        "momentum_12_1": -0.1465,
+        "relative_strength": 0.2282,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.437,
+        "news_catalyst": 0.0944
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 3/6 checks passed (SMA50=2504.06, SMA200=2326.56)",
+        "Momentum 12-1M=-18.1% | 60D RS vs Benchmark=+10.3% | Sector: WEAKENING",
+        "Base VCP contraction=0.55 | Dist to 52W High=-22.4% | Net Expected R=+1.17R",
+        "News catalysts: CAPITAL_ACTION, EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [2436.46, 2506.35]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 2380.56 (1R = 94.34)",
+        "Book 40\u201350% at Target 1 (2663.58) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0944,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.203683+00:00",
+      "symbol": "MARUTI.NS",
+      "sector": "Auto & Consumer",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 68.0,
+      "conviction": 54.1,
+      "meta_probability": 0.5877,
+      "expected_r_net": 1.132,
+      "current_price": 13231.0,
+      "entry_zone": [
+        13072.37,
+        13360.79
+      ],
+      "stop_loss": 12841.63,
+      "target_1": 14009.74,
+      "target_2": 14593.8,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": 0.0,
+        "momentum_12_1": -0.1375,
+        "relative_strength": -0.0741,
+        "base_vcp_quality": 0.15,
+        "risk_stability": 0.7025,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 3/6 checks passed (SMA50=12802.86, SMA200=13033.17)",
+        "Momentum 12-1M=-12.3% | 60D RS vs Benchmark=+0.4% | Sector: WEAKENING",
+        "Base VCP contraction=0.21 | Dist to 52W High=-22.7% | Net Expected R=+1.13R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [13072.37, 13360.79]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 12841.63 (1R = 389.37)",
+        "Book 40\u201350% at Target 1 (14009.74) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.834915+00:00",
+      "symbol": "NTPC.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 63.0,
+      "conviction": 33.5,
+      "meta_probability": 0.4397,
+      "expected_r_net": 0.559,
+      "current_price": 316.2,
+      "entry_zone": [
+        312.65,
+        319.11
+      ],
+      "stop_loss": 307.48,
+      "target_1": 333.64,
+      "target_2": 346.72,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.6667,
+        "momentum_12_1": 0.0125,
+        "relative_strength": -0.3371,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7684,
+        "news_catalyst": -0.0405
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 1/6 checks passed (SMA50=316.88, SMA200=343.60)",
+        "Momentum 12-1M=+1.9% | 60D RS vs Benchmark=-11.5% | Sector: LAGGING",
+        "Base VCP contraction=0.27 | Dist to 52W High=-21.3% | Net Expected R=+0.56R",
+        "News catalysts: CAPITAL_ACTION (sentiment -0.04)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [312.65, 319.11]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 307.48 (1R = 8.72)",
+        "Book 40\u201350% at Target 1 (333.64) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": -0.0405,
+      "catalysts": [
+        "CAPITAL_ACTION"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.006140+00:00",
+      "symbol": "HINDALCO.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "longterm",
+      "setup_archetype": "CONSOLIDATION_MONITOR",
+      "action": "WATCHLIST",
+      "direction": "NEUTRAL",
+      "feasibility_score": 74.0,
+      "conviction": 38.9,
+      "meta_probability": 0.3972,
+      "expected_r_net": 0.422,
+      "current_price": 919.55,
+      "entry_zone": [
+        909.25,
+        927.98
+      ],
+      "stop_loss": 887.34,
+      "target_1": 983.97,
+      "target_2": 1032.28,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.3333,
+        "momentum_12_1": 0.0718,
+        "relative_strength": -0.4005,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.8,
+        "news_catalyst": 0.0915
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 2/6 checks passed (SMA50=915.06, SMA200=975.31)",
+        "Momentum 12-1M=+6.9% | 60D RS vs Benchmark=-15.1% | Sector: IMPROVING",
+        "Base VCP contraction=0.51 | Dist to 52W High=-19.6% | Net Expected R=+0.42R",
+        "News catalysts: EARNINGS (sentiment +0.09)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [909.25, 927.98]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 887.34 (1R = 32.21)",
+        "Book 40\u201350% at Target 1 (983.97) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0915,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:05.396965+00:00",
+      "symbol": "INFY.NS",
+      "sector": "IT & Technology",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 68.0,
+      "conviction": 39.0,
+      "meta_probability": 0.612,
+      "expected_r_net": 1.258,
+      "current_price": 1083.5,
+      "entry_zone": [
+        1065.42,
+        1098.29
+      ],
+      "stop_loss": 1039.13,
+      "target_1": 1172.24,
+      "target_2": 1238.79,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -0.6667,
+        "momentum_12_1": -0.3721,
+        "relative_strength": -0.112,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.4448,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 1/6 checks passed (SMA50=1141.12, SMA200=1118.91)",
+        "Momentum 12-1M=-25.9% | 60D RS vs Benchmark=+1.6% | Sector: WEAKENING",
+        "Base VCP contraction=0.75 | Dist to 52W High=-33.0% | Net Expected R=+1.26R",
+        "News catalysts: EARNINGS (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1065.42, 1098.29]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1039.13 (1R = 44.37)",
+        "Book 40\u201350% at Target 1 (1172.24) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [
+        "Elevated annualized volatility (32.7%) \u2014 position size capped"
+      ],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "EARNINGS"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.533936+00:00",
+      "symbol": "RELIANCE.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 63.0,
+      "conviction": 32.7,
+      "meta_probability": 0.5986,
+      "expected_r_net": 1.162,
+      "current_price": 1228.8,
+      "entry_zone": [
+        1215.47,
+        1239.71
+      ],
+      "stop_loss": 1196.07,
+      "target_1": 1294.26,
+      "target_2": 1343.36,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.1998,
+        "relative_strength": -0.5067,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7806,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=1284.34, SMA200=1307.27)",
+        "Momentum 12-1M=-10.5% | 60D RS vs Benchmark=-9.0% | Sector: LAGGING",
+        "Base VCP contraction=0.30 | Dist to 52W High=-22.5% | Net Expected R=+1.16R",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [1215.47, 1239.71]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 1196.07 (1R = 32.73)",
+        "Book 40\u201350% at Target 1 (1294.26) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:07.902640+00:00",
+      "symbol": "TATASTEEL.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 74.0,
+      "conviction": 27.7,
+      "meta_probability": 0.4692,
+      "expected_r_net": 0.675,
+      "current_price": 158.41,
+      "entry_zone": [
+        156.58,
+        159.91
+      ],
+      "stop_loss": 153.91,
+      "target_1": 167.41,
+      "target_2": 174.16,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.2433,
+        "relative_strength": -0.6889,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7811,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=170.26, SMA200=187.28)",
+        "Momentum 12-1M=-4.3% | 60D RS vs Benchmark=-25.0% | Sector: IMPROVING",
+        "Base VCP contraction=0.16 | Dist to 52W High=-26.9% | Net Expected R=+0.68R",
+        "News catalysts: DEAL_ORDER (sentiment +0.00)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [156.58, 159.91]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 153.91 (1R = 4.50)",
+        "Book 40\u201350% at Target 1 (167.41) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": [
+        "DEAL_ORDER"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T11:09:08.153385+00:00",
+      "symbol": "GOLDBEES.NS",
+      "sector": "Metals & Commodities",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 74.0,
+      "conviction": 25.9,
+      "meta_probability": 0.4451,
+      "expected_r_net": 0.584,
+      "current_price": 102.81,
+      "entry_zone": [
+        101.86,
+        103.59
+      ],
+      "stop_loss": 99.85,
+      "target_1": 108.73,
+      "target_2": 113.17,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.306,
+        "relative_strength": -0.6842,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7332,
+        "news_catalyst": 0.0
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=110.23, SMA200=120.50)",
+        "Momentum 12-1M=-6.8% | 60D RS vs Benchmark=-25.4% | Sector: IMPROVING",
+        "Base VCP contraction=0.29 | Dist to 52W High=-29.8% | Net Expected R=+0.58R"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [101.86, 103.59]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 99.85 (1R = 2.96)",
+        "Book 40\u201350% at Target 1 (108.73) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0,
+      "catalysts": []
+    },
+    {
+      "timestamp": "2026-12-27T11:09:06.965928+00:00",
+      "symbol": "ONGC.NS",
+      "sector": "Energy & Industrials",
+      "horizon": "longterm",
+      "setup_archetype": "STAGE4_DOWNTREND_AVOID",
+      "action": "AVOID",
+      "direction": "NEUTRAL",
+      "feasibility_score": 63.0,
+      "conviction": 27.6,
+      "meta_probability": 0.4134,
+      "expected_r_net": 0.406,
+      "current_price": 216.54,
+      "entry_zone": [
+        214.83,
+        217.94
+      ],
+      "stop_loss": 212.33,
+      "target_1": 224.96,
+      "target_2": 231.27,
+      "risk_reward_t1": 2.0,
+      "risk_reward_t2": 3.5,
+      "time_stop": "3\u201312 months (vertical review at 60 trading days if flat)",
+      "kelly_fraction_used": 0.0,
+      "suggested_position_pct": 0.0,
+      "suggested_quantity": 0,
+      "capital_required": 0.0,
+      "max_loss_amount": 0.0,
+      "factor_scores": {
+        "trend_template": -1.0,
+        "momentum_12_1": -0.0182,
+        "relative_strength": -0.4482,
+        "base_vcp_quality": -0.5,
+        "risk_stability": 0.7824,
+        "news_catalyst": 0.0764
+      },
+      "reasons": [
+        "Stage-2 Trend Template: 0/6 checks passed (SMA50=221.07, SMA200=240.40)",
+        "Momentum 12-1M=+1.7% | 60D RS vs Benchmark=-14.2% | Sector: LAGGING",
+        "Base VCP contraction=0.50 | Dist to 52W High=-25.3% | Net Expected R=+0.41R",
+        "News catalysts: CAPITAL_ACTION, REGULATORY (sentiment +0.08)"
+      ],
+      "invalidation_rules": [
+        "Accumulate strictly inside [214.83, 217.94]; do not chase > 5% above entry band",
+        "Hard structural exit on daily close below 212.33 (1R = 4.21)",
+        "Book 40\u201350% at Target 1 (224.96) and trail remainder with 20DMA / 2x ATR",
+        "Review or exit at 60 trading days if net gain < +0.5R (capital velocity rule)"
+      ],
+      "risks": [],
+      "news_sentiment": 0.0764,
+      "catalysts": [
+        "CAPITAL_ACTION",
+        "REGULATORY"
+      ]
+    }
+  ]
+}
